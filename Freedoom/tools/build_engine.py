@@ -8,6 +8,10 @@ import re
 import subprocess
 import tempfile
 
+from build_zh_font import build_zh_font
+from localize_campaign import CAMPAIGN_SOURCES, localize_campaign_source
+from localize_menu import localize_menu
+
 
 PROJECT = Path(__file__).resolve().parents[1]
 WORKSPACE = PROJECT.parents[1]
@@ -379,11 +383,13 @@ def build(source: Path, toolchain: Path, sysroot: Path) -> Path:
     files = core_sources(source) + [PROJECT / "src/doom_sound.c", PROJECT / "src/doom_music.c",
                                     PROJECT / "src/doom_controls.c", PROJECT / "src/doom_save.c"]
     OUTPUT.mkdir(parents=True, exist_ok=True)
+    build_zh_font(OUTPUT / "freedoom_zh_font.inc")
     flags = [str(clang), "--target=wasm32-wasi", f"--sysroot={sysroot}", "-std=gnu11", "-O3",
              "-DNORMALUNIX", "-D_DEFAULT_SOURCE", "-DFEATURE_SOUND", f"-DFREEDOOM_SAVE_LIMIT={SAVE_LIMIT}",
              "-DDOOMGENERIC_RESX=320",
              "-DDOOMGENERIC_RESY=200", "-mbulk-memory", "-ffunction-sections", "-fdata-sections",
-             "-I", str(source), "-I", str(SDK / "include"), "-I", str(SDK / "lib/aster")]
+             "-I", str(source), "-I", str(PROJECT / "src"),
+             "-I", str(SDK / "include"), "-I", str(SDK / "lib/aster")]
     with tempfile.TemporaryDirectory(prefix="compile-", dir=OUTPUT) as temp:
         obj_dir = Path(temp)
         overrides = {"i_video.c": aster_video_source(source / "i_video.c", obj_dir)}
@@ -396,10 +402,16 @@ def build(source: Path, toolchain: Path, sysroot: Path) -> Path:
         game_source = aster_save_source("g_game.c", aster_touch_move_source(game_source))
         overrides["g_game.c"].write_text(game_source, encoding="utf-8", newline="\n")
         for name, adapt in (("p_saveg.c", lambda text: aster_save_source("p_saveg.c", text)),
-                            ("m_menu.c", aster_touch_menu_source), ("i_system.c", aster_quit_source)):
+                            ("m_menu.c", lambda text: localize_menu(aster_touch_menu_source(text))),
+                            ("i_system.c", aster_quit_source)):
             overrides[name] = obj_dir / name
             original = (source / name).read_text(encoding="utf-8")
             overrides[name].write_text(adapt(original), encoding="utf-8", newline="\n")
+        for name in CAMPAIGN_SOURCES:
+            overrides[name] = obj_dir / name
+            original = (source / name).read_text(encoding="utf-8")
+            localized = localize_campaign_source(name, original)
+            overrides[name].write_text(localized, encoding="utf-8", newline="\n")
         overrides["i_sound.c"] = obj_dir / "i_sound.c"
         audio_source = (source / "i_sound.c").read_text(encoding="utf-8")
         audio_source = replace_once(audio_source, "#if defined(FEATURE_SOUND) && !defined(__DJGPP__)\n"

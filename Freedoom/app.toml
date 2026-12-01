@@ -1,8 +1,8 @@
 [app]
 id = "aster.freedoom"
-name = "Freedoom"
-description = "Freedoom Phase 1 with touch controls."
-version = "0.1.9"
+name = "自由毁灭"
+description = "枪火尽头，是回家的路。"
+version = "0.1.10"
 abi_min = "4.7"
 aot = true
 optimize = "O3"
@@ -15,13 +15,13 @@ heap = 786432
 requires = ["display", "touch", "filesystem", "audio-out", "audio-effects", "audio-effects-memory"]
 permissions = ["fs", "sd"]
 supported_boards = ["osptek-p4-st7102"]
-sources = ["src/main.c", "src/controls.c", "src/runtime.c", "src/allocator.c"]
+sources = ["src/main.c", "src/controls.c", "src/runtime.c", "src/allocator.c", "src/zh_ui.c"]
 
 [sdk]
 target = "riscv"
 
 [build]
-cflags = ["-DFREEDOOM_REGION_FLUSH=1", "-mbulk-memory", "-isystem", "../OpenOMF/artifacts/engine-deps/wasi/include/wasm32-wasi"]
+cflags = ["-DFREEDOOM_REGION_FLUSH=1", "-mbulk-memory", "-Iartifacts/engine", "-isystem", "../OpenOMF/artifacts/engine-deps/wasi/include/wasm32-wasi"]
 ldflags = [
     "artifacts/engine/libdoomgeneric.a",
     "../OpenOMF/artifacts/engine-deps/libasterc.a",

@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 
 #include "controls.h"
+#include "zh_ui.h"
 
 #include <aster_gfx.h>
 #include <aster_imports.h>
@@ -40,11 +41,11 @@ typedef struct {
 } Button;
 
 static const Button buttons[] = {
-    {133, 222, 54, 31, 0, MAP, "MAP"},
-    {193, 222, 54, 31, 0, MAIN_MENU, "MENU"},
-    {132, 277, 66, 41, 0, WEAPON, "WPN"},
-    {199, 277, 0, 0, 23, USE, "USE"},
-    {271, 254, 0, 0, 37, FIRE, "FIRE"},
+    {133, 222, 54, 31, 0, MAP, "地图"},
+    {193, 222, 54, 31, 0, MAIN_MENU, "菜单"},
+    {132, 277, 66, 41, 0, WEAPON, "武器"},
+    {199, 277, 0, 0, 23, USE, "互动"},
+    {271, 254, 0, 0, 37, FIRE, "开火"},
 };
 
 typedef struct {
@@ -428,15 +429,16 @@ void freedoom_controls_update(bool loaded)
     }
 }
 
-static void label(aster_gfx_t *gfx, int x, int y, const char *text, uint16_t fg, uint16_t fill)
+static void label(aster_gfx_t *gfx, int x, int y, const char *text, uint16_t fg)
 {
-    aster_gfx_text(gfx, x - (int)strlen(text) * 3, y - 4, text, fg, fill, 1);
+    freedoom_zh_draw_rgb(gfx, x - freedoom_zh_width(text) / 2,
+                         y - FREEDOOM_ZH_HEIGHT / 2, text, fg);
 }
 
 static void draw_picker(aster_gfx_t *gfx, unsigned owned, int current)
 {
-    static const char *const names[] = {"1 MELEE", "2 PISTOL", "3 SHOTGUN", "4 CHAINGUN",
-                                        "5 ROCKET", "6 PLASMA", "7 BFG", "BACK"};
+    static const char *const names[] = {"1 近战", "2 手枪", "3 霰弹枪", "4 转管枪",
+                                        "5 火箭筒", "6 等离子", "7 BFG", "返回"};
     const Contact *selected = find_control(PICK_WEAPON);
     for (unsigned i = 0; i < 8; ++i) {
         const int x = 13 + (i % 4) * 75, y = 14 + (i / 4) * 49;
@@ -446,7 +448,7 @@ static void draw_picker(aster_gfx_t *gfx, unsigned owned, int current)
         const uint16_t fill = highlighted ? control_active : control_fill;
         aster_gfx_fill_rect(gfx, x, y, 69, 40, fill);
         aster_gfx_frame_rect(gfx, x, y, 69, 40, highlighted ? ink : border);
-        label(gfx, x + 34, y + 20, names[i], owned_slot ? ink : muted_ink, fill);
+        label(gfx, x + 34, y + 20, names[i], owned_slot ? ink : muted_ink);
     }
 }
 
@@ -474,15 +476,15 @@ static void draw_buttons(aster_gfx_t *gfx, int current)
         const bool on = find_control(b->control) || (b->control == MAP && context == AUTOMAP);
         const uint16_t fill = on ? control_active : b->control == FIRE ? fire_fill : control_fill;
         const char *text = b->label;
-        char weapon_name[] = "WPN 0";
+        char weapon_name[] = "武器 0";
         if (b->control == FIRE && context == MENU)
-            text = "OK";
+            text = "确认";
         else if (b->control == FIRE && context == AUTOMAP)
-            text = "BACK";
+            text = "返回";
         else if (b->control == USE && context == AUTOMAP)
-            text = "FOLLOW";
+            text = "跟随";
         else if (b->control == WEAPON && current >= 1 && current <= 7) {
-            weapon_name[4] = (char)('0' + current);
+            weapon_name[sizeof(weapon_name) - 2] = (char)('0' + current);
             text = weapon_name;
         }
         if (b->radius) {
@@ -492,7 +494,7 @@ static void draw_buttons(aster_gfx_t *gfx, int current)
             aster_gfx_fill_rect(gfx, b->x - b->w / 2, y - b->h / 2, b->w, b->h, fill);
             aster_gfx_frame_rect(gfx, b->x - b->w / 2, y - b->h / 2, b->w, b->h, border);
         }
-        label(gfx, b->x, y, text, enabled(b->control) ? ink : muted_ink, fill);
+        label(gfx, b->x, y, text, enabled(b->control) ? ink : muted_ink);
     }
 }
 

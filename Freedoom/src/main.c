@@ -6,6 +6,7 @@
 #include <aster_imports.h>
 
 #include "controls.h"
+#include "zh_ui.h"
 
 #ifndef FREEDOOM_REGION_FLUSH
 #define FREEDOOM_REGION_FLUSH 0
@@ -170,8 +171,9 @@ static int begin_game(void)
     aster_gfx_t view;
     aster_gfx_init(&view, canvas, SURFACE_WIDTH, SURFACE_GAME_HEIGHT, SURFACE_WIDTH * sizeof(*canvas));
     aster_gfx_clear(&view, background);
-    aster_gfx_text(&view, SURFACE_WIDTH / 2 - 41, SURFACE_GAME_HEIGHT / 2 - 6,
-                   "LOADING LEVEL", ink, background, 1);
+    const char loading[] = "正在载入";
+    freedoom_zh_draw_rgb(&view, (SURFACE_WIDTH - freedoom_zh_width(loading)) / 2,
+                         (SURFACE_GAME_HEIGHT - FREEDOOM_ZH_HEIGHT) / 2, loading, ink);
     return ASTER_OK;
 }
 
