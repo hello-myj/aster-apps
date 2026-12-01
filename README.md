@@ -4,6 +4,8 @@ Aster 应用项目集合：一个应用对应一个独立文件夹，项目代�
 
 ## 应用与支持设备
 
+- [3D 基准测试](GraphicsBench/README.md) 使用自制多边形场景测 FPS 和绘制耗时，可对比图形加速与软件路径。
+- [Freedoom](Freedoom/README.md) 用 DoomGeneric 在鱼鹰 P4C5 上运行官方 Phase 1，支持触控摇杆，并记录实际帧率。
 - [录音机](VoiceRecorder/README.md) 使用 ABI 4.6 连续麦克风接口，将 WAV 写入 SD 卡并支持回听。
 
 商城按设备上报的板型、AOT 架构、ABI、能力和屏幕筛选版本。鱼鹰光电 P4C5 与 FAKE POD NANO PRO 同为 RISC-V，商城仍使用各自的板型 ID。

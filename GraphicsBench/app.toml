@@ -1,0 +1,20 @@
+[app]
+id = "aster.graphicsbench"
+name = "3D 基准测试"
+description = "以帧为尺，丈量三维世界。"
+version = "0.1.7"
+abi_min = "4.7"
+aot = true
+optimize = "O3"
+orientation = "portrait"
+category = "tool"
+stack = 32768
+initial_memory = 1572864
+max_memory = 3145728
+heap = 1048576
+requires = ["display"]
+optional = ["graphics-accel", "touch"]
+sources = ["src/main.c", "src/scene.c"]
+
+[sdk]
+target = "riscv"
