@@ -1,7 +1,7 @@
 [app]
 id = "aster.recorder"
 name = "录音机"
-description = "连续录音，保存到 SD 卡，随时回听。"
+description = "把这一刻留在声音里。"
 version = "0.1.0"
 abi = "4.6.0"
 abi_min = "4.6"

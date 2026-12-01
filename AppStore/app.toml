@@ -1,7 +1,7 @@
 [app]
 id = "aster.store"
 name = "Aster 商城"
-description = "按设备兼容性浏览、下载和安装应用及资源。"
+description = "把新发现装进口袋。"
 version = "0.3.4"
 orientation = "landscape"
 icon = "assets/icon.bin"
