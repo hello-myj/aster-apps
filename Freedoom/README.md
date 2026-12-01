@@ -16,17 +16,19 @@
 
 ## 构建和数据
 
-`tools/build_engine.py` 构建固定提交的 DoomGeneric 源码。使用 ABI 4.7 以上的 Aster SDK，构建目标选择 `riscv`。
+使用 ABI 4.7 的 SDK 源码版和对应的 RISC-V AOT 编译器。应用包含鱼鹰 P4C5 的板型限制，板型 ID 为 `osptek-p4-st7102`。从本目录运行以下命令，`ASTER_WASI_SDK` 指向包含 `bin/clang` 和 `bin/llvm-ar` 的 WASI 工具链目录，Windows 使用对应的 `.exe`。首条命令准备固定版本 libc 和编译器内建库，第二条编译固定提交的 DoomGeneric 并生成内置中文字形。
 
 ```sh
-python tools/render_music.py --soundfont /path/to/TimGM6mb.sf2
+python ../OpenOMF/tools/prepare-engine-deps.py --sdk ../../aster-sdk
 python tools/build_engine.py
 aster build . --target riscv --aot
+aster verify dist/riscv/aster.freedoom.ast
+aster deploy dist/riscv/aster.freedoom.ast --target riscv --port PORT --run
 ```
 
 将官方 Phase 1 的 `freedoom1.wad` 放在 SD 卡根目录，或应用私有的 `/aster/apps/aster.freedoom/data` 目录。测试所用为 0.13.0，SHA-256 `7323bcc168c5a45ff10749b339960e98314740a734c30d4b9f3337001f9e703d`。
 
-输出安装包为 `dist/riscv/aster.freedoom.ast`。`render_music.py` 通过 FluidSynth 和 FFmpeg 转换官方 WAD 中的 41 首 MIDI。Windows 可使用 WSL 内的工具。把生成的 MP3 放在 SD 卡根目录的 `freedoom-music/`，以便现有安装器只加载程序包。
+将 `PORT` 换成开发板串口。安装包包含程序、桌面图标和汉化字形。配乐可用 `python tools/render_music.py --soundfont /path/to/TimGM6mb.sf2` 通过 FluidSynth 和 FFmpeg 转换官方 WAD 中的 41 首 MIDI。Windows 可使用 WSL 内的工具。将生成的 MP3 放在 SD 卡根目录的 `freedoom-music/`。
 
 游戏音效按需从 WAD 读取，由 Aster 混音，最多同时播放四路。音乐使用 Aster 后台播放器，游戏内音乐音量支持静音和恢复。第四章沿用 DoomGeneric 的曲目映射。
 
@@ -51,6 +53,8 @@ aster build . --target riscv --aot
 DoomGeneric 固定提交 `e257a09527062bfb986b6e5e0780839b6cbd5b71`，引擎源文件遵循 GPL 许可。 [DoomGeneric 源码](https://github.com/ozkl/doomgeneric/tree/e257a09527062bfb986b6e5e0780839b6cbd5b71)
 
 Freedoom 的关卡、美术和音频按上游 BSD 许可证使用。 [Freedoom 0.13.0 官方发布](https://github.com/freedoom/freedoom/releases/tag/v0.13.0)
+
+应用图标沿用 Freedoom Phase 1 0.13.0 的桌面图标，以 `playa2a8` 角色精灵为图案。 [上游构建规则](https://github.com/freedoom/freedoom/blob/v0.13.0/dist/Makefile) · [图标许可](assets/COPYING-FREEDOOM.txt)
 
 12 像素界面字形从同仓库固定版本的 Fusion Pixel 简体中文 BDF 提取，采用 SIL Open Font License 1.1。 [字体来源与许可](../PAL/port/font-sources/README.md)
 

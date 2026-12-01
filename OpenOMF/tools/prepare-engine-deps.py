@@ -82,11 +82,12 @@ def main():
         with tarfile.open(D / FILES[1][0]) as t:
             m = next(m for m in t if m.isfile() and m.name.endswith(".a"))
             write("libclang_builtins.a", t.extractfile(m).read())
-    ar = (
-        Path(os.environ["ASTER_WASI_SDK"]) / "bin/llvm-ar"
-        if os.environ.get("ASTER_WASI_SDK") and os.name != "nt"
-        else args.sdk / "toolchain/wasi-sdk-24.0-x86_64-windows/bin/llvm-ar.exe"
+    exe = "llvm-ar.exe" if os.name == "nt" else "llvm-ar"
+    platform = "windows" if os.name == "nt" else "linux"
+    toolchain = Path(os.environ["ASTER_WASI_SDK"]) if os.environ.get("ASTER_WASI_SDK") else (
+        args.sdk / f"toolchain/wasi-sdk-24.0-x86_64-{platform}"
     )
+    ar = toolchain / "bin" / exe
     if not ar.exists():
         raise FileNotFoundError(ar)
     shutil.copyfile(D / "wasi/lib/wasm32-wasi/libc.a", D / "libasterc.a")

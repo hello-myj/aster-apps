@@ -8,6 +8,7 @@ aot = true
 optimize = "O3"
 orientation = "portrait"
 category = "game"
+icon = "assets/icon.bin"
 stack = 65536
 initial_memory = 13631488
 max_memory = 16777216

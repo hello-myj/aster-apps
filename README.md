@@ -4,8 +4,8 @@ Aster 应用项目集合：一个应用对应一个独立文件夹，项目代�
 
 ## 应用与支持设备
 
-- [3D 基准测试](GraphicsBench/README.md) 使用自制多边形场景测 FPS 和绘制耗时，可对比图形加速与软件路径。
-- [Freedoom](Freedoom/README.md) 用 DoomGeneric 在鱼鹰 P4C5 上运行官方 Phase 1，支持触控摇杆，并记录实际帧率。
+- [3D 基准测试](GraphicsBench/README.md) 使用 ABI 4.7 的可选图形加速，分别报告光栅绘制和实际场景帧率。可在同一设备上切换加速与软件路径。
+- [自由毁灭 · Freedoom](Freedoom/README.md) 用 DoomGeneric 在鱼鹰 P4C5 上动态加载完整 Phase 1 单人战役，包含四章共 36 关，支持简体中文、触屏和 SD 卡存档。
 - [录音机](VoiceRecorder/README.md) 使用 ABI 4.6 连续麦克风接口，将 WAV 写入 SD 卡并支持回听。
 
 商城按设备上报的板型、AOT 架构、ABI、能力和屏幕筛选版本。鱼鹰光电 P4C5 与 FAKE POD NANO PRO 同为 RISC-V，商城仍使用各自的板型 ID。
@@ -29,6 +29,8 @@ aster deploy HiFiPlayer/dist/riscv/aster.hifi.ast --target riscv --port PORT --r
 ```
 
 将 `PORT` 换成实际串口。播放器的歌词艺术字和试听资源包含在包内。带独立资源树的游戏需要将对应版本的程序与资源一起安装。游戏资源准备、构建和上架命令见 [商城应用构建](docs/market-apps.zh-CN.md)。
+
+桌面简介取自 `[app].description`，图标取自 `[app].icon` 指向的 ASTI 文件。更新时重新打包，按原安装方式覆盖对应应用。独立资源树随包一起更新，固件保留应用数据和存档。
 
 [AppStore](AppStore/README.md) 是设备端商城；[StoreServer](StoreServer/README.md) 提供本地目录和下载服务。从仓库根运行 `python -m StoreServer serve` 可启动本地服务。[StoreDemo](StoreDemo/README.md) 是带独立资源的安装测试工程。公网目录由 [发布配置](https://github.com/hello-myj/aster-releases/blob/main/publication.json) 选择应用。协议、断点续传及版本兼容规则见 [应用与资源分发](docs/app-store-plan.zh-CN.md)。
 

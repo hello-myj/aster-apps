@@ -89,3 +89,7 @@ PAL 的 P4 原生 UI 字体由固定版本 Aster 18px cpfont 子集生成，基�
 ## HiFiPlayer / Aster 音乐
 
 动态歌词的视觉设计参考了 Folia。播放器随包分发 Noto Serif SC 和 Noto Sans SC 的字形子集及各自的 OFL-1.1 许可。设计参考、字库来源和版权声明见[播放器 README](HiFiPlayer/README.md#动态歌词的设计参考与字体)。
+
+## Freedoom
+
+DoomGeneric 按上游 GPL 条款编译。使用的 Freedoom Phase 1 0.13.0 IWAD 和桌面图标遵循上游 BSD 条款。中文界面使用 Fusion Pixel Font 的 OFL-1.1 字形子集。配乐使用上游 MIDI 与另行提供的 SoundFont 生成。保留各资源对应的版权与许可，见 [Freedoom 来源说明](Freedoom/README.md#第三方来源) 和 [图标许可](Freedoom/assets/COPYING-FREEDOOM.txt)。

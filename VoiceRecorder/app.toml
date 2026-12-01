@@ -2,6 +2,7 @@
 id = "aster.recorder"
 name = "录音机"
 description = "把这一刻留在声音里。"
+icon = "assets/icon.bin"
 version = "0.1.0"
 abi = "4.6.0"
 abi_min = "4.6"

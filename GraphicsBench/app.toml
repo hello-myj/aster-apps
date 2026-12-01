@@ -8,6 +8,7 @@ aot = true
 optimize = "O3"
 orientation = "portrait"
 category = "tool"
+icon = "assets/icon.bin"
 stack = 32768
 initial_memory = 1572864
 max_memory = 3145728

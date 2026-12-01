@@ -28,3 +28,5 @@ aster deploy dist/riscv/aster.graphicsbench.ast --target riscv --port PORT --run
 ```
 
 将 `PORT` 换成开发板串口。Xtensa 板使用 `--target xtensa`，对应的包位于 `dist/xtensa`。需要至少 224×240 的应用坐标空间和普通 RGB565 表面。
+
+图形加速在清单中声明为可选能力。源码版模拟器可检查布局、分辨率切换和软件绘制，实机的加速收益使用同一档位与分辨率对比 `AUTO` 和 `CPU`。应用的 96×96 图标随 AST 一起安装。
