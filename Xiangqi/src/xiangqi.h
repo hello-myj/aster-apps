@@ -28,7 +28,7 @@ int xq_evaluate(const xq_board *b);
 typedef struct {
     xq_board board;
     xq_move moves[XQ_MOVES], best;
-    int count, index, depth, alpha, beta, score, ply, entered, original_alpha, check;
+    int count, index, depth, alpha, beta, score, ply, entered, original_alpha, king;
     uint32_t key;
 } xq_node;
 
@@ -47,10 +47,12 @@ typedef struct {
     xq_node stack[XQ_DEPTH];
     xq_board root;
     xq_move best;
-    unsigned nodes, limit;
-    int top, iteration, completed, max_depth, done;
+    int16_t root_scores[XQ_MOVES];
+    uint32_t root_key, seed;
+    unsigned nodes, limit, time_ms;
+    int top, iteration, completed, max_depth, quiescence, variety, done;
 } xq_search;
 
-void xq_search_begin(xq_search *s, const xq_board *b, int level);
+void xq_search_begin(xq_search *s, const xq_board *b, int level, uint32_t seed);
 void xq_search_step(xq_search *s, unsigned budget);
 #endif

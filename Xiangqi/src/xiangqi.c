@@ -103,14 +103,18 @@ int xq_valid(const xq_board *b)
     return red == 1 && black == 1;
 }
 
-int xq_check(const xq_board *b, int side)
+static int find_king(const xq_board *b, int side)
 {
-    int king = -1;
-    for (int i = 0; i < 90; i++)
-        if (b->sq[i] == side) {
-            king = i;
-            break;
-        }
+    int row = side > 0 ? 7 : 0;
+    for (int y = row; y < row + 3; y++)
+        for (int x = 3; x <= 5; x++)
+            if (b->sq[y * 9 + x] == side)
+                return y * 9 + x;
+    return -1;
+}
+
+static int check_at(const xq_board *b, int side, int king)
+{
     if (king < 0)
         return 1;
     int x = king % 9, y = king / 9;
@@ -159,6 +163,11 @@ int xq_check(const xq_board *b, int side)
             }
     return 0;
 }
+
+int xq_check(const xq_board *b, int side)
+{
+    return check_at(b, side, find_king(b, side));
+}
 #ifdef XQ_TEST_REFERENCE
 int xq_check_reference(const xq_board *b, int side)
 {
@@ -184,20 +193,23 @@ void xq_apply(xq_board *out, const xq_board *b, xq_move m)
     out->quiet = (capture || ab(p) == XQ_PAWN) ? 0 : (uint16_t)(b->quiet + 1);
 }
 
+static void add_move(xq_move *out, int *n, int from, int to)
+{
+    if (*n < XQ_MOVES)
+        out[(*n)++] = (xq_move){(uint8_t)from, (uint8_t)to};
+}
+
 static void candidate(const xq_board *b, xq_move *out, int *n, int from, int x, int y, int captures)
 {
-    if (x < 0 || x > 8 || y < 0 || y > 9 || *n >= XQ_MOVES)
+    if (x < 0 || x > 8 || y < 0 || y > 9)
         return;
     int to = y * 9 + x;
     if ((captures && !b->sq[to]) || sign(b->sq[to]) == b->side || !attacks(b, from, to))
         return;
-    xq_move m = {(uint8_t)from, (uint8_t)to};
-    xq_board next;
-    xq_apply(&next, b, m);
-    if (!xq_check(&next, b->side))
-        out[(*n)++] = m;
+    add_move(out, n, from, to);
 }
 
+/* Generate by piece movement. Search checks king safety only for moves it visits. */
 static int generate(const xq_board *b, xq_move *out, int captures)
 {
     static const int axes[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
@@ -215,20 +227,18 @@ static int generate(const xq_board *b, xq_move *out, int captures)
                     int tx = x + axes[d][0] * k, ty = y + axes[d][1] * k;
                     if (tx < 0 || tx > 8 || ty < 0 || ty > 9)
                         break;
-                    int occupied = b->sq[ty * 9 + tx] != 0;
-                    if (kind == XQ_ROOK) {
-                        candidate(b, out, &n, f, tx, ty, captures);
-                        if (occupied)
-                            break;
-                    } else if (!screen) {
-                        if (occupied)
-                            screen = 1;
-                        else
-                            candidate(b, out, &n, f, tx, ty, captures);
-                    } else if (occupied) {
-                        candidate(b, out, &n, f, tx, ty, captures);
+                    int to = ty * 9 + tx, target = b->sq[to];
+                    if (!target) {
+                        if (!screen && !captures)
+                            add_move(out, &n, f, to);
+                        continue;
+                    }
+                    if (kind == XQ_ROOK || screen) {
+                        if (target * b->side < 0)
+                            add_move(out, &n, f, to);
                         break;
                     }
+                    screen = 1;
                 }
             }
         } else if (kind == XQ_HORSE) {
@@ -242,9 +252,9 @@ static int generate(const xq_board *b, xq_move *out, int captures)
         } else if (kind == XQ_KING) {
             for (int d = 0; d < 4; d++)
                 candidate(b, out, &n, f, x + axes[d][0], y + axes[d][1], captures);
-            for (int t = 0; t < 90; t++)
-                if (b->sq[t] == -p)
-                    candidate(b, out, &n, f, t % 9, t / 9, captures);
+            int other = find_king(b, -p);
+            if (other >= 0 && other % 9 == x && !between(b, f, other))
+                add_move(out, &n, f, other);
         } else {
             candidate(b, out, &n, f, x, y - b->side, captures);
             if (crossed(y, b->side)) {
@@ -258,7 +268,18 @@ static int generate(const xq_board *b, xq_move *out, int captures)
 
 int xq_legal(const xq_board *b, xq_move *out)
 {
-    return generate(b, out, 0);
+    int king = find_king(b, b->side);
+    if (king < 0)
+        return 0;
+    int count = generate(b, out, 0), legal = 0;
+    for (int i = 0; i < count; i++) {
+        xq_move m = out[i];
+        xq_board next;
+        xq_apply(&next, b, m);
+        if (!check_at(&next, b->side, m.from == king ? m.to : king))
+            out[legal++] = m;
+    }
+    return legal;
 }
 
 static const int value[8] = {0, 20000, 190, 200, 420, 950, 460, 110};
@@ -294,20 +315,26 @@ int xq_evaluate(const xq_board *b)
             if (k == XQ_ROOK)
                 rooks[which]++;
             const int dx[4] = {1, -1, 0, 0}, dy[4] = {0, 0, 1, -1};
-            for (int d = 0; d < 4; d++)
+            for (int d = 0; d < 4; d++) {
+                int screen = 0;
                 for (int n = 1; n < 10; n++) {
                     int xx = x + dx[d] * n, yy = y + dy[d] * n;
                     if (xx < 0 || xx > 8 || yy < 0 || yy > 9)
                         break;
                     int target = b->sq[yy * 9 + xx];
-                    if (!target)
-                        v += k == XQ_ROOK ? 4 : 2;
-                    else {
-                        if (sign(target) != s)
-                            v += 6;
+                    if (!target) {
+                        if (!screen)
+                            v += k == XQ_ROOK ? 4 : 2;
+                    } else if (k == XQ_ROOK || screen) {
+                        if (sign(target) != s) {
+                            int threat = ab(target) == XQ_KING ? 12 : value[ab(target)] / 128;
+                            v += 6 + (k == XQ_CANNON ? threat : 0);
+                        }
                         break;
-                    }
+                    } else
+                        screen = 1;
                 }
+            }
             v += center * (k == XQ_ROOK ? 3 : 5);
         }
         if (k == XQ_GUARD || k == XQ_ELEPHANT)
@@ -333,12 +360,22 @@ int xq_evaluate(const xq_board *b)
     return score * b->side + 8;
 }
 
+static const uint32_t turn_key = 0x85ebca6bu;
+
+static uint32_t piece_key(int square, int piece)
+{
+    uint32_t key = (uint32_t)((piece + 7) * 90 + square + 1) * 0x9e3779b9u;
+    key = (key ^ (key >> 16)) * 0x21f0aaadu;
+    return key ^ (key >> 15);
+}
+
 static uint32_t position_key(const xq_board *b)
 {
-    uint32_t h = 2166136261u;
+    uint32_t key = b->side > 0 ? turn_key : 0;
     for (int i = 0; i < 90; i++)
-        h = (h ^ (uint8_t)b->sq[i]) * 16777619u;
-    return (h ^ (uint8_t)b->side) * 16777619u;
+        if (b->sq[i])
+            key ^= piece_key(i, b->sq[i]);
+    return key;
 }
 
 static int same(xq_move a, xq_move b)
@@ -351,24 +388,56 @@ static void root_iteration(xq_search *s)
     xq_node *n = &s->stack[0];
     memset(n, 0, sizeof(*n));
     n->board = s->root;
+    n->key = s->root_key;
     n->depth = s->iteration;
     n->alpha = -30000;
     n->beta = 30000;
     s->top = 0;
 }
 
-void xq_search_begin(xq_search *s, const xq_board *b, int level)
+void xq_search_begin(xq_search *s, const xq_board *b, int level, uint32_t seed)
 {
+    static const struct {
+        int depth, quiescence, variety;
+        unsigned nodes, time_ms;
+    } levels[] = {
+        {3, 3, 18, 5000, 250},
+        {4, 4, 10, 24000, 600},
+        {6, 5, 6, 80000, 1100},
+    };
+    if (level < 0 || level >= (int)(sizeof(levels) / sizeof(levels[0])))
+        level = 1;
     memset(s, 0, sizeof(*s));
     s->root = *b;
+    s->root_key = position_key(b);
     s->iteration = 1;
-    s->max_depth = level == 0 ? 3 : level == 1 ? 6 : 8;
-    s->limit = level == 0 ? 15000 : level == 1 ? 150000 : 600000;
+    s->max_depth = levels[level].depth;
+    s->quiescence = levels[level].quiescence;
+    s->seed = seed;
+    s->variety = seed ? levels[level].variety : 0;
+    s->limit = levels[level].nodes;
+    s->time_ms = levels[level].time_ms;
     xq_move moves[XQ_MOVES];
     int n = xq_legal(b, moves);
     s->best = n ? moves[0] : (xq_move){255, 255};
-    s->done = !n;
+    s->done = n <= 1;
     root_iteration(s);
+}
+
+static xq_move root_choice(const xq_search *s, const xq_node *root, int score)
+{
+    if (!s->variety || ab(score) > 28000)
+        return root->best;
+    xq_move options[XQ_MOVES];
+    unsigned count = 0;
+    for (int i = 0; i < root->count; i++)
+        if (s->root_scores[i] >= score - s->variety)
+            options[count++] = root->moves[i];
+    uint32_t random = s->seed;
+    random ^= random << 13;
+    random ^= random >> 17;
+    random ^= random << 5;
+    return count ? options[random % count] : root->best;
 }
 
 static void finish_node(xq_search *s, int score)
@@ -386,7 +455,7 @@ static void finish_node(xq_search *s, int score)
     }
     if (!s->top) {
         if (n->best.from < 90)
-            s->best = n->best;
+            s->best = root_choice(s, n, score);
         s->completed = s->iteration;
         if (++s->iteration > s->max_depth || s->nodes >= s->limit || ab(score) > 28000) {
             s->done = 1;
@@ -399,9 +468,13 @@ static void finish_node(xq_search *s, int score)
     s->top--;
     xq_node *p = &s->stack[s->top];
     score = -score;
+    if (!s->top)
+        s->root_scores[p->index - 1] = (int16_t)score;
     if (score > p->score) {
         p->score = score;
         p->best = move;
+        if (!s->top && !s->completed)
+            s->best = move;
     }
     if (score > p->alpha)
         p->alpha = score;
@@ -447,10 +520,9 @@ void xq_search_step(xq_search *s, unsigned budget)
             n->score = -30000;
             n->best = (xq_move){255, 255};
             n->original_alpha = n->alpha;
-            n->key = position_key(&n->board);
             /* Search-path repetition is a draw; do not cache its path-dependent score. */
             int repeat = 0;
-            for (int i = 0; i < s->top; i++)
+            for (int i = s->top - 2; i >= 0; i -= 2)
                 if (s->stack[i].key == n->key && !memcmp(s->stack[i].board.sq, n->board.sq, 90)) {
                     repeat = 1;
                     break;
@@ -462,7 +534,7 @@ void xq_search_step(xq_search *s, unsigned budget)
             }
             xq_entry *e = &s->table[n->key & (XQ_TT - 1)];
             xq_move preferred = (xq_move){255, 255};
-            if (e->key == n->key) {
+            if (e->bound && e->key == n->key) {
                 preferred = e->best;
                 if (s->top && n->depth > 0 && e->depth >= n->depth &&
                     (e->bound == 1 || (e->bound == 2 && e->score <= n->alpha) ||
@@ -472,14 +544,17 @@ void xq_search_step(xq_search *s, unsigned budget)
                     continue;
                 }
             }
-            if (!s->top && s->completed)
-                preferred = s->best;
-            n->check = xq_check(&n->board, n->board.side);
-            if (n->ply >= XQ_DEPTH - 2 || n->depth <= -5) {
+            n->king = find_king(&n->board, n->board.side);
+            if (n->king < 0) {
+                finish_node(s, -29000 + n->ply);
+                continue;
+            }
+            if (n->ply >= XQ_DEPTH - 2 || n->depth <= -s->quiescence) {
                 finish_node(s, xq_evaluate(&n->board));
                 continue;
             }
-            if (n->depth <= 0 && !n->check) {
+            int captures = n->depth <= 0 && !check_at(&n->board, n->board.side, n->king);
+            if (captures) {
                 n->score = xq_evaluate(&n->board);
                 if (n->score >= n->beta) {
                     finish_node(s, n->score);
@@ -487,35 +562,43 @@ void xq_search_step(xq_search *s, unsigned budget)
                 }
                 if (n->score > n->alpha)
                     n->alpha = n->score;
-                n->count = generate(&n->board, n->moves, 1);
-            } else {
-                n->count = xq_legal(&n->board, n->moves);
-                if (!n->count) {
-                    finish_node(s, -29000 + n->ply);
-                    continue;
-                }
             }
-            for (int i = 1; i < n->count; i++) {
+            n->count = generate(&n->board, n->moves, captures);
+            int order[XQ_MOVES];
+            for (int i = 0; i < n->count; i++) {
                 xq_move m = n->moves[i];
                 int j = i, key = order_value(s, n, m, preferred);
-                while (j && order_value(s, n, n->moves[j - 1], preferred) < key) {
+                while (j && order[j - 1] < key) {
                     n->moves[j] = n->moves[j - 1];
+                    order[j] = order[j - 1];
                     j--;
                 }
                 n->moves[j] = m;
+                order[j] = key;
             }
         }
         if (n->index >= n->count) {
-            finish_node(s, n->score);
+            finish_node(s, n->score == -30000 ? -29000 + n->ply : n->score);
             continue;
         }
         xq_move m = n->moves[n->index++];
-        xq_node *child = &s->stack[++s->top];
-        memset(child, 0, sizeof(*child));
+        if (!s->top)
+            s->root_scores[n->index - 1] = -30000;
+        xq_node *child = &s->stack[s->top + 1];
         xq_apply(&child->board, &n->board, m);
+        if (check_at(&child->board, n->board.side, m.from == n->king ? m.to : n->king))
+            continue;
+        /* Resolve near-best root candidates so cutoff bounds cannot be picked as moves. */
+        int alpha = !s->top && s->variety ? n->alpha - s->variety - 1 : n->alpha;
+        s->top++;
+        child->entered = child->index = 0;
         child->depth = n->depth - 1;
         child->ply = n->ply + 1;
         child->alpha = -n->beta;
-        child->beta = -n->alpha;
+        child->beta = -alpha;
+        int piece = n->board.sq[m.from], capture = n->board.sq[m.to];
+        child->key = n->key ^ turn_key ^ piece_key(m.from, piece) ^ piece_key(m.to, piece);
+        if (capture)
+            child->key ^= piece_key(m.to, capture);
     }
 }

@@ -111,6 +111,13 @@ int main(void)
     b.sq[22] = 0;
     b.sq[49] = 7;
     assert(!xq_check(&b, -1) && xq_legal(&b, moves) == 0);
+    static xq_search s;
+    xq_search_begin(&s, &b, 2, 1);
+    assert(s.done && s.best.from == 255);
+    b.sq[14] = 0;
+    assert(xq_legal(&b, moves) == 1 && moves[0].from == 4 && moves[0].to == 5);
+    xq_search_begin(&s, &b, 2, 1);
+    assert(s.done && s.nodes == 0 && s.best.from == 4 && s.best.to == 5);
     /* Each generated move preserves the moving side's king. */
     xq_reset(&b);
     int n = xq_legal(&b, moves);
@@ -121,27 +128,54 @@ int main(void)
         assert(next.side == -1);
     }
     /* Search advances in bounded steps and returns a legal move without mutation. */
-    static xq_search s;
     xq_board original = b;
-    xq_search_begin(&s, &b, 1);
-    unsigned calls = 0;
-    while (!s.done && calls++ < 100000) {
-        unsigned old = s.nodes;
-        xq_search_step(&s, 7);
-        assert(s.nodes - old <= 7);
+    const unsigned time_limits[] = {250, 600, 1100};
+    unsigned previous_limit = 0;
+    for (int level = 0; level < 3; level++) {
+        xq_search_begin(&s, &b, level, 1);
+        assert(s.limit > previous_limit && s.time_ms == time_limits[level]);
+        previous_limit = s.limit;
+        for (unsigned calls = 0; !s.done && calls < 100000; calls++) {
+            unsigned old = s.nodes;
+            int completed = s.completed;
+            xq_move best = s.best;
+            xq_search_step(&s, 7);
+            assert(s.nodes - old <= 7);
+            if (s.completed != completed)
+                assert(has(s.best.from, s.best.to));
+            else if (completed)
+                assert(s.best.from == best.from && s.best.to == best.to);
+        }
+        assert(s.done && s.nodes <= s.limit && s.completed >= 1 &&
+               !memcmp(&b, &original, sizeof(b)) && has(s.best.from, s.best.to));
     }
-    assert(s.done && s.completed >= 1 && !memcmp(&b, &original, sizeof(b)) &&
-           has(s.best.from, s.best.to));
+    /* A symmetric opening has several comparable choices even at challenge level. */
+    xq_move first = {255, 255};
+    int varied = 0;
+    for (uint32_t seed = 1; seed <= 12 && !varied; seed++) {
+        xq_search_begin(&s, &b, 2, seed);
+        while (s.completed < 2 && !s.done)
+            xq_search_step(&s, 8);
+        assert(s.completed == 2 && has(s.best.from, s.best.to));
+        if (seed == 1)
+            first = s.best;
+        else
+            varied = s.best.from != first.from || s.best.to != first.to;
+    }
+    assert(varied);
     /* Do not trade a cannon for the corner horse when the rook recaptures. */
     xq_reset(&b);
     xq_board response;
     xq_apply(&response, &b, (xq_move){54, 45});
-    xq_search_begin(&s, &response, 1);
-    for (unsigned steps = 0; !s.done && steps < 1000000; steps++)
-        xq_search_step(&s, 64);
-    printf("Opening response %u->%u depth=%d nodes=%u\n", s.best.from, s.best.to, s.completed,
-           s.nodes);
-    assert(s.done && !(s.best.from == 19 && s.best.to == 82));
+    for (int level = 0; level < 3; level++) {
+        xq_search_begin(&s, &response, level, 3);
+        for (unsigned steps = 0; !s.done && steps < 1000000; steps++)
+            xq_search_step(&s, 64);
+        printf("Opening level=%d response %u->%u depth=%d nodes=%u\n", level, s.best.from,
+               s.best.to, s.completed, s.nodes);
+        assert(s.done && !(s.best.from == 19 && s.best.to == 82) &&
+               !(s.best.from == 25 && s.best.to == 88));
+    }
     /* A defended pawn can be a forced mate, not just a material exchange. */
     memset(&b, 0, sizeof(b));
     b.side = 1;
@@ -154,7 +188,7 @@ int main(void)
     b.sq[12] = 5;
     b.sq[13] = -7;
     assert(!xq_check(&b, -1));
-    xq_search_begin(&s, &b, 2);
+    xq_search_begin(&s, &b, 2, 7);
     for (unsigned steps = 0; !s.done && steps < 1000000; steps++)
         xq_search_step(&s, 64);
     xq_board mate;

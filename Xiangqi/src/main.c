@@ -33,7 +33,7 @@ static uint8_t destinations[90];
 static int width, height, cell, bx, by, radius, small, selected = -1, dirty = 1, menu, result,
                                                        reason, thinking, paused;
 static int pressed = -1, down_x, down_y, dialog_x, dialog_y, dialog_w;
-static uint32_t ai_started, ai_draw;
+static uint32_t ai_started;
 static int32_t sounds[4];
 static int end_dialog;
 static int frame_mode = -1;
@@ -638,19 +638,23 @@ ASTER_APP_EXPORT void aster_app_event(const aster_event_t *e)
             sound_cue(cue, retry_pitch, retry_gain);
         }
         if (!menu && !result && !game.mode && board()->side != game.human) {
+            uint32_t slice = aster_time_now_ms();
             if (!thinking) {
-                xq_search_begin(&search, board(), game.level);
+                ai_started = slice;
+                uint32_t seed = slice ^ (game.sequence * 0x9e3779b9u);
+                xq_search_begin(&search, board(), game.level, seed ? seed : 1);
                 thinking = 1;
-                ai_started = ai_draw = now;
                 dirty = 1;
             }
-            uint32_t slice = now;
-            unsigned limit = 0;
-            while (!search.done && limit++ < 2048 &&
-                   (uint32_t)(aster_time_now_ms() - slice) < (uint32_t)(small ? 16 : 24))
-                xq_search_step(&search, 1);
-            uint32_t allowance = game.level == 0 ? 400 : game.level == 1 ? 1500 : 3000;
-            if (search.done || (uint32_t)(now - ai_started) >= allowance) {
+            uint32_t slice_ms = small ? 16 : 24;
+            now = aster_time_now_ms();
+            for (unsigned work = 0; !search.done && work < 2048 && now - slice < slice_ms &&
+                                    now - ai_started < search.time_ms;
+                 work += 4) {
+                xq_search_step(&search, 4);
+                now = aster_time_now_ms();
+            }
+            if (search.done || now - ai_started >= search.time_ms) {
                 aster_printf("Xiangqi AI depth=%d nodes=%u ms=%u", search.completed, search.nodes,
                              (unsigned)(now - ai_started));
                 if (search.best.from < 90)
