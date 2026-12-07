@@ -1,0 +1,21 @@
+[app]
+id = "aster.reader"
+name = "Aster 阅读"
+description = "从 SD 卡读小说，回到上一次读到的地方。"
+version = "0.1.7"
+abi = "4.6.0"
+abi_min = "4.6"
+aot = true
+optimize = "Os"
+category = "tool"
+stack = 32768
+initial_memory = 524288
+max_memory = 4194304
+heap = 262144
+requires = ["display", "touch", "filesystem"]
+permissions = ["fs", "sd", "kv"]
+sources = ["src/main.c", "src/book.c", "src/scroll.c"]
+assets = ["text/gbk.bin"]
+
+[sdk]
+target = "riscv"
