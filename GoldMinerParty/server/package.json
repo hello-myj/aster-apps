@@ -1,0 +1,9 @@
+{
+  "name": "aster-mineparty-server",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node index.cjs", "test": "node --test ../tests/server.test.cjs" },
+  "dependencies": { "ws": "8.23.1" }
+}
