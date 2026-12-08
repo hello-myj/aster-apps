@@ -1,8 +1,8 @@
 [app]
 id = "aster.reader"
 name = "Aster 阅读"
-description = "从 SD 卡读小说，回到上一次读到的地方。"
-version = "0.1.7"
+description = "故事留在那一页，等你回来。"
+version = "0.1.8"
 abi = "4.6.0"
 abi_min = "4.6"
 aot = true
