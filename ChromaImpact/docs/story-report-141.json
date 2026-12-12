@@ -1,0 +1,108 @@
+{
+  "appId": "aster.chromaimpact",
+  "appVersion": "1.4.1",
+  "abiTarget": "4.7.0",
+  "phase": "aster_app_event",
+  "trap": null,
+  "frame": 34775,
+  "paused": false,
+  "virtualMs": 1182316,
+  "presents": 34188,
+  "guestBytes": 5505024,
+  "guestPeakBytes": 5505024,
+  "hostAllocatedBytes": 460864,
+  "hostAllocationPeakBytes": 460864,
+  "handles": {
+    "surface": 1,
+    "effect": 4
+  },
+  "handlePeak": 6,
+  "abiCalls": {
+    "aster_display_get_info": 1,
+    "aster_surface_create": 1,
+    "strlen": 27998,
+    "aster_fs_open": 867,
+    "aster_fs_read": 665,
+    "aster_fs_close": 865,
+    "aster_fs_seek": 442,
+    "aster_time_now_ms": 142826,
+    "aster_audio_effect_load": 19,
+    "aster_audio_start_file": 69,
+    "aster_log": 347,
+    "aster_app_set_framerate": 1,
+    "aster_surface_acquire": 34188,
+    "aster_surface_present": 34188,
+    "aster_fs_write": 200,
+    "aster_audio_stop": 68,
+    "aster_audio_effect_play_ex": 5455,
+    "aster_audio_effect_load_memory": 1885,
+    "aster_audio_get_state": 8410,
+    "strcmp": 346,
+    "aster_audio_effect_unload": 1900
+  },
+  "frameTiming": {
+    "samples": 34775,
+    "meanMs": 2.134682401150259,
+    "maxMs": 9.8153999999995,
+    "p95RecentMs": 2.4376999999949476,
+    "recentSamples": 512
+  },
+  "desktopRGB565": true,
+  "stepMs": 34,
+  "elapsedMs": 1182316,
+  "version": "1.4.1",
+  "wasm": "fd642d0345f603bc918ee2f1a513eeb397f732db1fe87fa55f61300c5fc11755",
+  "won": 6,
+  "album": 63,
+  "allies": 63,
+  "paths": 2457,
+  "finished": 63,
+  "heapBase": 4892960,
+  "trials": 0,
+  "encore": 63,
+  "offers": [
+    {
+      "stage": 0,
+      "frame": 4883,
+      "signature": "a26d92e271cd9b1b9804f3362a4330e965511fc5c019dd09b3ba93f1ed33c41d"
+    },
+    {
+      "stage": 1,
+      "frame": 10154,
+      "signature": "1ec0d6c5b63d0fbc9ecadb4b8ead00e141059a2d3755c0b320b250cf097e6449"
+    },
+    {
+      "stage": 2,
+      "frame": 16090,
+      "signature": "4266c63b8277be981bf7582a05424aee89690ac2997a15ff3c511ed4d9c3a118"
+    },
+    {
+      "stage": 3,
+      "frame": 22931,
+      "signature": "a9ec14609c25484bda4b616268a8d1b7641d6e7f12cf4154c319f74aeaaa83c8"
+    }
+  ],
+  "cinematicFrames": 39,
+  "music": [
+    "res/audio/title.mp3",
+    "res/audio/district1.mp3",
+    "res/audio/walk.mp3",
+    "res/audio/den.mp3",
+    "res/audio/surge.mp3",
+    "res/audio/boss1.mp3",
+    "res/audio/ending.mp3",
+    "res/audio/trials.mp3",
+    "res/audio/district2.mp3",
+    "res/audio/nemesis.mp3",
+    "res/audio/boss2.mp3",
+    "res/audio/district3.mp3",
+    "res/audio/boss3.mp3",
+    "res/audio/district4.mp3",
+    "res/audio/boss4.mp3",
+    "res/audio/district5.mp3",
+    "res/audio/boss5.mp3",
+    "res/audio/district6.mp3",
+    "res/audio/boss6.mp3"
+  ],
+  "strikes": 5455
+}

@@ -1,0 +1,78 @@
+{
+  "id": "aster.chromaimpact",
+  "version": "1.3.3",
+  "wasm": "d454d5fa73c0fe3da1df724d9e5e9dce0ded31cc18a7b4e7ad0e6453e813fa85",
+  "stages": [
+    {
+      "won": true,
+      "area": 0,
+      "leg": 0,
+      "hero": 0,
+      "pace": 0,
+      "attempt": 0,
+      "frame": 395,
+      "ms": 13430,
+      "hp": 120,
+      "peak": 17,
+      "perfect": 2,
+      "hits": 17,
+      "badges": 1
+    },
+    {
+      "won": true,
+      "area": 0,
+      "leg": 1,
+      "hero": 0,
+      "pace": 0,
+      "attempt": 0,
+      "frame": 322,
+      "ms": 10948,
+      "hp": 120,
+      "peak": 7,
+      "perfect": 0,
+      "hits": 10,
+      "badges": 3
+    },
+    {
+      "won": true,
+      "area": 0,
+      "leg": 2,
+      "hero": 0,
+      "pace": 0,
+      "attempt": 0,
+      "frame": 337,
+      "ms": 11458,
+      "hp": 120,
+      "peak": 20,
+      "perfect": 2,
+      "hits": 20,
+      "badges": 7
+    }
+  ],
+  "sessions": [
+    {
+      "frames": 1193,
+      "presents": 1086,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 102,
+      "presents": 32,
+      "peak": 5505024,
+      "trap": null
+    }
+  ],
+  "locked": [
+    2,
+    3,
+    4
+  ],
+  "checkpoint": "f2c04cda4b88e05ba98b843ee3c055c4c2e93194101aff6c785b3f3948288df7",
+  "saved": {
+    "serial": 7,
+    "trials": 7,
+    "choice": 1,
+    "checkpoint": "f2c04cda4b88e05ba98b843ee3c055c4c2e93194101aff6c785b3f3948288df7"
+  }
+}

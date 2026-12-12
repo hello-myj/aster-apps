@@ -1,0 +1,368 @@
+[
+  {
+    "rival": "RYO",
+    "normalLinks": 1,
+    "moves": [
+      [
+        "ram",
+        "leap",
+        "hook"
+      ],
+      [
+        "stomp",
+        "ram",
+        "rush"
+      ],
+      [
+        "rush"
+      ],
+      [
+        "rush"
+      ]
+    ],
+    "proof": {
+      "burst": {
+        "name": "burst",
+        "move": "rush",
+        "frame": 259,
+        "atMs": 4144,
+        "meterBefore": 151,
+        "meterAfter": 51,
+        "releaseMs": 5152,
+        "releaseFrame": 322,
+        "warnTicks": 32,
+        "damaged": 0,
+        "perfect": true,
+        "evaded": true,
+        "recovered": true,
+        "endFrame": 389,
+        "returnDamage": 31,
+        "returnMs": 1184,
+        "unguardedDamage": 25,
+        "style": 0,
+        "wonSeconds": 23.184,
+        "hp": 120
+      },
+      "zenith": {
+        "name": "zenith",
+        "move": "rush",
+        "frame": 962,
+        "atMs": 15392,
+        "meterBefore": 300,
+        "meterAfter": 0,
+        "releaseMs": 17120,
+        "releaseFrame": 1070,
+        "warnTicks": 64,
+        "damaged": 0,
+        "perfect": true,
+        "evaded": true,
+        "recovered": true,
+        "endFrame": 1140,
+        "returnDamage": 55,
+        "returnMs": 1264,
+        "unguardedDamage": 39,
+        "style": 0,
+        "wonSeconds": 23.184,
+        "hp": 120
+      }
+    },
+    "replay": {
+      "dt": 34,
+      "frames": 680,
+      "style": 0,
+      "remainingHp": 120,
+      "attacks": [
+        [
+          "burst",
+          122,
+          150,
+          181
+        ],
+        [
+          "zenith",
+          452,
+          499,
+          532
+        ]
+      ]
+    }
+  },
+  {
+    "rival": "SAKU",
+    "normalLinks": 1,
+    "moves": [
+      [
+        "slide",
+        "leap",
+        "fly"
+      ],
+      [
+        "leap",
+        "slide"
+      ],
+      [
+        "leap"
+      ],
+      [
+        "leap"
+      ]
+    ],
+    "proof": {
+      "burst": {
+        "name": "burst",
+        "move": "leap",
+        "frame": 260,
+        "atMs": 4160,
+        "meterBefore": 152,
+        "meterAfter": 52,
+        "releaseMs": 5088,
+        "releaseFrame": 318,
+        "warnTicks": 28,
+        "damaged": 0,
+        "perfect": true,
+        "evaded": true,
+        "recovered": true,
+        "endFrame": 402,
+        "returnDamage": 55,
+        "returnMs": 1520,
+        "unguardedDamage": 23,
+        "style": 0,
+        "wonSeconds": 26.496,
+        "hp": 120
+      },
+      "zenith": {
+        "name": "zenith",
+        "move": "leap",
+        "frame": 945,
+        "atMs": 15120,
+        "meterBefore": 300,
+        "meterAfter": 0,
+        "releaseMs": 16400,
+        "releaseFrame": 1025,
+        "warnTicks": 44,
+        "damaged": 0,
+        "perfect": true,
+        "evaded": true,
+        "recovered": true,
+        "endFrame": 1126,
+        "returnDamage": 55,
+        "returnMs": 1680,
+        "unguardedDamage": 31,
+        "style": 0,
+        "wonSeconds": 26.496,
+        "hp": 120
+      }
+    },
+    "replay": {
+      "dt": 34,
+      "frames": 773,
+      "style": 0,
+      "remainingHp": 120,
+      "attacks": [
+        [
+          "burst",
+          123,
+          148,
+          187
+        ],
+        [
+          "zenith",
+          442,
+          477,
+          525
+        ],
+        [
+          "burst",
+          663,
+          688,
+          728
+        ]
+      ]
+    }
+  },
+  {
+    "rival": "SHION",
+    "normalLinks": 1,
+    "moves": [
+      [
+        "ram",
+        "sweep",
+        "hook"
+      ],
+      [
+        "leap",
+        "ram"
+      ],
+      [
+        "ram"
+      ],
+      [
+        "ram"
+      ]
+    ],
+    "proof": {
+      "burst": {
+        "name": "burst",
+        "move": "ram",
+        "frame": 343,
+        "atMs": 5488,
+        "meterBefore": 175,
+        "meterAfter": 75,
+        "releaseMs": 6448,
+        "releaseFrame": 403,
+        "warnTicks": 30,
+        "damaged": 0,
+        "perfect": true,
+        "evaded": true,
+        "recovered": true,
+        "endFrame": 485,
+        "returnDamage": 55,
+        "returnMs": 1392,
+        "unguardedDamage": 24,
+        "style": 0,
+        "wonSeconds": 25.136,
+        "hp": 101
+      },
+      "zenith": {
+        "name": "zenith",
+        "move": "ram",
+        "frame": 862,
+        "atMs": 13792,
+        "meterBefore": 300,
+        "meterAfter": 0,
+        "releaseMs": 15520,
+        "releaseFrame": 970,
+        "warnTicks": 64,
+        "damaged": 0,
+        "perfect": true,
+        "evaded": true,
+        "recovered": true,
+        "endFrame": 1049,
+        "returnDamage": 31,
+        "returnMs": 1376,
+        "unguardedDamage": 34,
+        "style": 0,
+        "wonSeconds": 25.136,
+        "hp": 101
+      }
+    },
+    "replay": {
+      "dt": 34,
+      "frames": 736,
+      "style": 0,
+      "remainingHp": 101,
+      "attacks": [
+        [
+          "burst",
+          162,
+          188,
+          226
+        ],
+        [
+          "zenith",
+          406,
+          455,
+          492
+        ],
+        [
+          "burst",
+          630,
+          654,
+          692
+        ]
+      ]
+    }
+  },
+  {
+    "rival": "HINA",
+    "normalLinks": 2,
+    "moves": [
+      [
+        "pulse",
+        "hail"
+      ],
+      [
+        "pulse",
+        "hail"
+      ],
+      [
+        "pulse"
+      ],
+      [
+        "hail"
+      ]
+    ],
+    "proof": {
+      "burst": {
+        "name": "burst",
+        "move": "pulse",
+        "frame": 240,
+        "atMs": 3840,
+        "meterBefore": 140,
+        "meterAfter": 40,
+        "releaseMs": 4528,
+        "releaseFrame": 283,
+        "warnTicks": 30,
+        "damaged": 0,
+        "perfect": false,
+        "evaded": true,
+        "recovered": true,
+        "endFrame": 332,
+        "returnDamage": 31,
+        "returnMs": 880,
+        "unguardedDamage": 11,
+        "style": 0,
+        "wonSeconds": 19.936,
+        "hp": 120
+      },
+      "zenith": {
+        "name": "zenith",
+        "move": "hail",
+        "frame": 752,
+        "atMs": 12032,
+        "meterBefore": 300,
+        "meterAfter": 0,
+        "releaseMs": 13088,
+        "releaseFrame": 818,
+        "warnTicks": 46,
+        "damaged": 0,
+        "perfect": false,
+        "evaded": true,
+        "recovered": true,
+        "endFrame": 895,
+        "returnDamage": 31,
+        "returnMs": 1312,
+        "unguardedDamage": 30,
+        "style": 0,
+        "wonSeconds": 19.936,
+        "hp": 120
+      }
+    },
+    "replay": {
+      "dt": 34,
+      "frames": 763,
+      "style": 0,
+      "remainingHp": 76,
+      "attacks": [
+        [
+          "burst",
+          114,
+          134,
+          157
+        ],
+        [
+          "zenith",
+          356,
+          387,
+          423
+        ],
+        [
+          "burst",
+          525,
+          546,
+          571
+        ]
+      ]
+    }
+  }
+]

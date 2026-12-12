@@ -1,0 +1,1511 @@
+{
+  "fps": 30,
+  "frames": 355,
+  "sections": [
+    {
+      "name": "solo",
+      "first": 0,
+      "source": 46,
+      "keys": {
+        "8": [
+          36
+        ],
+        "23": [
+          36
+        ]
+      },
+      "halfSpeed": [
+        [
+          7,
+          16
+        ],
+        [
+          22,
+          31
+        ]
+      ],
+      "last": 65
+    },
+    {
+      "name": "chain",
+      "first": 66,
+      "source": 59,
+      "keys": {
+        "5": [
+          36
+        ],
+        "12": [
+          36
+        ],
+        "19": [
+          36
+        ],
+        "28": [
+          36
+        ]
+      },
+      "halfSpeed": [],
+      "last": 124
+    },
+    {
+      "name": "heavy",
+      "first": 125,
+      "source": 52,
+      "keys": {
+        "4": [
+          "+36"
+        ],
+        "27": [
+          "-36"
+        ]
+      },
+      "halfSpeed": [
+        [
+          26,
+          37
+        ]
+      ],
+      "last": 188
+    },
+    {
+      "name": "air",
+      "first": 189,
+      "source": 44,
+      "keys": {
+        "5": [
+          57
+        ],
+        "10": [
+          36
+        ],
+        "18": [
+          36
+        ]
+      },
+      "halfSpeed": [
+        [
+          9,
+          15
+        ]
+      ],
+      "last": 239
+    },
+    {
+      "name": "shift",
+      "first": 240,
+      "source": 40,
+      "keys": {
+        "5": [
+          "+32",
+          22
+        ],
+        "7": [
+          "-32"
+        ]
+      },
+      "halfSpeed": [
+        [
+          7,
+          16
+        ]
+      ],
+      "last": 289
+    },
+    {
+      "name": "ult",
+      "first": 290,
+      "source": 65,
+      "keys": {
+        "5": [
+          38
+        ]
+      },
+      "halfSpeed": [],
+      "last": 354
+    }
+  ],
+  "apps": [
+    {
+      "version": "1.2.2",
+      "wasm": "c9a43bc47a904a703b26b9a87516101705cac8b9042ebb03e03e9bddadac5d98",
+      "scenes": {
+        "solo": {
+          "cues": [
+            {
+              "at": 9,
+              "frame": 8,
+              "section": "solo",
+              "op": "effect",
+              "handle": 20,
+              "name": "rush.wav",
+              "pitch": 81500,
+              "gain": 31000
+            },
+            {
+              "at": 13,
+              "frame": 10,
+              "section": "solo",
+              "op": "effect",
+              "handle": 21,
+              "name": "mooncut.wav",
+              "pitch": 64000,
+              "gain": 40400
+            },
+            {
+              "at": 34,
+              "frame": 23,
+              "section": "solo",
+              "op": "effect",
+              "handle": 20,
+              "name": "rush.wav",
+              "pitch": 85000,
+              "gain": 31000
+            },
+            {
+              "at": 36,
+              "frame": 24,
+              "section": "solo",
+              "op": "effect",
+              "handle": 21,
+              "name": "mooncut.wav",
+              "pitch": 79000,
+              "gain": 40400
+            }
+          ],
+          "screens": [
+            "build/shion/1.2.2/solo-07.png",
+            "build/shion/1.2.2/solo-10.png",
+            "build/shion/1.2.2/solo-13.png",
+            "build/shion/1.2.2/solo-21.png",
+            "build/shion/1.2.2/solo-24.png",
+            "build/shion/1.2.2/solo-27.png",
+            "build/shion/1.2.2/solo-31.png"
+          ]
+        },
+        "chain": {
+          "cues": [
+            {
+              "at": 71,
+              "frame": 5,
+              "section": "chain",
+              "op": "effect",
+              "handle": 20,
+              "name": "rush.wav",
+              "pitch": 81500,
+              "gain": 31000
+            },
+            {
+              "at": 73,
+              "frame": 7,
+              "section": "chain",
+              "op": "effect",
+              "handle": 21,
+              "name": "mooncut.wav",
+              "pitch": 64000,
+              "gain": 40400
+            },
+            {
+              "at": 73,
+              "frame": 7,
+              "section": "chain",
+              "op": "effect",
+              "handle": 22,
+              "name": "jab.wav",
+              "pitch": 63800,
+              "gain": 41500
+            },
+            {
+              "at": 78,
+              "frame": 12,
+              "section": "chain",
+              "op": "effect",
+              "handle": 20,
+              "name": "rush.wav",
+              "pitch": 85000,
+              "gain": 31000
+            },
+            {
+              "at": 79,
+              "frame": 13,
+              "section": "chain",
+              "op": "effect",
+              "handle": 21,
+              "name": "mooncut.wav",
+              "pitch": 79000,
+              "gain": 40400
+            },
+            {
+              "at": 79,
+              "frame": 13,
+              "section": "chain",
+              "op": "effect",
+              "handle": 23,
+              "name": "strike.wav",
+              "pitch": 65900,
+              "gain": 43000
+            },
+            {
+              "at": 85,
+              "frame": 19,
+              "section": "chain",
+              "op": "effect",
+              "handle": 20,
+              "name": "rush.wav",
+              "pitch": 88500,
+              "gain": 31000
+            },
+            {
+              "at": 87,
+              "frame": 21,
+              "section": "chain",
+              "op": "effect",
+              "handle": 21,
+              "name": "mooncut.wav",
+              "pitch": 64000,
+              "gain": 40400
+            },
+            {
+              "at": 87,
+              "frame": 21,
+              "section": "chain",
+              "op": "effect",
+              "handle": 24,
+              "name": "boot.wav",
+              "pitch": 68000,
+              "gain": 45000
+            },
+            {
+              "at": 93,
+              "frame": 27,
+              "section": "chain",
+              "op": "effect",
+              "handle": 21,
+              "name": "mooncut.wav",
+              "pitch": 67800,
+              "gain": 40400
+            },
+            {
+              "at": 93,
+              "frame": 27,
+              "section": "chain",
+              "op": "effect",
+              "handle": 24,
+              "name": "boot.wav",
+              "pitch": 70100,
+              "gain": 45000
+            },
+            {
+              "at": 96,
+              "frame": 30,
+              "section": "chain",
+              "op": "effect",
+              "handle": 20,
+              "name": "rush.wav",
+              "pitch": 78000,
+              "gain": 31000
+            },
+            {
+              "at": 98,
+              "frame": 32,
+              "section": "chain",
+              "op": "effect",
+              "handle": 21,
+              "name": "mooncut.wav",
+              "pitch": 85000,
+              "gain": 40400
+            },
+            {
+              "at": 98,
+              "frame": 32,
+              "section": "chain",
+              "op": "effect",
+              "handle": 25,
+              "name": "crush.wav",
+              "pitch": 64400,
+              "gain": 48000
+            }
+          ],
+          "screens": [
+            "build/shion/1.2.2/chain-05.png",
+            "build/shion/1.2.2/chain-10.png",
+            "build/shion/1.2.2/chain-16.png",
+            "build/shion/1.2.2/chain-21.png",
+            "build/shion/1.2.2/chain-28.png",
+            "build/shion/1.2.2/chain-34.png",
+            "build/shion/1.2.2/chain-42.png"
+          ]
+        },
+        "heavy": {
+          "cues": [
+            {
+              "at": 129,
+              "frame": 4,
+              "section": "heavy",
+              "op": "effect",
+              "handle": 20,
+              "name": "rush.wav",
+              "pitch": 81500,
+              "gain": 31000
+            },
+            {
+              "at": 131,
+              "frame": 6,
+              "section": "heavy",
+              "op": "effect",
+              "handle": 21,
+              "name": "mooncut.wav",
+              "pitch": 64000,
+              "gain": 40400
+            },
+            {
+              "at": 153,
+              "frame": 27,
+              "section": "heavy",
+              "op": "effect",
+              "handle": 20,
+              "name": "rush.wav",
+              "pitch": 47000,
+              "gain": 31000
+            },
+            {
+              "at": 159,
+              "frame": 30,
+              "section": "heavy",
+              "op": "effect",
+              "handle": 21,
+              "name": "mooncut.wav",
+              "pitch": 48800,
+              "gain": 40400
+            },
+            {
+              "at": 159,
+              "frame": 30,
+              "section": "heavy",
+              "op": "effect",
+              "handle": 25,
+              "name": "crush.wav",
+              "pitch": 64400,
+              "gain": 48000
+            }
+          ],
+          "screens": [
+            "build/shion/1.2.2/heavy-07.png",
+            "build/shion/1.2.2/heavy-22.png",
+            "build/shion/1.2.2/heavy-27.png",
+            "build/shion/1.2.2/heavy-30.png",
+            "build/shion/1.2.2/heavy-33.png",
+            "build/shion/1.2.2/heavy-36.png",
+            "build/shion/1.2.2/heavy-43.png"
+          ]
+        },
+        "air": {
+          "cues": [
+            {
+              "at": 194,
+              "frame": 5,
+              "section": "air",
+              "op": "effect",
+              "handle": 20,
+              "name": "rush.wav",
+              "pitch": 94800,
+              "gain": 31000
+            },
+            {
+              "at": 200,
+              "frame": 10,
+              "section": "air",
+              "op": "effect",
+              "handle": 20,
+              "name": "rush.wav",
+              "pitch": 78000,
+              "gain": 31000
+            },
+            {
+              "at": 204,
+              "frame": 12,
+              "section": "air",
+              "op": "effect",
+              "handle": 21,
+              "name": "mooncut.wav",
+              "pitch": 64000,
+              "gain": 40400
+            },
+            {
+              "at": 204,
+              "frame": 12,
+              "section": "air",
+              "op": "effect",
+              "handle": 27,
+              "name": "boot.wav",
+              "pitch": 63800,
+              "gain": 45000
+            },
+            {
+              "at": 214,
+              "frame": 18,
+              "section": "air",
+              "op": "effect",
+              "handle": 20,
+              "name": "rush.wav",
+              "pitch": 78000,
+              "gain": 31000
+            },
+            {
+              "at": 214,
+              "frame": 18,
+              "section": "air",
+              "op": "effect",
+              "handle": 21,
+              "name": "mooncut.wav",
+              "pitch": 64000,
+              "gain": 40400
+            },
+            {
+              "at": 214,
+              "frame": 18,
+              "section": "air",
+              "op": "effect",
+              "handle": 28,
+              "name": "slam.wav",
+              "pitch": 64400,
+              "gain": 46500
+            }
+          ],
+          "screens": [
+            "build/shion/1.2.2/air-07.png",
+            "build/shion/1.2.2/air-10.png",
+            "build/shion/1.2.2/air-13.png",
+            "build/shion/1.2.2/air-17.png",
+            "build/shion/1.2.2/air-20.png",
+            "build/shion/1.2.2/air-23.png",
+            "build/shion/1.2.2/air-29.png"
+          ]
+        },
+        "shift": {
+          "cues": [
+            {
+              "at": 245,
+              "frame": 5,
+              "section": "shift",
+              "op": "effect",
+              "handle": 20,
+              "name": "rush.wav",
+              "pitch": 75400,
+              "gain": 31000
+            },
+            {
+              "at": 246,
+              "frame": 6,
+              "section": "shift",
+              "op": "effect",
+              "handle": 21,
+              "name": "mooncut.wav",
+              "pitch": 64000,
+              "gain": 40400
+            },
+            {
+              "at": 246,
+              "frame": 6,
+              "section": "shift",
+              "op": "effect",
+              "handle": 30,
+              "name": "crush.wav",
+              "pitch": 64400,
+              "gain": 48000
+            },
+            {
+              "at": 253,
+              "frame": 10,
+              "section": "shift",
+              "op": "effect",
+              "handle": 21,
+              "name": "mooncut.wav",
+              "pitch": 67800,
+              "gain": 40400
+            },
+            {
+              "at": 253,
+              "frame": 10,
+              "section": "shift",
+              "op": "effect",
+              "handle": 30,
+              "name": "crush.wav",
+              "pitch": 64400,
+              "gain": 48000
+            },
+            {
+              "at": 265,
+              "frame": 16,
+              "section": "shift",
+              "op": "effect",
+              "handle": 21,
+              "name": "mooncut.wav",
+              "pitch": 71600,
+              "gain": 40400
+            }
+          ],
+          "screens": [
+            "build/shion/1.2.2/shift-05.png",
+            "build/shion/1.2.2/shift-08.png",
+            "build/shion/1.2.2/shift-11.png",
+            "build/shion/1.2.2/shift-14.png",
+            "build/shion/1.2.2/shift-17.png",
+            "build/shion/1.2.2/shift-20.png",
+            "build/shion/1.2.2/shift-24.png"
+          ]
+        },
+        "ult": {
+          "cues": [
+            {
+              "at": 295,
+              "frame": 5,
+              "section": "ult",
+              "op": "effect",
+              "handle": 31,
+              "name": "burst.wav",
+              "pitch": 84700,
+              "gain": 43800
+            },
+            {
+              "at": 305,
+              "frame": 15,
+              "section": "ult",
+              "op": "effect",
+              "handle": 21,
+              "name": "mooncut.wav",
+              "pitch": 63800,
+              "gain": 40400
+            },
+            {
+              "at": 305,
+              "frame": 15,
+              "section": "ult",
+              "op": "effect",
+              "handle": 32,
+              "name": "strike.wav",
+              "pitch": 63800,
+              "gain": 43000
+            },
+            {
+              "at": 310,
+              "frame": 20,
+              "section": "ult",
+              "op": "effect",
+              "handle": 21,
+              "name": "mooncut.wav",
+              "pitch": 71480,
+              "gain": 40400
+            },
+            {
+              "at": 310,
+              "frame": 20,
+              "section": "ult",
+              "op": "effect",
+              "handle": 32,
+              "name": "strike.wav",
+              "pitch": 65900,
+              "gain": 43000
+            },
+            {
+              "at": 315,
+              "frame": 25,
+              "section": "ult",
+              "op": "effect",
+              "handle": 21,
+              "name": "mooncut.wav",
+              "pitch": 79160,
+              "gain": 40400
+            },
+            {
+              "at": 315,
+              "frame": 25,
+              "section": "ult",
+              "op": "effect",
+              "handle": 32,
+              "name": "strike.wav",
+              "pitch": 68000,
+              "gain": 43000
+            },
+            {
+              "at": 322,
+              "frame": 32,
+              "section": "ult",
+              "op": "effect",
+              "handle": 33,
+              "name": "shatter.wav",
+              "pitch": 54000,
+              "gain": 42000
+            },
+            {
+              "at": 322,
+              "frame": 32,
+              "section": "ult",
+              "op": "effect",
+              "handle": 34,
+              "name": "crush.wav",
+              "pitch": 64400,
+              "gain": 48000
+            }
+          ],
+          "screens": [
+            "build/shion/1.2.2/ult-08.png",
+            "build/shion/1.2.2/ult-16.png",
+            "build/shion/1.2.2/ult-19.png",
+            "build/shion/1.2.2/ult-23.png",
+            "build/shion/1.2.2/ult-26.png",
+            "build/shion/1.2.2/ult-33.png",
+            "build/shion/1.2.2/ult-40.png"
+          ]
+        }
+      },
+      "inputs": [
+        [
+          8,
+          92,
+          265
+        ],
+        [
+          14,
+          336,
+          173
+        ],
+        [
+          20,
+          240,
+          421
+        ],
+        [
+          26,
+          164,
+          427
+        ],
+        [
+          59,
+          444,
+          24
+        ],
+        [
+          65,
+          242,
+          346
+        ],
+        [
+          97,
+          30,
+          true
+        ],
+        [
+          113,
+          30,
+          false
+        ],
+        [
+          132,
+          36,
+          true
+        ],
+        [
+          132,
+          36,
+          false
+        ],
+        [
+          147,
+          36,
+          true
+        ],
+        [
+          147,
+          36,
+          false
+        ],
+        [
+          170,
+          444,
+          24
+        ],
+        [
+          176,
+          242,
+          346
+        ],
+        [
+          213,
+          36,
+          true
+        ],
+        [
+          213,
+          36,
+          false
+        ],
+        [
+          220,
+          36,
+          true
+        ],
+        [
+          220,
+          36,
+          false
+        ],
+        [
+          227,
+          36,
+          true
+        ],
+        [
+          227,
+          36,
+          false
+        ],
+        [
+          236,
+          36,
+          true
+        ],
+        [
+          236,
+          36,
+          false
+        ],
+        [
+          267,
+          444,
+          24
+        ],
+        [
+          273,
+          242,
+          346
+        ],
+        [
+          305,
+          30,
+          true
+        ],
+        [
+          315,
+          30,
+          false
+        ],
+        [
+          330,
+          36,
+          true
+        ],
+        [
+          353,
+          36,
+          false
+        ],
+        [
+          378,
+          444,
+          24
+        ],
+        [
+          384,
+          242,
+          346
+        ],
+        [
+          416,
+          30,
+          true
+        ],
+        [
+          420,
+          30,
+          false
+        ],
+        [
+          436,
+          57,
+          true
+        ],
+        [
+          436,
+          57,
+          false
+        ],
+        [
+          441,
+          36,
+          true
+        ],
+        [
+          441,
+          36,
+          false
+        ],
+        [
+          449,
+          36,
+          true
+        ],
+        [
+          449,
+          36,
+          false
+        ],
+        [
+          475,
+          444,
+          24
+        ],
+        [
+          481,
+          242,
+          346
+        ],
+        [
+          513,
+          30,
+          true
+        ],
+        [
+          520,
+          30,
+          false
+        ],
+        [
+          536,
+          32,
+          true
+        ],
+        [
+          536,
+          22,
+          true
+        ],
+        [
+          536,
+          22,
+          false
+        ],
+        [
+          538,
+          32,
+          false
+        ],
+        [
+          571,
+          444,
+          24
+        ],
+        [
+          577,
+          242,
+          346
+        ],
+        [
+          609,
+          30,
+          true
+        ],
+        [
+          613,
+          30,
+          false
+        ],
+        [
+          629,
+          38,
+          true
+        ],
+        [
+          629,
+          38,
+          false
+        ]
+      ],
+      "simFrames": 689,
+      "presents": 639,
+      "peak": 3932160,
+      "trap": null
+    }
+  ],
+  "audio": [
+    {
+      "at": 9,
+      "frame": 8,
+      "section": "solo",
+      "op": "effect-unload",
+      "handle": 16,
+      "name": "jab.wav",
+      "pitch": 65536,
+      "gain": 65536
+    },
+    {
+      "at": 9,
+      "frame": 8,
+      "section": "solo",
+      "op": "effect",
+      "handle": 20,
+      "name": "rush.wav",
+      "pitch": 81500,
+      "gain": 31000
+    },
+    {
+      "at": 13,
+      "frame": 10,
+      "section": "solo",
+      "op": "effect-unload",
+      "handle": 17,
+      "name": "strike.wav",
+      "pitch": 65536,
+      "gain": 65536
+    },
+    {
+      "at": 13,
+      "frame": 10,
+      "section": "solo",
+      "op": "effect",
+      "handle": 21,
+      "name": "mooncut.wav",
+      "pitch": 64000,
+      "gain": 40400
+    },
+    {
+      "at": 34,
+      "frame": 23,
+      "section": "solo",
+      "op": "effect",
+      "handle": 20,
+      "name": "rush.wav",
+      "pitch": 85000,
+      "gain": 31000
+    },
+    {
+      "at": 36,
+      "frame": 24,
+      "section": "solo",
+      "op": "effect",
+      "handle": 21,
+      "name": "mooncut.wav",
+      "pitch": 79000,
+      "gain": 40400
+    },
+    {
+      "at": 71,
+      "frame": 5,
+      "section": "chain",
+      "op": "effect",
+      "handle": 20,
+      "name": "rush.wav",
+      "pitch": 81500,
+      "gain": 31000
+    },
+    {
+      "at": 73,
+      "frame": 7,
+      "section": "chain",
+      "op": "effect",
+      "handle": 21,
+      "name": "mooncut.wav",
+      "pitch": 64000,
+      "gain": 40400
+    },
+    {
+      "at": 73,
+      "frame": 7,
+      "section": "chain",
+      "op": "effect-unload",
+      "handle": 18,
+      "name": "crush.wav",
+      "pitch": 65536,
+      "gain": 65536
+    },
+    {
+      "at": 73,
+      "frame": 7,
+      "section": "chain",
+      "op": "effect",
+      "handle": 22,
+      "name": "jab.wav",
+      "pitch": 63800,
+      "gain": 41500
+    },
+    {
+      "at": 78,
+      "frame": 12,
+      "section": "chain",
+      "op": "effect",
+      "handle": 20,
+      "name": "rush.wav",
+      "pitch": 85000,
+      "gain": 31000
+    },
+    {
+      "at": 79,
+      "frame": 13,
+      "section": "chain",
+      "op": "effect",
+      "handle": 21,
+      "name": "mooncut.wav",
+      "pitch": 79000,
+      "gain": 40400
+    },
+    {
+      "at": 79,
+      "frame": 13,
+      "section": "chain",
+      "op": "effect-unload",
+      "handle": 19,
+      "name": "step.wav",
+      "pitch": 65536,
+      "gain": 65536
+    },
+    {
+      "at": 79,
+      "frame": 13,
+      "section": "chain",
+      "op": "effect",
+      "handle": 23,
+      "name": "strike.wav",
+      "pitch": 65900,
+      "gain": 43000
+    },
+    {
+      "at": 85,
+      "frame": 19,
+      "section": "chain",
+      "op": "effect",
+      "handle": 20,
+      "name": "rush.wav",
+      "pitch": 88500,
+      "gain": 31000
+    },
+    {
+      "at": 87,
+      "frame": 21,
+      "section": "chain",
+      "op": "effect",
+      "handle": 21,
+      "name": "mooncut.wav",
+      "pitch": 64000,
+      "gain": 40400
+    },
+    {
+      "at": 87,
+      "frame": 21,
+      "section": "chain",
+      "op": "effect-unload",
+      "handle": 22,
+      "name": "jab.wav",
+      "pitch": 65536,
+      "gain": 65536
+    },
+    {
+      "at": 87,
+      "frame": 21,
+      "section": "chain",
+      "op": "effect",
+      "handle": 24,
+      "name": "boot.wav",
+      "pitch": 68000,
+      "gain": 45000
+    },
+    {
+      "at": 93,
+      "frame": 27,
+      "section": "chain",
+      "op": "effect",
+      "handle": 21,
+      "name": "mooncut.wav",
+      "pitch": 67800,
+      "gain": 40400
+    },
+    {
+      "at": 93,
+      "frame": 27,
+      "section": "chain",
+      "op": "effect",
+      "handle": 24,
+      "name": "boot.wav",
+      "pitch": 70100,
+      "gain": 45000
+    },
+    {
+      "at": 96,
+      "frame": 30,
+      "section": "chain",
+      "op": "effect",
+      "handle": 20,
+      "name": "rush.wav",
+      "pitch": 78000,
+      "gain": 31000
+    },
+    {
+      "at": 98,
+      "frame": 32,
+      "section": "chain",
+      "op": "effect",
+      "handle": 21,
+      "name": "mooncut.wav",
+      "pitch": 85000,
+      "gain": 40400
+    },
+    {
+      "at": 98,
+      "frame": 32,
+      "section": "chain",
+      "op": "effect-unload",
+      "handle": 23,
+      "name": "strike.wav",
+      "pitch": 65536,
+      "gain": 65536
+    },
+    {
+      "at": 98,
+      "frame": 32,
+      "section": "chain",
+      "op": "effect",
+      "handle": 25,
+      "name": "crush.wav",
+      "pitch": 64400,
+      "gain": 48000
+    },
+    {
+      "at": 129,
+      "frame": 4,
+      "section": "heavy",
+      "op": "effect",
+      "handle": 20,
+      "name": "rush.wav",
+      "pitch": 81500,
+      "gain": 31000
+    },
+    {
+      "at": 131,
+      "frame": 6,
+      "section": "heavy",
+      "op": "effect",
+      "handle": 21,
+      "name": "mooncut.wav",
+      "pitch": 64000,
+      "gain": 40400
+    },
+    {
+      "at": 153,
+      "frame": 27,
+      "section": "heavy",
+      "op": "effect",
+      "handle": 20,
+      "name": "rush.wav",
+      "pitch": 47000,
+      "gain": 31000
+    },
+    {
+      "at": 159,
+      "frame": 30,
+      "section": "heavy",
+      "op": "effect",
+      "handle": 21,
+      "name": "mooncut.wav",
+      "pitch": 48800,
+      "gain": 40400
+    },
+    {
+      "at": 159,
+      "frame": 30,
+      "section": "heavy",
+      "op": "effect",
+      "handle": 25,
+      "name": "crush.wav",
+      "pitch": 64400,
+      "gain": 48000
+    },
+    {
+      "at": 194,
+      "frame": 5,
+      "section": "air",
+      "op": "effect",
+      "handle": 20,
+      "name": "rush.wav",
+      "pitch": 94800,
+      "gain": 31000
+    },
+    {
+      "at": 200,
+      "frame": 10,
+      "section": "air",
+      "op": "effect",
+      "handle": 20,
+      "name": "rush.wav",
+      "pitch": 78000,
+      "gain": 31000
+    },
+    {
+      "at": 204,
+      "frame": 12,
+      "section": "air",
+      "op": "effect",
+      "handle": 21,
+      "name": "mooncut.wav",
+      "pitch": 64000,
+      "gain": 40400
+    },
+    {
+      "at": 204,
+      "frame": 12,
+      "section": "air",
+      "op": "effect-unload",
+      "handle": 25,
+      "name": "crush.wav",
+      "pitch": 65536,
+      "gain": 65536
+    },
+    {
+      "at": 204,
+      "frame": 12,
+      "section": "air",
+      "op": "effect",
+      "handle": 27,
+      "name": "boot.wav",
+      "pitch": 63800,
+      "gain": 45000
+    },
+    {
+      "at": 214,
+      "frame": 18,
+      "section": "air",
+      "op": "effect",
+      "handle": 20,
+      "name": "rush.wav",
+      "pitch": 78000,
+      "gain": 31000
+    },
+    {
+      "at": 214,
+      "frame": 18,
+      "section": "air",
+      "op": "effect",
+      "handle": 21,
+      "name": "mooncut.wav",
+      "pitch": 64000,
+      "gain": 40400
+    },
+    {
+      "at": 214,
+      "frame": 18,
+      "section": "air",
+      "op": "effect-unload",
+      "handle": 26,
+      "name": "step.wav",
+      "pitch": 65536,
+      "gain": 65536
+    },
+    {
+      "at": 214,
+      "frame": 18,
+      "section": "air",
+      "op": "effect",
+      "handle": 28,
+      "name": "slam.wav",
+      "pitch": 64400,
+      "gain": 46500
+    },
+    {
+      "at": 245,
+      "frame": 5,
+      "section": "shift",
+      "op": "effect",
+      "handle": 20,
+      "name": "rush.wav",
+      "pitch": 75400,
+      "gain": 31000
+    },
+    {
+      "at": 246,
+      "frame": 6,
+      "section": "shift",
+      "op": "effect",
+      "handle": 21,
+      "name": "mooncut.wav",
+      "pitch": 64000,
+      "gain": 40400
+    },
+    {
+      "at": 246,
+      "frame": 6,
+      "section": "shift",
+      "op": "effect-unload",
+      "handle": 28,
+      "name": "slam.wav",
+      "pitch": 65536,
+      "gain": 65536
+    },
+    {
+      "at": 246,
+      "frame": 6,
+      "section": "shift",
+      "op": "effect",
+      "handle": 30,
+      "name": "crush.wav",
+      "pitch": 64400,
+      "gain": 48000
+    },
+    {
+      "at": 253,
+      "frame": 10,
+      "section": "shift",
+      "op": "effect",
+      "handle": 21,
+      "name": "mooncut.wav",
+      "pitch": 67800,
+      "gain": 40400
+    },
+    {
+      "at": 253,
+      "frame": 10,
+      "section": "shift",
+      "op": "effect",
+      "handle": 30,
+      "name": "crush.wav",
+      "pitch": 64400,
+      "gain": 48000
+    },
+    {
+      "at": 265,
+      "frame": 16,
+      "section": "shift",
+      "op": "effect",
+      "handle": 21,
+      "name": "mooncut.wav",
+      "pitch": 71600,
+      "gain": 40400
+    },
+    {
+      "at": 295,
+      "frame": 5,
+      "section": "ult",
+      "op": "effect-unload",
+      "handle": 20,
+      "name": "rush.wav",
+      "pitch": 65536,
+      "gain": 65536
+    },
+    {
+      "at": 295,
+      "frame": 5,
+      "section": "ult",
+      "op": "effect",
+      "handle": 31,
+      "name": "burst.wav",
+      "pitch": 84700,
+      "gain": 43800
+    },
+    {
+      "at": 305,
+      "frame": 15,
+      "section": "ult",
+      "op": "effect",
+      "handle": 21,
+      "name": "mooncut.wav",
+      "pitch": 63800,
+      "gain": 40400
+    },
+    {
+      "at": 305,
+      "frame": 15,
+      "section": "ult",
+      "op": "effect-unload",
+      "handle": 30,
+      "name": "crush.wav",
+      "pitch": 65536,
+      "gain": 65536
+    },
+    {
+      "at": 305,
+      "frame": 15,
+      "section": "ult",
+      "op": "effect",
+      "handle": 32,
+      "name": "strike.wav",
+      "pitch": 63800,
+      "gain": 43000
+    },
+    {
+      "at": 310,
+      "frame": 20,
+      "section": "ult",
+      "op": "effect",
+      "handle": 21,
+      "name": "mooncut.wav",
+      "pitch": 71480,
+      "gain": 40400
+    },
+    {
+      "at": 310,
+      "frame": 20,
+      "section": "ult",
+      "op": "effect",
+      "handle": 32,
+      "name": "strike.wav",
+      "pitch": 65900,
+      "gain": 43000
+    },
+    {
+      "at": 315,
+      "frame": 25,
+      "section": "ult",
+      "op": "effect",
+      "handle": 21,
+      "name": "mooncut.wav",
+      "pitch": 79160,
+      "gain": 40400
+    },
+    {
+      "at": 315,
+      "frame": 25,
+      "section": "ult",
+      "op": "effect",
+      "handle": 32,
+      "name": "strike.wav",
+      "pitch": 68000,
+      "gain": 43000
+    },
+    {
+      "at": 322,
+      "frame": 32,
+      "section": "ult",
+      "op": "effect-unload",
+      "handle": 29,
+      "name": "step.wav",
+      "pitch": 65536,
+      "gain": 65536
+    },
+    {
+      "at": 322,
+      "frame": 32,
+      "section": "ult",
+      "op": "effect",
+      "handle": 33,
+      "name": "shatter.wav",
+      "pitch": 54000,
+      "gain": 42000
+    },
+    {
+      "at": 322,
+      "frame": 32,
+      "section": "ult",
+      "op": "effect-unload",
+      "handle": 31,
+      "name": "burst.wav",
+      "pitch": 65536,
+      "gain": 65536
+    },
+    {
+      "at": 322,
+      "frame": 32,
+      "section": "ult",
+      "op": "effect",
+      "handle": 34,
+      "name": "crush.wav",
+      "pitch": 64400,
+      "gain": 48000
+    }
+  ]
+}

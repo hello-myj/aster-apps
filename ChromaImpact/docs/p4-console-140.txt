@@ -1,0 +1,28 @@
+PONG sd=1 product=aster target=riscv abi=4.7 caps=3fff8e3 serial=shared transfer=packages board=osptek-p4-st7102
+aster.chromaimpact | 極彩夜行·重击 | state=0 | 1.2.2
+I (61512439) aster_pkg: install: assets 40 file(s) -> /SD:/aster/apps/aster.chromaimpact/.v0/assets
+I (61512525) aster_pkg: installed aster.chromaimpact (極彩夜行·重击 v1.4.0, 409 KB wasm)
+installed OK
+aster.chromaimpact | 極彩夜行·重击 | state=0 | 1.4.0
+aster:~$  aster app start aster.chromaimpact
+started aster.chromaimpact
+aster:~$  AOT code: PSRAM bytes=773824 address=0x482d2940
+APP PSRAM: mode=on-demand initial=5505024 available=6291456 max_pages=96 host_heap=786432
+[17:05:13:312 - 4FFBC97C]: Cannot override max memory with value greater than module max memory
+APP PSRAM instantiate: free_before=29761020 free_after=23990544
+runtime: AOT ready: /SD/aster/apps/aster.chromaimpact/.v0/app.aot
+Chroma Impact 480x480  /  6 districts cleared
+I (61517095) aster_audio: MP3 native output: 32000 Hz 2 channels, I2S block=1024
+Current Free Memory	258579		23881080
+Largest Free Block	180224		20447232
+Current Free Memory	258579		23881080
+Largest Free Block	180224		20447232
+I (61545529) aster_audio: MP3 native output: 32000 Hz 2 channels, I2S block=1024
+impact mode=0 zone=1 wave=1 ms=3005 frames=91 fail=0 fps10=302 draw10=131 present10=34 hit=7 audio=17/0
+aster.chromaimpact | 極彩夜行·重击 | state=1 | 1.4.0
+impact mode=0 zone=1 wave=3 ms=3001 frames=90 fail=0 fps10=299 draw10=134 present10=33 hit=36 audio=106/0
+impact mode=0 zone=1 wave=3 ms=3033 frames=91 fail=0 fps10=300 draw10=136 present10=33 hit=45 audio=133/0
+impact mode=0 zone=1 wave=3 ms=3034 frames=91 fail=0 fps10=299 draw10=140 present10=32 hit=49 audio=151/0
+impact mode=0 zone=1 wave=3 ms=3028 frames=91 fail=0 fps10=300 draw10=157 present10=33 hit=51 audio=154/0
+impact mode=0 zone=2 wave=1 ms=3007 frames=91 fail=0 fps10=302 draw10=152 present10=36 hit=61 audio=175/0
+impact mode=0 zone=2 wave=1 ms=3002 frames=90 fail=0 fps10=299 draw10=142 present10=36 hit=68 audio=197/0

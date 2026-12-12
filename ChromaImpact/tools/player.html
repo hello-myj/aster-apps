@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080812">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'">
+<title>極彩夜行·重击</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#080812;color:#faf8e9;user-select:none;-webkit-user-select:none}
+body{display:grid;place-items:center;font:13px/1.4 system-ui,'Microsoft YaHei',sans-serif;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse 90% 80% at 50% 20%,#21163066,transparent),repeating-linear-gradient(122deg,#110f1d 0 1px,transparent 1px 16px)}
+main{width:min(calc(100vw - 28px),max(280px,calc(100dvh - 134px)),480px);margin:8px auto}
+header,nav,footer,footer span,button{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:5px}
+header{height:34px;margin:0 1px 12px}
+strong{font:italic 900 15px/1 Arial,sans-serif;letter-spacing:2px}
+strong:before{content:"";display:inline-block;background:#0ceafa;width:5px;height:13px;transform:skew(-20deg);box-shadow:8px 0 #ff187f,16px 0 #ffe227;margin:0 25px 0 3px}
+nav{gap:4px}
+button{font:inherit;cursor:pointer;gap:6px;border:0;color:#cbc8da;background:transparent;padding:8px;min-height:34px;touch-action:manipulation;border-radius:4px}
+button[hidden]{display:none}button:hover,button:focus-visible{background:#28213a;color:white}
+button[aria-pressed=true]{color:#0ceafa}
+button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.75}
+.frame{position:relative;box-shadow:0 0 0 1px #585071,0 0 0 7px #131124,0 0 0 8px #332c47,0 18px 62px #000a}
+canvas{display:block;touch-action:none;outline:none;width:100%;aspect-ratio:1;image-rendering:pixelated;background:#100c1c;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+footer{margin-top:22px;font-size:12px;color:#c6bfd5;letter-spacing:.25px}
+footer span{gap:4px;white-space:nowrap}
+kbd{font:600 12px/20px Consolas,monospace;height:23px;min-width:22px;text-align:center;padding:0 5px;color:#f3efdb;background:#231f36;border:1px solid #514663;border-bottom-width:3px;border-radius:4px}
+kbd.active{color:#111226;border-color:#0fb5cf;background:#0ceafa}
+#note{font-size:12px;margin:14px 0 0;text-align:center;color:#ffda4c}
+#note:empty{display:none}
+@media(min-width:1040px) and (min-height:1096px){main{width:960px}}
+@media(max-width:499px),(pointer:coarse){footer{display:none}main{width:min(calc(100vw - 18px),calc(100dvh - 80px))}button{padding:6px}strong{letter-spacing:1px}}
+@media(max-height:470px){header,footer{display:none}main{width:min(calc(100vw - 18px),calc(100dvh - 18px))}}
+main:fullscreen{background:#070712;display:grid;place-items:center;width:100%;height:100%;margin:0}
+main:fullscreen header,main:fullscreen footer{display:none}
+main:fullscreen .frame{width:min(100vw,100dvh)}
+main:fullscreen #note{position:absolute;bottom:10px;background:black}
+</style>
+</head>
+<body>
+<main id="cabinet">
+  <header><strong>CHROMA IMPACT</strong>
+    <nav>
+      <button id="sound" type="button" aria-pressed="false" title="浏览器声音">
+        <svg viewBox="0 0 20 20"><path d="M2 7h3l5-4v14l-5-4H2zM13 6q4 4 0 8M16 3q6 7 0 14"/></svg>
+        <span id="soundText">开启声音</span>
+      </button>
+      <button id="full" type="button">
+        <svg viewBox="0 0 20 20"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg>全屏
+      </button>
+    </nav>
+  </header>
+  <div class="frame"><canvas id="screen" width="480" height="480" tabindex="0" aria-label="極彩夜行·重击，点击游戏画面开始"></canvas></div>
+  <footer>
+    <span><kbd id="enter">↵</kbd>开始</span>
+    <span title="也可使用左右方向键"><kbd id="left">A</kbd><kbd id="right">D</kbd>移动</span>
+    <span title="连续点击连击，按住蓄力，松开重击"><kbd id="hit">J</kbd>攻击</span>
+    <span title="临近命中时闪避，随后按 J 追击"><kbd id="evade">K</kbd>闪避</span>
+    <span title="空中按 J 飞踢"><kbd id="jump">空格</kbd>跳跃</span>
+    <span title="站立、方向和空中各有一招"><kbd id="art">U</kbd>技</span>
+    <span title="消耗 100 能量"><kbd id="skill">L</kbd>爆彩</span>
+    <span title="消耗 300 能量"><kbd id="zenith">I</kbd>极</span>
+    <span><kbd id="pause">Esc</kbd>暂停</span>
+  </footer>
+  <div id="note" role="status"></div>
+</main>
+<script type="application/json" id="package">/*__PACKAGE__*/</script>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const note = msg => { $('note').textContent = msg }
+const unpack = data => {
+  if (Uint8Array.fromBase64) return Uint8Array.fromBase64(data)
+  const bin = atob(data), out = new Uint8Array(bin.length)
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i)
+  return out
+}
+const canvas = $('screen')
+const ctx = canvas.getContext('2d', {alpha: false})
+const bitmap = ctx.createImageData(480, 480)
+const rgba = new Uint32Array(bitmap.data.buffer)
+const palette = new Uint32Array(65536)
+for (let i = 0; i < 65536; i++) {
+  const red = Math.round((i >> 11) * 255 / 31)
+  const green = Math.round((i >> 5 & 63) * 255 / 63)
+  const blue = Math.round((i & 31) * 255 / 31)
+  palette[i] = 0xff000000 | blue << 16 | green << 8 | red
+}
+let app, bytes, words, events, pixels
+let stopped = false, paused = false, interval = 1000 / 30
+let start = performance.now(), next = 0, frame = 0
+const time = () => Math.max(0, Math.round(performance.now() - start))
+const utf8 = new TextDecoder()
+const str = (ptr, len) => utf8.decode(bytes.subarray(ptr, ptr + len))
+const assets = new Map(), files = new Map(), saves = new Map(), effects = new Map()
+let namespace, handle = 2
+
+function readSave(name) {
+  if (saves.has(name)) return saves.get(name)
+  try {
+    const data = localStorage.getItem(namespace + name)
+    if (data !== null) return unpack(data)
+  } catch { note('浏览器限制存储，本次游戏进度仅在当前窗口保留。') }
+}
+function saveFile(f) {
+  saves.set(f.name, f.data)
+  try {
+    let binary = ''
+    for (const b of f.data) binary += String.fromCharCode(b)
+    localStorage.setItem(namespace + f.name, btoa(binary))
+  } catch { note('浏览器限制存储，本次游戏进度仅在当前窗口保留。') }
+}
+
+// Music and one voice per effect handle share the same low-latency clock.
+// Unlock on the first real interaction. Do not queue stale hits before then.
+let ac, master, music, muted = false
+const decoded = new Map()
+// The app's immutable bank uses one address for each complete PCM WAV.
+// Decode it once per clip, independently of the four live playback handles.
+// AudioBuffer performs sample-rate conversion against the output clock.
+function bankBuffer(raw) {
+  if (!ac.createBuffer || raw.length < 46 || (raw.length & 1)) return null
+  const header = new DataView(raw.buffer,raw.byteOffset,44)
+  if (header.getUint32(0) !== 0x52494646 || header.getUint32(8) !== 0x57415645 ||
+      header.getUint32(12) !== 0x666d7420 || header.getUint32(16,true) !== 16 ||
+      header.getUint16(20,true) !== 1 || header.getUint16(22,true) !== 1 ||
+      header.getUint32(24,true) !== 22050 || header.getUint16(34,true) !== 16 ||
+      header.getUint32(36) !== 0x64617461 || header.getUint32(40,true) !== raw.length - 44) return null
+  const samples = new Int16Array(raw.buffer,raw.byteOffset+44,(raw.length-44)/2)
+  const audio = ac.createBuffer(1,samples.length,22050)
+  const pcm = audio.getChannelData(0)
+  for (let i=0;i<samples.length;i++) pcm[i] = samples[i]/32768
+  return audio
+}
+function decode(file) {
+  if (!decoded.has(file)) {
+    // Keep only the current long-form track, plus the small effect bank.
+    if (file.endsWith('.mp3'))
+      for (const name of decoded.keys()) if (name.endsWith('.mp3')) decoded.delete(name)
+    const raw = assets.get(file)
+    const pcm = file.startsWith('bank:') && bankBuffer(raw)
+    decoded.set(file, pcm || ac.decodeAudioData(raw.slice().buffer).catch(err => {
+      console.warn(file, err)
+      return null
+    }))
+  }
+  return decoded.get(file)
+}
+function unlock() {
+  if (!window.AudioContext) return
+  if (!ac) {
+    ac = new AudioContext({latencyHint: 'interactive'})
+    master = ac.createGain()
+    master.gain.value = muted ? 0 : .72
+    master.connect(ac.destination)
+    for (const fx of effects.values()) decode(fx.file)
+    if (music) play(music, 1, .5)
+  }
+  if (!paused && ac.state !== 'running') ac.resume().catch(() => {})
+  const active = ac && !muted
+  $('sound').setAttribute('aria-pressed', String(active))
+  $('soundText').textContent = active ? '声音已开' : '开启声音'
+}
+function stop(voice) {
+  if (!voice) return
+  voice.serial++
+  if (voice.node) {
+    voice.node.onended = null
+    voice.node.stop()
+    voice.node.disconnect()
+    voice.gain.disconnect()
+    voice.node = null
+  }
+}
+async function play(voice, pitch, volume) {
+  if (!ac) return
+  stop(voice)
+  const serial = voice.serial
+  const buffer = await decode(voice.file)
+  if (serial !== voice.serial || stopped) return
+  if (!buffer) { if (music === voice) music = null; return }
+  const node = voice.node = ac.createBufferSource()
+  node.buffer = buffer
+  node.playbackRate.value = pitch
+  const gain = voice.gain = ac.createGain()
+  gain.gain.value = volume
+  node.connect(gain)
+  gain.connect(master)
+  node.onended = () => {
+    if (voice.node === node) {
+      voice.node = null
+      if (music === voice) music = null
+    }
+    node.disconnect()
+    gain.disconnect()
+  }
+  voice.started = ac.currentTime
+  node.start()
+}
+$('sound').onclick = () => {
+  if (ac) muted = !muted
+  unlock()
+  if (master) master.gain.setTargetAtTime(muted ? 0 : .72, ac.currentTime, .01)
+  else note('此浏览器不支持 Web Audio。')
+  canvas.focus({preventScroll: true})
+}
+$('full').hidden = !document.fullscreenEnabled
+$('full').onclick = async () => {
+  unlock()
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen()
+    else await $('cabinet').requestFullscreen()
+  } catch { note('当前浏览器无法进入全屏。') }
+  canvas.focus({preventScroll: true})
+}
+
+// Subset of the Aster app ABI used by Chroma Impact.
+const imports = {
+  env: {
+    strcmp(a,b) {
+      while(bytes[a] && bytes[a]===bytes[b]){ a++; b++ }
+      return bytes[a]-bytes[b]
+    },
+    strlen(p) { return bytes.indexOf(0, p) - p },
+    aster_log(level, p, n) { console.debug(str(p,n)); return 0 },
+    aster_app_set_framerate(rate) { interval = 1000 / Math.min(60, rate || 30); return 0 },
+    aster_time_now_ms() { return time() },
+    aster_app_exit() { stopped = true; note('已结束游戏，刷新页面可重新启动。') },
+    aster_display_get_info(i,p) {
+      words.set([480,480,9600,0x1002,4,0,60,0,0,480,480], (p >> 2) + 2)
+      return 0
+    },
+    aster_surface_create(p,n,out) {
+      if (words[(p >> 2) + 2] !== 480 || words[(p >> 2) + 3] !== 480) return -3
+      words[out >> 2] = 1
+      return 0
+    },
+    aster_surface_destroy() { return 0 },
+    aster_surface_acquire(h,p) {
+      words.set([pixels.byteOffset,480,480,960,0x1002,0], (p >> 2) + 2)
+      return 0
+    },
+    aster_surface_present() {
+      for (let i = 0; i < rgba.length; i++) rgba[i] = palette[pixels[i]]
+      ctx.putImageData(bitmap, 0, 0)
+      return 0
+    },
+    aster_fs_open(p,n,flags,out) {
+      const name = str(p,n), write = !!(flags & 2)
+      if (write && !name.startsWith('/data/')) return -4
+      let data = name.startsWith('/data/') ? readSave(name) : assets.get(name)
+      if (!data && !(flags & 16)) return -6
+      if (flags & 32 || !data) data = new Uint8Array()
+      files.set(handle, { name, write, data, pos: 0 })
+      words[out >> 2] = handle++
+      return 0
+    },
+    aster_fs_seek(h, offset, origin) {
+      const f = files.get(h)
+      if (!f) return -10
+      const pos = [0, f.pos, f.data.length][origin] + offset
+      if (!Number.isInteger(pos) || pos < 0) return -1
+      f.pos = pos
+      return 0
+    },
+    aster_fs_read(h,p,n) {
+      const f = files.get(h)
+      if (!f) return -10
+      const part = f.data.subarray(f.pos, f.pos+n)
+      bytes.set(part,p)
+      f.pos += part.length
+      return part.length
+    },
+    aster_fs_write(h,p,n) {
+      const f = files.get(h)
+      if (!f || !f.write) return -4
+      const data = new Uint8Array(Math.max(f.data.length, f.pos+n))
+      data.set(f.data)
+      data.set(bytes.subarray(p,p+n), f.pos)
+      f.data = data
+      f.pos += n
+      return n
+    },
+    aster_fs_close(h) {
+      const f = files.get(h)
+      if (!f) return -10
+      if (f.write) saveFile(f)
+      files.delete(h)
+      return 0
+    },
+    aster_audio_start_file(p,n) {
+      const file = str(p,n)
+      if (!assets.has(file)) return -6
+      stop(music)
+      music = { file, serial: 0 }
+      play(music,1,.50)
+      return 0
+    },
+    aster_audio_stop() { stop(music); music = null; return 0 },
+    aster_audio_pause() { ac?.suspend().catch(() => {}); return 0 },
+    aster_audio_resume() { if (ac) ac.resume().catch(() => {}); return 0 },
+    aster_audio_get_state(p) {
+      const node = music?.node
+      const ms = node ? Math.round(1000*(ac.currentTime-music.started)) : 0
+      const len = node ? Math.round(1000*node.buffer.duration) : 0
+      words.set([music ? paused ? 2 : 1 : 0,0,0,muted ? 0 : 72,ms,len], (p >> 2)+2)
+      return 0
+    },
+    aster_audio_effect_load(p,n) {
+      const file = str(p,n)
+      if (!assets.has(file)) return -6
+      if (effects.size >= 4) return -2
+      effects.set(handle, { file, serial: 0 })
+      if (ac) decode(file)
+      return handle++
+    },
+    aster_audio_effect_load_memory(p,n) {
+      if (p<=0 || n<12 || n>69632 || p+n>bytes.length) return -1
+      if (effects.size>=4) return -2
+      const file = 'bank:'+p+':'+n
+      // Copy before returning, matching the firmware's load_memory contract.
+      if (!assets.has(file)) assets.set(file,bytes.slice(p,p+n))
+      effects.set(handle,{file,serial:0})
+      if (ac) decode(file)
+      return handle++
+    },
+    aster_audio_effect_play_ex(h,p) {
+      const fx = effects.get(h)
+      if (!fx) return -10
+      play(fx, words[(p >> 2)+6]/65536, words[(p >> 2)+7]/65536)
+      return 0
+    },
+    aster_audio_effect_play(h) {
+      const fx = effects.get(h)
+      if (!fx) return -10
+      play(fx,1,1)
+      return 0
+    },
+    aster_audio_effect_unload(h) {
+      stop(effects.get(h))
+      effects.delete(h)
+      return 0
+    }
+  }
+}
+let origin = 0
+function send(type, x=0, y=0, action=0, slot=0) {
+  if (!app || stopped || paused) return
+  words.set([56,1,type,0,time(),0,x,y,action,slot,0,0,0,0],events >> 2)
+  app.aster_app_event(events)
+}
+const slots = [null, null]
+const pointers = new Map(), held = new Set()
+function release(slot,x,y) {
+  const last = slots[slot]
+  if (!last) return
+  slots[slot] = null
+  send(2,x ?? last.x,y ?? last.y,3,slot)
+}
+function position(e) {
+  const rect = canvas.getBoundingClientRect()
+  const rescale = v => Math.max(0, Math.min(479, Math.floor(480 * v)))
+  return [rescale((e.clientX-rect.left)/rect.width), rescale((e.clientY-rect.top)/rect.height)]
+}
+canvas.oncontextmenu = e => e.preventDefault()
+canvas.onpointerdown = e => {
+  if (e.button !== 0 || paused || !app) return
+  unlock()
+  canvas.focus({preventScroll:true})
+  const [x,y] = position(e)
+  let slot = x >= 200 && y >= 300 ? 1 : 0
+  if (slots[slot]) slot = 1 - slot
+  if (slots[slot]) return
+  pointers.set(e.pointerId,slot)
+  canvas.setPointerCapture(e.pointerId)
+  slots[slot] = {x, y}
+  send(2,x,y,1,slot)
+}
+canvas.onpointermove = e => {
+  const slot = pointers.get(e.pointerId)
+  if (slot === undefined) return
+  const [x,y] = position(e)
+  slots[slot] = {x,y}
+  send(2,x,y,2,slot)
+}
+canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = e => {
+  const slot = pointers.get(e.pointerId)
+  if (slot === undefined) return
+  pointers.delete(e.pointerId)
+  release(slot,...(e.type === 'pointerup' ? position(e) : []))
+}
+
+// Send native Aster keys. This allows overlapping jump, movement and attack
+// without consuming either of the two touch slots. Keep aliases held jointly.
+const keys = {
+  KeyA:'left', ArrowLeft:'left', KeyD:'right', ArrowRight:'right',
+  KeyJ:'hit', KeyK:'evade', KeyL:'skill', KeyU:'art', KeyI:'zenith', Space:'jump', KeyW:'jump', ArrowUp:'jump',
+  Escape:'pause', Enter:'enter', NumpadEnter:'enter'
+}
+const code = {left:30, right:32, hit:36, evade:37, skill:38, art:22, zenith:23, jump:57, pause:1, enter:28}
+function emitKey(label, down) {
+  $(label).classList.toggle('active',down)
+  send(4,code[label],Number(down))
+}
+function keyEvent(e) {
+  const label = keys[e.code]
+  if (!label || !app || paused) return
+  if (e.type === 'keydown' && (e.altKey || e.ctrlKey || e.metaKey)) return
+  e.preventDefault()
+  if (e.repeat) return
+  const active = () => [...held].some(k => keys[k] === label)
+  if (e.type === 'keydown') {
+    unlock()
+    if (!active()) emitKey(label,true)
+    held.add(e.code)
+  } else if (held.delete(e.code) && !active()) emitKey(label,false)
+}
+window.addEventListener('keydown',keyEvent)
+window.addEventListener('keyup',keyEvent)
+function loseFocus() {
+  if (!app || stopped || paused) return
+  for (const label of new Set([...held].map(k => keys[k]))) emitKey(label,false)
+  held.clear()
+  pointers.clear()
+  release(0)
+  release(1)
+  paused = true
+  origin = performance.now()
+  app.aster_app_pause()
+  if (ac) ac.suspend().catch(() => {})
+}
+function regainFocus() {
+  if (!app || stopped || !paused || document.hidden) return
+  start += performance.now() - origin
+  next = performance.now()
+  paused = false
+  app.aster_app_resume()
+  if (ac) ac.resume().catch(() => {})
+}
+window.addEventListener('blur',loseFocus)
+window.addEventListener('focus',regainFocus)
+document.addEventListener('visibilitychange', () => document.hidden ? loseFocus() : regainFocus())
+function loop(now) {
+  if (stopped) {
+    app.aster_app_stop()
+    app.aster_app_destroy()
+    ac?.close()
+    return
+  }
+  if (!paused && now >= next - .5) {
+    send(1,frame++)
+    next += interval
+    if (now - next > interval) next = now + interval
+  }
+  requestAnimationFrame(loop)
+}
+async function launch() {
+  const raw = $('package')
+  const pkg = JSON.parse(raw.textContent)
+  raw.remove()
+  namespace = pkg.id + ':'
+  for (const [name, data] of pkg.assets) assets.set(name, unpack(data))
+  const runtime = await WebAssembly.instantiate(unpack(pkg.wasm),imports)
+  app = runtime.instance.exports
+  events = (Number(app.__heap_base.value) + 15) & ~15
+  const needed = events + 64 + 480 * 480 * 2
+  if (needed > app.memory.buffer.byteLength)
+    app.memory.grow(Math.ceil((needed - app.memory.buffer.byteLength) / 65536))
+  bytes = new Uint8Array(app.memory.buffer)
+  words = new Uint32Array(app.memory.buffer)
+  pixels = new Uint16Array(app.memory.buffer,events+64,480*480)
+  start = performance.now()
+  const status = app.aster_app_init()
+  if (status !== 0) throw new Error('aster_app_init ' + status)
+  app.aster_app_start()
+  next = performance.now()
+  loop(next)
+}
+launch().catch(err => {
+  console.error(err)
+  note('无法加载游戏，请使用近期版本的浏览器打开本文件。')
+})
+</script>
+</body>
+</html>

@@ -1,0 +1,1377 @@
+{
+  "base": {
+    "label": "base-130",
+    "sha256": "6c92902f88d8d480e8891b06808c41ed547d5a1952f20e55acfd1d3e12bfc7af",
+    "count": 2040,
+    "table": [
+      {
+        "hero": "Rei",
+        "dummy": "122/122 -> 401/401",
+        "tank": "89/89 -> 320/320",
+        "guard": "11/21.2 -> 340.7/348.3",
+        "break": "79/79 -> 386.5/386.5"
+      },
+      {
+        "hero": "Ryo",
+        "dummy": "220/220 -> 450/450",
+        "tank": "212/212 -> 225/225",
+        "guard": "63/78.8 -> 315/315",
+        "break": "72.3/72.3 -> 569/569"
+      },
+      {
+        "hero": "Saku",
+        "dummy": "162/162 -> 427/427",
+        "tank": "123/123 -> 355/355",
+        "guard": "43/43.3 -> 332.5/344.7",
+        "break": "95.3/95.3 -> 414.3/414.3"
+      },
+      {
+        "hero": "Shion",
+        "dummy": "176/176 -> 436/436",
+        "tank": "137/137 -> 355/355",
+        "guard": "56.8/47 -> 421.3/405.8",
+        "break": "110/110 -> 472.5/472.5"
+      },
+      {
+        "hero": "Hina",
+        "dummy": "266/266 -> 455/455",
+        "tank": "221/239 -> 392/410",
+        "guard": "93.5/98 -> 363/392",
+        "break": "111.8/99.8 -> 471.3/442.5"
+      }
+    ],
+    "equalBudget": [
+      {
+        "hero": "Rei",
+        "dist": 80,
+        "moves": [
+          {
+            "damage": 122,
+            "ms": 1056,
+            "x": 528,
+            "hits": 4
+          },
+          {
+            "damage": 122,
+            "ms": 1056,
+            "x": 544,
+            "hits": 4
+          },
+          {
+            "damage": 122,
+            "ms": 1056,
+            "x": 560,
+            "hits": 4
+          }
+        ],
+        "triple": 366,
+        "zenith": 401,
+        "msTriple": 3168,
+        "msZenith": 2480,
+        "finisherPeak": 181
+      },
+      {
+        "hero": "Rei",
+        "dist": 230,
+        "moves": [
+          {
+            "damage": 122,
+            "ms": 1056,
+            "x": 678,
+            "hits": 4
+          },
+          {
+            "damage": 122,
+            "ms": 1056,
+            "x": 694,
+            "hits": 4
+          },
+          {
+            "damage": 122,
+            "ms": 1056,
+            "x": 710,
+            "hits": 4
+          }
+        ],
+        "triple": 366,
+        "zenith": 401,
+        "msTriple": 3168,
+        "msZenith": 2480,
+        "finisherPeak": 181
+      },
+      {
+        "hero": "Ryo",
+        "dist": 80,
+        "moves": [
+          {
+            "damage": 220,
+            "ms": 2032,
+            "x": 544,
+            "hits": 8
+          },
+          {
+            "damage": 220,
+            "ms": 2032,
+            "x": 576,
+            "hits": 8
+          },
+          {
+            "damage": 220,
+            "ms": 2032,
+            "x": 608,
+            "hits": 8
+          }
+        ],
+        "triple": 660,
+        "zenith": 450,
+        "msTriple": 6096,
+        "msZenith": 2352,
+        "finisherPeak": 450
+      },
+      {
+        "hero": "Ryo",
+        "dist": 230,
+        "moves": [
+          {
+            "damage": 220,
+            "ms": 2032,
+            "x": 694,
+            "hits": 8
+          },
+          {
+            "damage": 220,
+            "ms": 2032,
+            "x": 726,
+            "hits": 8
+          },
+          {
+            "damage": 220,
+            "ms": 2032,
+            "x": 758,
+            "hits": 8
+          }
+        ],
+        "triple": 660,
+        "zenith": 450,
+        "msTriple": 6096,
+        "msZenith": 2352,
+        "finisherPeak": 450
+      },
+      {
+        "hero": "Saku",
+        "dist": 80,
+        "moves": [
+          {
+            "damage": 162,
+            "ms": 1344,
+            "x": 516,
+            "hits": 5
+          },
+          {
+            "damage": 162,
+            "ms": 1344,
+            "x": 520,
+            "hits": 5
+          },
+          {
+            "damage": 162,
+            "ms": 1344,
+            "x": 524,
+            "hits": 5
+          }
+        ],
+        "triple": 486,
+        "zenith": 427,
+        "msTriple": 4032,
+        "msZenith": 2800,
+        "finisherPeak": 168
+      },
+      {
+        "hero": "Saku",
+        "dist": 230,
+        "moves": [
+          {
+            "damage": 162,
+            "ms": 1344,
+            "x": 666,
+            "hits": 5
+          },
+          {
+            "damage": 162,
+            "ms": 1344,
+            "x": 670,
+            "hits": 5
+          },
+          {
+            "damage": 162,
+            "ms": 1344,
+            "x": 674,
+            "hits": 5
+          }
+        ],
+        "triple": 486,
+        "zenith": 427,
+        "msTriple": 4032,
+        "msZenith": 2800,
+        "finisherPeak": 168
+      },
+      {
+        "hero": "Shion",
+        "dist": 80,
+        "moves": [
+          {
+            "damage": 176,
+            "ms": 1216,
+            "x": 520,
+            "hits": 4
+          },
+          {
+            "damage": 176,
+            "ms": 1216,
+            "x": 528,
+            "hits": 4
+          },
+          {
+            "damage": 176,
+            "ms": 1216,
+            "x": 536,
+            "hits": 4
+          }
+        ],
+        "triple": 528,
+        "zenith": 436,
+        "msTriple": 3648,
+        "msZenith": 2192,
+        "finisherPeak": 274
+      },
+      {
+        "hero": "Shion",
+        "dist": 230,
+        "moves": [
+          {
+            "damage": 176,
+            "ms": 1216,
+            "x": 670,
+            "hits": 4
+          },
+          {
+            "damage": 176,
+            "ms": 1216,
+            "x": 678,
+            "hits": 4
+          },
+          {
+            "damage": 176,
+            "ms": 1216,
+            "x": 686,
+            "hits": 4
+          }
+        ],
+        "triple": 528,
+        "zenith": 436,
+        "msTriple": 3648,
+        "msZenith": 2192,
+        "finisherPeak": 274
+      },
+      {
+        "hero": "Hina",
+        "dist": 80,
+        "moves": [
+          {
+            "damage": 266,
+            "ms": 2208,
+            "x": 562,
+            "hits": 13
+          },
+          {
+            "damage": 266,
+            "ms": 2208,
+            "x": 613,
+            "hits": 13
+          },
+          {
+            "damage": 266,
+            "ms": 2176,
+            "x": 661,
+            "hits": 13
+          }
+        ],
+        "triple": 798,
+        "zenith": 455,
+        "msTriple": 6592,
+        "msZenith": 3472,
+        "finisherPeak": 167
+      },
+      {
+        "hero": "Hina",
+        "dist": 230,
+        "moves": [
+          {
+            "damage": 266,
+            "ms": 2224,
+            "x": 710,
+            "hits": 13
+          },
+          {
+            "damage": 266,
+            "ms": 2256,
+            "x": 762,
+            "hits": 13
+          },
+          {
+            "damage": 216,
+            "ms": 2224,
+            "x": 810,
+            "hits": 12
+          }
+        ],
+        "triple": 748,
+        "zenith": 455,
+        "msTriple": 6704,
+        "msZenith": 3536,
+        "finisherPeak": 185
+      }
+    ],
+    "gateChecks": [
+      {
+        "hero": "Rei",
+        "probes": [
+          {
+            "kind": "empty",
+            "mask": 7,
+            "expected": 0
+          },
+          {
+            "kind": "knockedOut",
+            "mask": 7,
+            "expected": 0
+          },
+          {
+            "kind": "delayed",
+            "mask": 7,
+            "expected": 0
+          },
+          {
+            "kind": "charge299",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "charge200",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "stunned",
+            "mask": 1,
+            "expected": 0
+          },
+          {
+            "kind": "secondLiving",
+            "mask": 7,
+            "expected": 7
+          },
+          {
+            "kind": "firstLiving",
+            "mask": 7,
+            "expected": 7
+          }
+        ]
+      },
+      {
+        "hero": "Ryo",
+        "probes": [
+          {
+            "kind": "empty",
+            "mask": 7,
+            "expected": 0
+          },
+          {
+            "kind": "knockedOut",
+            "mask": 7,
+            "expected": 0
+          },
+          {
+            "kind": "delayed",
+            "mask": 7,
+            "expected": 0
+          },
+          {
+            "kind": "charge299",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "charge200",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "stunned",
+            "mask": 1,
+            "expected": 0
+          },
+          {
+            "kind": "secondLiving",
+            "mask": 7,
+            "expected": 7
+          },
+          {
+            "kind": "firstLiving",
+            "mask": 7,
+            "expected": 7
+          }
+        ]
+      },
+      {
+        "hero": "Saku",
+        "probes": [
+          {
+            "kind": "empty",
+            "mask": 7,
+            "expected": 0
+          },
+          {
+            "kind": "knockedOut",
+            "mask": 7,
+            "expected": 0
+          },
+          {
+            "kind": "delayed",
+            "mask": 7,
+            "expected": 0
+          },
+          {
+            "kind": "charge299",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "charge200",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "stunned",
+            "mask": 1,
+            "expected": 0
+          },
+          {
+            "kind": "secondLiving",
+            "mask": 7,
+            "expected": 7
+          },
+          {
+            "kind": "firstLiving",
+            "mask": 7,
+            "expected": 7
+          }
+        ]
+      },
+      {
+        "hero": "Shion",
+        "probes": [
+          {
+            "kind": "empty",
+            "mask": 7,
+            "expected": 0
+          },
+          {
+            "kind": "knockedOut",
+            "mask": 7,
+            "expected": 0
+          },
+          {
+            "kind": "delayed",
+            "mask": 7,
+            "expected": 0
+          },
+          {
+            "kind": "charge299",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "charge200",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "stunned",
+            "mask": 1,
+            "expected": 0
+          },
+          {
+            "kind": "secondLiving",
+            "mask": 7,
+            "expected": 7
+          },
+          {
+            "kind": "firstLiving",
+            "mask": 7,
+            "expected": 7
+          }
+        ]
+      },
+      {
+        "hero": "Hina",
+        "probes": [
+          {
+            "kind": "empty",
+            "mask": 7,
+            "expected": 0
+          },
+          {
+            "kind": "knockedOut",
+            "mask": 7,
+            "expected": 0
+          },
+          {
+            "kind": "delayed",
+            "mask": 7,
+            "expected": 0
+          },
+          {
+            "kind": "charge299",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "charge200",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "stunned",
+            "mask": 1,
+            "expected": 0
+          },
+          {
+            "kind": "secondLiving",
+            "mask": 7,
+            "expected": 7
+          },
+          {
+            "kind": "firstLiving",
+            "mask": 7,
+            "expected": 7
+          }
+        ]
+      }
+    ],
+    "gateFailures": [
+      {
+        "kind": "empty",
+        "mask": 7,
+        "expected": 0
+      },
+      {
+        "kind": "knockedOut",
+        "mask": 7,
+        "expected": 0
+      },
+      {
+        "kind": "delayed",
+        "mask": 7,
+        "expected": 0
+      },
+      {
+        "kind": "stunned",
+        "mask": 1,
+        "expected": 0
+      },
+      {
+        "kind": "empty",
+        "mask": 7,
+        "expected": 0
+      },
+      {
+        "kind": "knockedOut",
+        "mask": 7,
+        "expected": 0
+      },
+      {
+        "kind": "delayed",
+        "mask": 7,
+        "expected": 0
+      },
+      {
+        "kind": "stunned",
+        "mask": 1,
+        "expected": 0
+      },
+      {
+        "kind": "empty",
+        "mask": 7,
+        "expected": 0
+      },
+      {
+        "kind": "knockedOut",
+        "mask": 7,
+        "expected": 0
+      },
+      {
+        "kind": "delayed",
+        "mask": 7,
+        "expected": 0
+      },
+      {
+        "kind": "stunned",
+        "mask": 1,
+        "expected": 0
+      },
+      {
+        "kind": "empty",
+        "mask": 7,
+        "expected": 0
+      },
+      {
+        "kind": "knockedOut",
+        "mask": 7,
+        "expected": 0
+      },
+      {
+        "kind": "delayed",
+        "mask": 7,
+        "expected": 0
+      },
+      {
+        "kind": "stunned",
+        "mask": 1,
+        "expected": 0
+      },
+      {
+        "kind": "empty",
+        "mask": 7,
+        "expected": 0
+      },
+      {
+        "kind": "knockedOut",
+        "mask": 7,
+        "expected": 0
+      },
+      {
+        "kind": "delayed",
+        "mask": 7,
+        "expected": 0
+      },
+      {
+        "kind": "stunned",
+        "mask": 1,
+        "expected": 0
+      }
+    ],
+    "low": {
+      "targets": 840,
+      "missed": 0,
+      "meterGains": 146,
+      "maxGain": 28,
+      "waves": 180,
+      "spawnsDuringCast": 156,
+      "reinforcementsHurt": 19,
+      "spawningGain": 48,
+      "resumedAfterCast": 24,
+      "weakOrMissedFinale": 0
+    },
+    "high": {
+      "targets": 840,
+      "missed": 0,
+      "meterGains": 88,
+      "maxGain": 28,
+      "waves": 180,
+      "spawnsDuringCast": 180,
+      "reinforcementsHurt": 21,
+      "spawningGain": 60,
+      "resumedAfterCast": 0,
+      "weakOrMissedFinale": 10
+    }
+  },
+  "current": {
+    "label": "current",
+    "sha256": "2b1e6079b12cc2c03016522845a18240b205d980a04fe0545f8dae9dcb00bb73",
+    "count": 2040,
+    "table": [
+      {
+        "hero": "Rei",
+        "dummy": "122/122 -> 800/800",
+        "tank": "89/89 -> 800/800",
+        "guard": "11/21.2 -> 639/639",
+        "break": "79/79 -> 949.5/949.5"
+      },
+      {
+        "hero": "Ryo",
+        "dummy": "220/220 -> 920/920",
+        "tank": "212/212 -> 920/920",
+        "guard": "63/78.8 -> 736/736",
+        "break": "72.3/72.3 -> 1013.3/1013.3"
+      },
+      {
+        "hero": "Saku",
+        "dummy": "162/162 -> 860/860",
+        "tank": "123/123 -> 860/860",
+        "guard": "43/43.3 -> 687/687",
+        "break": "95.3/95.3 -> 987.5/987.5"
+      },
+      {
+        "hero": "Shion",
+        "dummy": "176/176 -> 880/880",
+        "tank": "137/137 -> 880/880",
+        "guard": "56.8/47 -> 772.3/772.3",
+        "break": "110/110 -> 996.3/996.3"
+      },
+      {
+        "hero": "Hina",
+        "dummy": "266/266 -> 920/920",
+        "tank": "221/239 -> 920/920",
+        "guard": "93.5/98 -> 896.8/896.8",
+        "break": "111.8/99.8 -> 1011/1011"
+      }
+    ],
+    "equalBudget": [
+      {
+        "hero": "Rei",
+        "dist": 80,
+        "moves": [
+          {
+            "damage": 122,
+            "ms": 1056,
+            "x": 528,
+            "hits": 4
+          },
+          {
+            "damage": 122,
+            "ms": 1056,
+            "x": 544,
+            "hits": 4
+          },
+          {
+            "damage": 122,
+            "ms": 1056,
+            "x": 560,
+            "hits": 4
+          }
+        ],
+        "triple": 366,
+        "zenith": 800,
+        "msTriple": 3168,
+        "msZenith": 2176,
+        "finisherPeak": 708
+      },
+      {
+        "hero": "Rei",
+        "dist": 230,
+        "moves": [
+          {
+            "damage": 122,
+            "ms": 1056,
+            "x": 678,
+            "hits": 4
+          },
+          {
+            "damage": 122,
+            "ms": 1056,
+            "x": 694,
+            "hits": 4
+          },
+          {
+            "damage": 122,
+            "ms": 1056,
+            "x": 710,
+            "hits": 4
+          }
+        ],
+        "triple": 366,
+        "zenith": 800,
+        "msTriple": 3168,
+        "msZenith": 2176,
+        "finisherPeak": 708
+      },
+      {
+        "hero": "Ryo",
+        "dist": 80,
+        "moves": [
+          {
+            "damage": 220,
+            "ms": 2032,
+            "x": 544,
+            "hits": 8
+          },
+          {
+            "damage": 220,
+            "ms": 2032,
+            "x": 576,
+            "hits": 8
+          },
+          {
+            "damage": 220,
+            "ms": 2032,
+            "x": 608,
+            "hits": 8
+          }
+        ],
+        "triple": 660,
+        "zenith": 920,
+        "msTriple": 6096,
+        "msZenith": 2192,
+        "finisherPeak": 920
+      },
+      {
+        "hero": "Ryo",
+        "dist": 230,
+        "moves": [
+          {
+            "damage": 220,
+            "ms": 2032,
+            "x": 694,
+            "hits": 8
+          },
+          {
+            "damage": 220,
+            "ms": 2032,
+            "x": 726,
+            "hits": 8
+          },
+          {
+            "damage": 220,
+            "ms": 2032,
+            "x": 758,
+            "hits": 8
+          }
+        ],
+        "triple": 660,
+        "zenith": 920,
+        "msTriple": 6096,
+        "msZenith": 2192,
+        "finisherPeak": 920
+      },
+      {
+        "hero": "Saku",
+        "dist": 80,
+        "moves": [
+          {
+            "damage": 162,
+            "ms": 1344,
+            "x": 516,
+            "hits": 5
+          },
+          {
+            "damage": 162,
+            "ms": 1344,
+            "x": 520,
+            "hits": 5
+          },
+          {
+            "damage": 162,
+            "ms": 1344,
+            "x": 524,
+            "hits": 5
+          }
+        ],
+        "triple": 486,
+        "zenith": 860,
+        "msTriple": 4032,
+        "msZenith": 2304,
+        "finisherPeak": 724
+      },
+      {
+        "hero": "Saku",
+        "dist": 230,
+        "moves": [
+          {
+            "damage": 162,
+            "ms": 1344,
+            "x": 666,
+            "hits": 5
+          },
+          {
+            "damage": 162,
+            "ms": 1344,
+            "x": 670,
+            "hits": 5
+          },
+          {
+            "damage": 162,
+            "ms": 1344,
+            "x": 674,
+            "hits": 5
+          }
+        ],
+        "triple": 486,
+        "zenith": 860,
+        "msTriple": 4032,
+        "msZenith": 2304,
+        "finisherPeak": 724
+      },
+      {
+        "hero": "Shion",
+        "dist": 80,
+        "moves": [
+          {
+            "damage": 176,
+            "ms": 1216,
+            "x": 520,
+            "hits": 4
+          },
+          {
+            "damage": 176,
+            "ms": 1216,
+            "x": 528,
+            "hits": 4
+          },
+          {
+            "damage": 176,
+            "ms": 1216,
+            "x": 536,
+            "hits": 4
+          }
+        ],
+        "triple": 528,
+        "zenith": 880,
+        "msTriple": 3648,
+        "msZenith": 2256,
+        "finisherPeak": 880
+      },
+      {
+        "hero": "Shion",
+        "dist": 230,
+        "moves": [
+          {
+            "damage": 176,
+            "ms": 1216,
+            "x": 670,
+            "hits": 4
+          },
+          {
+            "damage": 176,
+            "ms": 1216,
+            "x": 678,
+            "hits": 4
+          },
+          {
+            "damage": 176,
+            "ms": 1216,
+            "x": 686,
+            "hits": 4
+          }
+        ],
+        "triple": 528,
+        "zenith": 880,
+        "msTriple": 3648,
+        "msZenith": 2256,
+        "finisherPeak": 880
+      },
+      {
+        "hero": "Hina",
+        "dist": 80,
+        "moves": [
+          {
+            "damage": 266,
+            "ms": 2208,
+            "x": 562,
+            "hits": 13
+          },
+          {
+            "damage": 266,
+            "ms": 2208,
+            "x": 613,
+            "hits": 13
+          },
+          {
+            "damage": 266,
+            "ms": 2176,
+            "x": 661,
+            "hits": 13
+          }
+        ],
+        "triple": 798,
+        "zenith": 920,
+        "msTriple": 6592,
+        "msZenith": 2336,
+        "finisherPeak": 536
+      },
+      {
+        "hero": "Hina",
+        "dist": 230,
+        "moves": [
+          {
+            "damage": 266,
+            "ms": 2224,
+            "x": 710,
+            "hits": 13
+          },
+          {
+            "damage": 266,
+            "ms": 2256,
+            "x": 762,
+            "hits": 13
+          },
+          {
+            "damage": 216,
+            "ms": 2224,
+            "x": 810,
+            "hits": 12
+          }
+        ],
+        "triple": 748,
+        "zenith": 920,
+        "msTriple": 6704,
+        "msZenith": 2336,
+        "finisherPeak": 536
+      }
+    ],
+    "gateChecks": [
+      {
+        "hero": "Rei",
+        "probes": [
+          {
+            "kind": "empty",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "knockedOut",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "delayed",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "charge299",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "charge200",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "stunned",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "secondLiving",
+            "mask": 7,
+            "expected": 7
+          },
+          {
+            "kind": "firstLiving",
+            "mask": 7,
+            "expected": 7
+          }
+        ]
+      },
+      {
+        "hero": "Ryo",
+        "probes": [
+          {
+            "kind": "empty",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "knockedOut",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "delayed",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "charge299",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "charge200",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "stunned",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "secondLiving",
+            "mask": 7,
+            "expected": 7
+          },
+          {
+            "kind": "firstLiving",
+            "mask": 7,
+            "expected": 7
+          }
+        ]
+      },
+      {
+        "hero": "Saku",
+        "probes": [
+          {
+            "kind": "empty",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "knockedOut",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "delayed",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "charge299",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "charge200",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "stunned",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "secondLiving",
+            "mask": 7,
+            "expected": 7
+          },
+          {
+            "kind": "firstLiving",
+            "mask": 7,
+            "expected": 7
+          }
+        ]
+      },
+      {
+        "hero": "Shion",
+        "probes": [
+          {
+            "kind": "empty",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "knockedOut",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "delayed",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "charge299",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "charge200",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "stunned",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "secondLiving",
+            "mask": 7,
+            "expected": 7
+          },
+          {
+            "kind": "firstLiving",
+            "mask": 7,
+            "expected": 7
+          }
+        ]
+      },
+      {
+        "hero": "Hina",
+        "probes": [
+          {
+            "kind": "empty",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "knockedOut",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "delayed",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "charge299",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "charge200",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "stunned",
+            "mask": 0,
+            "expected": 0
+          },
+          {
+            "kind": "secondLiving",
+            "mask": 7,
+            "expected": 7
+          },
+          {
+            "kind": "firstLiving",
+            "mask": 7,
+            "expected": 7
+          }
+        ]
+      }
+    ],
+    "gateFailures": [],
+    "low": {
+      "targets": 840,
+      "missed": 0,
+      "meterGains": 146,
+      "maxGain": 28,
+      "waves": 180,
+      "spawnsDuringCast": 156,
+      "reinforcementsHurt": 19,
+      "spawningGain": 48,
+      "resumedAfterCast": 24,
+      "weakOrMissedFinale": 0
+    },
+    "high": {
+      "targets": 840,
+      "missed": 0,
+      "meterGains": 0,
+      "maxGain": 0,
+      "waves": 180,
+      "spawnsDuringCast": 0,
+      "reinforcementsHurt": 0,
+      "spawningGain": 0,
+      "resumedAfterCast": 180,
+      "weakOrMissedFinale": 0
+    }
+  },
+  "changes": [
+    {
+      "hero": "Rei",
+      "dist": 80,
+      "base100x3": 366,
+      "base300": 401,
+      "now100x3": 366,
+      "now300": 800,
+      "oldPeak": 181,
+      "newPeak": 708
+    },
+    {
+      "hero": "Rei",
+      "dist": 230,
+      "base100x3": 366,
+      "base300": 401,
+      "now100x3": 366,
+      "now300": 800,
+      "oldPeak": 181,
+      "newPeak": 708
+    },
+    {
+      "hero": "Ryo",
+      "dist": 80,
+      "base100x3": 660,
+      "base300": 450,
+      "now100x3": 660,
+      "now300": 920,
+      "oldPeak": 450,
+      "newPeak": 920
+    },
+    {
+      "hero": "Ryo",
+      "dist": 230,
+      "base100x3": 660,
+      "base300": 450,
+      "now100x3": 660,
+      "now300": 920,
+      "oldPeak": 450,
+      "newPeak": 920
+    },
+    {
+      "hero": "Saku",
+      "dist": 80,
+      "base100x3": 486,
+      "base300": 427,
+      "now100x3": 486,
+      "now300": 860,
+      "oldPeak": 168,
+      "newPeak": 724
+    },
+    {
+      "hero": "Saku",
+      "dist": 230,
+      "base100x3": 486,
+      "base300": 427,
+      "now100x3": 486,
+      "now300": 860,
+      "oldPeak": 168,
+      "newPeak": 724
+    },
+    {
+      "hero": "Shion",
+      "dist": 80,
+      "base100x3": 528,
+      "base300": 436,
+      "now100x3": 528,
+      "now300": 880,
+      "oldPeak": 274,
+      "newPeak": 880
+    },
+    {
+      "hero": "Shion",
+      "dist": 230,
+      "base100x3": 528,
+      "base300": 436,
+      "now100x3": 528,
+      "now300": 880,
+      "oldPeak": 274,
+      "newPeak": 880
+    },
+    {
+      "hero": "Hina",
+      "dist": 80,
+      "base100x3": 798,
+      "base300": 455,
+      "now100x3": 798,
+      "now300": 920,
+      "oldPeak": 167,
+      "newPeak": 536
+    },
+    {
+      "hero": "Hina",
+      "dist": 230,
+      "base100x3": 748,
+      "base300": 455,
+      "now100x3": 748,
+      "now300": 920,
+      "oldPeak": 185,
+      "newPeak": 536
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "app": "aster.chromaimpact",
+  "board": "osptek-p4-st7102",
+  "firmware_abi": "4.7",
+  "installed": true,
+  "version": "1.1.2",
+  "last_state": 1,
+  "aot_ready": true,
+  "title_ready": true,
+  "native_mp3": true,
+  "stride_banks_loaded": 2,
+  "stride_fallback": false,
+  "runtime_memory": {
+    "mode": "on-demand",
+    "initial": 3342336,
+    "available": 4128768,
+    "max_pages": 63,
+    "host_heap": 786432
+  },
+  "free_bytes": [
+    {
+      "internal": 258499,
+      "psram": 26617152
+    },
+    {
+      "internal": 258499,
+      "psram": 26571188
+    }
+  ],
+  "measurements": {
+    "crowd": {
+      "frames": 181,
+      "elapsed_ms": 6003,
+      "fps": 30.15,
+      "failed": 0
+    },
+    "boss": {
+      "frames": 182,
+      "elapsed_ms": 6033,
+      "fps": 30.17,
+      "failed": 0
+    }
+  },
+  "windows": [
+    {
+      "mode": 1,
+      "district": 3,
+      "wave": 2,
+      "elapsed_ms": 3003,
+      "presents": 91,
+      "failed": 0,
+      "hits": 17,
+      "effects_ok": 21,
+      "effects_failed": 0,
+      "fps": 30.3,
+      "draw_ms": 14.0,
+      "present_ms": 3.5,
+      "running_draws_so_far": 26
+    },
+    {
+      "mode": 1,
+      "district": 3,
+      "wave": 2,
+      "elapsed_ms": 3000,
+      "presents": 90,
+      "failed": 0,
+      "hits": 32,
+      "effects_ok": 46,
+      "effects_failed": 0,
+      "fps": 30.0,
+      "draw_ms": 13.5,
+      "present_ms": 3.5,
+      "running_draws_so_far": 26
+    },
+    {
+      "mode": 2,
+      "district": 1,
+      "wave": 3,
+      "elapsed_ms": 3000,
+      "presents": 91,
+      "failed": 0,
+      "hits": 9,
+      "effects_ok": 85,
+      "effects_failed": 0,
+      "fps": 30.3,
+      "draw_ms": 13.6,
+      "present_ms": 3.2,
+      "running_draws_so_far": 0
+    },
+    {
+      "mode": 2,
+      "district": 1,
+      "wave": 3,
+      "elapsed_ms": 3033,
+      "presents": 91,
+      "failed": 0,
+      "hits": 18,
+      "effects_ok": 107,
+      "effects_failed": 0,
+      "fps": 30.0,
+      "draw_ms": 13.3,
+      "present_ms": 3.4,
+      "running_draws_so_far": 0
+    }
+  ],
+  "local_package_sha256": "ad23ddea3ede8680ad32c48fe716e8ac2561ceacf0deebc17f1932944cdd0c43",
+  "local_package_bytes": 22691184
+}

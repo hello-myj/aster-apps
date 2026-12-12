@@ -1,0 +1,3426 @@
+{
+  "version": "1.3.0",
+  "abi": "4.7.0",
+  "wasm": "76526909e3db162c64c94063dda44002ee90b439238bcc7ceaff2f1b2bc824fc",
+  "package": "3fa89b466b5870c230191b5c7d0e445808beab6034f4ee168291e1e00bdd89cf",
+  "rate": 30,
+  "hz": 48000,
+  "scenes": [
+    {
+      "id": 0,
+      "hero": "ryo",
+      "name": "special",
+      "start": 0,
+      "activation": 7,
+      "end": 86
+    },
+    {
+      "id": 1,
+      "hero": "ryo",
+      "name": "zenith",
+      "start": 86,
+      "activation": 93,
+      "end": 182
+    },
+    {
+      "id": 2,
+      "hero": "rei",
+      "name": "zenith",
+      "start": 182,
+      "activation": 189,
+      "end": 289
+    },
+    {
+      "id": 3,
+      "hero": "saku",
+      "name": "zenith",
+      "start": 289,
+      "activation": 296,
+      "end": 409
+    },
+    {
+      "id": 4,
+      "hero": "shion",
+      "name": "zenith",
+      "start": 409,
+      "activation": 416,
+      "end": 512
+    },
+    {
+      "id": 5,
+      "hero": "hina",
+      "name": "zenith",
+      "start": 512,
+      "activation": 519,
+      "end": 647
+    }
+  ],
+  "events": [
+    {
+      "frame": 60,
+      "op": "effect-unload",
+      "name": "rush.wav",
+      "handle": 48,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 0,
+      "at": 7
+    },
+    {
+      "frame": 60,
+      "op": "effect",
+      "name": "burst.wav",
+      "handle": 52,
+      "pitch": 47800,
+      "gain": 43800,
+      "clip": 0,
+      "at": 7
+    },
+    {
+      "frame": 78,
+      "op": "effect-unload",
+      "name": "jab.wav",
+      "handle": 49,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 0,
+      "at": 25
+    },
+    {
+      "frame": 78,
+      "op": "effect",
+      "name": "horizon.wav",
+      "handle": 53,
+      "pitch": 65536,
+      "gain": 39500,
+      "clip": 0,
+      "at": 25
+    },
+    {
+      "frame": 79,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 50,
+      "pitch": 63800,
+      "gain": 43000,
+      "clip": 0,
+      "at": 26
+    },
+    {
+      "frame": 82,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 51,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 0,
+      "at": 29
+    },
+    {
+      "frame": 87,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 51,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 0,
+      "at": 34
+    },
+    {
+      "frame": 92,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 51,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 0,
+      "at": 39
+    },
+    {
+      "frame": 97,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 51,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 0,
+      "at": 44
+    },
+    {
+      "frame": 102,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 51,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 0,
+      "at": 49
+    },
+    {
+      "frame": 106,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 51,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 0,
+      "at": 53
+    },
+    {
+      "frame": 111,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 51,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 0,
+      "at": 58
+    },
+    {
+      "frame": 199,
+      "op": "effect-unload",
+      "name": "strike.wav",
+      "handle": 50,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 1,
+      "at": 93
+    },
+    {
+      "frame": 199,
+      "op": "effect",
+      "name": "overcharge.wav",
+      "handle": 54,
+      "pitch": 65536,
+      "gain": 40000,
+      "clip": 1,
+      "at": 93
+    },
+    {
+      "frame": 225,
+      "op": "effect-unload",
+      "name": "burst.wav",
+      "handle": 52,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 1,
+      "at": 119
+    },
+    {
+      "frame": 225,
+      "op": "effect",
+      "name": "snap.wav",
+      "handle": 55,
+      "pitch": 78600,
+      "gain": 40400,
+      "clip": 1,
+      "at": 119
+    },
+    {
+      "frame": 238,
+      "op": "effect-unload",
+      "name": "horizon.wav",
+      "handle": 53,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 1,
+      "at": 132
+    },
+    {
+      "frame": 238,
+      "op": "effect",
+      "name": "rush.wav",
+      "handle": 56,
+      "pitch": 48300,
+      "gain": 31000,
+      "clip": 1,
+      "at": 132
+    },
+    {
+      "frame": 242,
+      "op": "effect-unload",
+      "name": "crush.wav",
+      "handle": 51,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 1,
+      "at": 136
+    },
+    {
+      "frame": 242,
+      "op": "effect",
+      "name": "knockout.wav",
+      "handle": 57,
+      "pitch": 65536,
+      "gain": 53500,
+      "clip": 1,
+      "at": 136
+    },
+    {
+      "frame": 244,
+      "op": "effect-unload",
+      "name": "overcharge.wav",
+      "handle": 54,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 1,
+      "at": 138
+    },
+    {
+      "frame": 244,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 58,
+      "pitch": 63800,
+      "gain": 43000,
+      "clip": 1,
+      "at": 138
+    },
+    {
+      "frame": 173,
+      "op": "effect-unload",
+      "name": "jab.wav",
+      "handle": 49,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 2,
+      "at": 189
+    },
+    {
+      "frame": 173,
+      "op": "effect",
+      "name": "overcharge.wav",
+      "handle": 53,
+      "pitch": 65536,
+      "gain": 40000,
+      "clip": 2,
+      "at": 189
+    },
+    {
+      "frame": 199,
+      "op": "effect-unload",
+      "name": "burst.wav",
+      "handle": 52,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 2,
+      "at": 215
+    },
+    {
+      "frame": 199,
+      "op": "effect",
+      "name": "snap.wav",
+      "handle": 54,
+      "pitch": 78600,
+      "gain": 40400,
+      "clip": 2,
+      "at": 215
+    },
+    {
+      "frame": 211,
+      "op": "effect-unload",
+      "name": "strike.wav",
+      "handle": 50,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 2,
+      "at": 227
+    },
+    {
+      "frame": 211,
+      "op": "effect",
+      "name": "comet.wav",
+      "handle": 55,
+      "pitch": 65536,
+      "gain": 46500,
+      "clip": 2,
+      "at": 227
+    },
+    {
+      "frame": 212,
+      "op": "effect-unload",
+      "name": "crush.wav",
+      "handle": 51,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 2,
+      "at": 228
+    },
+    {
+      "frame": 212,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 56,
+      "pitch": 63800,
+      "gain": 43000,
+      "clip": 2,
+      "at": 228
+    },
+    {
+      "frame": 217,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 56,
+      "pitch": 65900,
+      "gain": 43000,
+      "clip": 2,
+      "at": 233
+    },
+    {
+      "frame": 223,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 56,
+      "pitch": 68000,
+      "gain": 43000,
+      "clip": 2,
+      "at": 239
+    },
+    {
+      "frame": 228,
+      "op": "effect-unload",
+      "name": "overcharge.wav",
+      "handle": 53,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 2,
+      "at": 244
+    },
+    {
+      "frame": 228,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 57,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 2,
+      "at": 244
+    },
+    {
+      "frame": 235,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 57,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 2,
+      "at": 251
+    },
+    {
+      "frame": 235,
+      "op": "effect-unload",
+      "name": "snap.wav",
+      "handle": 54,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 2,
+      "at": 251
+    },
+    {
+      "frame": 235,
+      "op": "effect",
+      "name": "knockout.wav",
+      "handle": 58,
+      "pitch": 76500,
+      "gain": 53500,
+      "clip": 2,
+      "at": 251
+    },
+    {
+      "frame": 183,
+      "op": "effect-unload",
+      "name": "burst.wav",
+      "handle": 52,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 3,
+      "at": 296
+    },
+    {
+      "frame": 183,
+      "op": "effect",
+      "name": "overcharge.wav",
+      "handle": 54,
+      "pitch": 65536,
+      "gain": 40000,
+      "clip": 3,
+      "at": 296
+    },
+    {
+      "frame": 209,
+      "op": "effect-unload",
+      "name": "strike.wav",
+      "handle": 50,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 3,
+      "at": 322
+    },
+    {
+      "frame": 209,
+      "op": "effect",
+      "name": "snap.wav",
+      "handle": 55,
+      "pitch": 78600,
+      "gain": 40400,
+      "clip": 3,
+      "at": 322
+    },
+    {
+      "frame": 221,
+      "op": "effect-unload",
+      "name": "cyclone.wav",
+      "handle": 53,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 3,
+      "at": 334
+    },
+    {
+      "frame": 221,
+      "op": "effect",
+      "name": "comet.wav",
+      "handle": 56,
+      "pitch": 65536,
+      "gain": 46500,
+      "clip": 3,
+      "at": 334
+    },
+    {
+      "frame": 222,
+      "op": "effect-unload",
+      "name": "crush.wav",
+      "handle": 51,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 3,
+      "at": 335
+    },
+    {
+      "frame": 222,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 57,
+      "pitch": 63800,
+      "gain": 43000,
+      "clip": 3,
+      "at": 335
+    },
+    {
+      "frame": 222,
+      "op": "effect-unload",
+      "name": "overcharge.wav",
+      "handle": 54,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 3,
+      "at": 335
+    },
+    {
+      "frame": 222,
+      "op": "effect",
+      "name": "boot.wav",
+      "handle": 58,
+      "pitch": 73830,
+      "gain": 45000,
+      "clip": 3,
+      "at": 335
+    },
+    {
+      "frame": 226,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 57,
+      "pitch": 65900,
+      "gain": 43000,
+      "clip": 3,
+      "at": 339
+    },
+    {
+      "frame": 226,
+      "op": "effect",
+      "name": "boot.wav",
+      "handle": 58,
+      "pitch": 78100,
+      "gain": 45000,
+      "clip": 3,
+      "at": 339
+    },
+    {
+      "frame": 230,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 57,
+      "pitch": 68000,
+      "gain": 43000,
+      "clip": 3,
+      "at": 343
+    },
+    {
+      "frame": 230,
+      "op": "effect",
+      "name": "boot.wav",
+      "handle": 58,
+      "pitch": 82370,
+      "gain": 45000,
+      "clip": 3,
+      "at": 343
+    },
+    {
+      "frame": 235,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 57,
+      "pitch": 70100,
+      "gain": 43000,
+      "clip": 3,
+      "at": 348
+    },
+    {
+      "frame": 235,
+      "op": "effect",
+      "name": "boot.wav",
+      "handle": 58,
+      "pitch": 86640,
+      "gain": 45000,
+      "clip": 3,
+      "at": 348
+    },
+    {
+      "frame": 239,
+      "op": "effect-unload",
+      "name": "snap.wav",
+      "handle": 55,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 3,
+      "at": 352
+    },
+    {
+      "frame": 239,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 59,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 3,
+      "at": 352
+    },
+    {
+      "frame": 239,
+      "op": "effect",
+      "name": "boot.wav",
+      "handle": 58,
+      "pitch": 90910,
+      "gain": 45000,
+      "clip": 3,
+      "at": 352
+    },
+    {
+      "frame": 245,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 59,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 3,
+      "at": 358
+    },
+    {
+      "frame": 245,
+      "op": "effect",
+      "name": "boot.wav",
+      "handle": 58,
+      "pitch": 95180,
+      "gain": 45000,
+      "clip": 3,
+      "at": 358
+    },
+    {
+      "frame": 250,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 59,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 3,
+      "at": 363
+    },
+    {
+      "frame": 250,
+      "op": "effect",
+      "name": "boot.wav",
+      "handle": 58,
+      "pitch": 99450,
+      "gain": 45000,
+      "clip": 3,
+      "at": 363
+    },
+    {
+      "frame": 255,
+      "op": "effect-unload",
+      "name": "comet.wav",
+      "handle": 56,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 3,
+      "at": 368
+    },
+    {
+      "frame": 255,
+      "op": "effect",
+      "name": "knockout.wav",
+      "handle": 60,
+      "pitch": 89000,
+      "gain": 53500,
+      "clip": 3,
+      "at": 368
+    },
+    {
+      "frame": 256,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 59,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 3,
+      "at": 369
+    },
+    {
+      "frame": 177,
+      "op": "effect-unload",
+      "name": "strike.wav",
+      "handle": 51,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 4,
+      "at": 416
+    },
+    {
+      "frame": 177,
+      "op": "effect",
+      "name": "overcharge.wav",
+      "handle": 57,
+      "pitch": 65536,
+      "gain": 40000,
+      "clip": 4,
+      "at": 416
+    },
+    {
+      "frame": 203,
+      "op": "effect-unload",
+      "name": "mooncut.wav",
+      "handle": 54,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 4,
+      "at": 442
+    },
+    {
+      "frame": 203,
+      "op": "effect",
+      "name": "snap.wav",
+      "handle": 58,
+      "pitch": 78600,
+      "gain": 40400,
+      "clip": 4,
+      "at": 442
+    },
+    {
+      "frame": 215,
+      "op": "effect-unload",
+      "name": "crush.wav",
+      "handle": 56,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 4,
+      "at": 454
+    },
+    {
+      "frame": 215,
+      "op": "effect",
+      "name": "comet.wav",
+      "handle": 59,
+      "pitch": 65100,
+      "gain": 46500,
+      "clip": 4,
+      "at": 454
+    },
+    {
+      "frame": 217,
+      "op": "effect-unload",
+      "name": "shatter.wav",
+      "handle": 55,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 4,
+      "at": 456
+    },
+    {
+      "frame": 217,
+      "op": "effect",
+      "name": "mooncut.wav",
+      "handle": 60,
+      "pitch": 63800,
+      "gain": 40400,
+      "clip": 4,
+      "at": 456
+    },
+    {
+      "frame": 217,
+      "op": "effect-unload",
+      "name": "overcharge.wav",
+      "handle": 57,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 4,
+      "at": 456
+    },
+    {
+      "frame": 217,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 61,
+      "pitch": 63800,
+      "gain": 43000,
+      "clip": 4,
+      "at": 456
+    },
+    {
+      "frame": 221,
+      "op": "effect",
+      "name": "mooncut.wav",
+      "handle": 60,
+      "pitch": 71480,
+      "gain": 40400,
+      "clip": 4,
+      "at": 460
+    },
+    {
+      "frame": 221,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 61,
+      "pitch": 65900,
+      "gain": 43000,
+      "clip": 4,
+      "at": 460
+    },
+    {
+      "frame": 226,
+      "op": "effect",
+      "name": "mooncut.wav",
+      "handle": 60,
+      "pitch": 79160,
+      "gain": 40400,
+      "clip": 4,
+      "at": 465
+    },
+    {
+      "frame": 226,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 61,
+      "pitch": 68000,
+      "gain": 43000,
+      "clip": 4,
+      "at": 465
+    },
+    {
+      "frame": 231,
+      "op": "effect-unload",
+      "name": "snap.wav",
+      "handle": 58,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 4,
+      "at": 470
+    },
+    {
+      "frame": 231,
+      "op": "effect",
+      "name": "knockout.wav",
+      "handle": 62,
+      "pitch": 70100,
+      "gain": 53500,
+      "clip": 4,
+      "at": 470
+    },
+    {
+      "frame": 233,
+      "op": "effect-unload",
+      "name": "strike.wav",
+      "handle": 61,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 4,
+      "at": 472
+    },
+    {
+      "frame": 233,
+      "op": "effect",
+      "name": "shatter.wav",
+      "handle": 63,
+      "pitch": 54000,
+      "gain": 42000,
+      "clip": 4,
+      "at": 472
+    },
+    {
+      "frame": 233,
+      "op": "effect-unload",
+      "name": "comet.wav",
+      "handle": 59,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 4,
+      "at": 472
+    },
+    {
+      "frame": 233,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 64,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 4,
+      "at": 472
+    },
+    {
+      "frame": 207,
+      "op": "effect-unload",
+      "name": "burst.wav",
+      "handle": 52,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 5,
+      "at": 519
+    },
+    {
+      "frame": 207,
+      "op": "effect",
+      "name": "overcharge.wav",
+      "handle": 54,
+      "pitch": 65536,
+      "gain": 40000,
+      "clip": 5,
+      "at": 519
+    },
+    {
+      "frame": 233,
+      "op": "effect-unload",
+      "name": "starlight.wav",
+      "handle": 53,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 5,
+      "at": 545
+    },
+    {
+      "frame": 233,
+      "op": "effect",
+      "name": "snap.wav",
+      "handle": 55,
+      "pitch": 78600,
+      "gain": 40400,
+      "clip": 5,
+      "at": 545
+    },
+    {
+      "frame": 245,
+      "op": "effect-unload",
+      "name": "strike.wav",
+      "handle": 50,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 5,
+      "at": 557
+    },
+    {
+      "frame": 245,
+      "op": "effect",
+      "name": "comet.wav",
+      "handle": 56,
+      "pitch": 65536,
+      "gain": 46500,
+      "clip": 5,
+      "at": 557
+    },
+    {
+      "frame": 245,
+      "op": "effect-unload",
+      "name": "crush.wav",
+      "handle": 51,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 5,
+      "at": 557
+    },
+    {
+      "frame": 245,
+      "op": "effect",
+      "name": "starlight.wav",
+      "handle": 57,
+      "pitch": 69800,
+      "gain": 37600,
+      "clip": 5,
+      "at": 557
+    },
+    {
+      "frame": 246,
+      "op": "effect-unload",
+      "name": "overcharge.wav",
+      "handle": 54,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 5,
+      "at": 558
+    },
+    {
+      "frame": 246,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 58,
+      "pitch": 63800,
+      "gain": 43000,
+      "clip": 5,
+      "at": 558
+    },
+    {
+      "frame": 248,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 58,
+      "pitch": 65900,
+      "gain": 43000,
+      "clip": 5,
+      "at": 560
+    },
+    {
+      "frame": 251,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 58,
+      "pitch": 68000,
+      "gain": 43000,
+      "clip": 5,
+      "at": 563
+    },
+    {
+      "frame": 253,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 58,
+      "pitch": 70100,
+      "gain": 43000,
+      "clip": 5,
+      "at": 565
+    },
+    {
+      "frame": 256,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 58,
+      "pitch": 72200,
+      "gain": 43000,
+      "clip": 5,
+      "at": 568
+    },
+    {
+      "frame": 258,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 58,
+      "pitch": 61700,
+      "gain": 43000,
+      "clip": 5,
+      "at": 570
+    },
+    {
+      "frame": 260,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 58,
+      "pitch": 63800,
+      "gain": 43000,
+      "clip": 5,
+      "at": 572
+    },
+    {
+      "frame": 263,
+      "op": "effect-unload",
+      "name": "snap.wav",
+      "handle": 55,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 5,
+      "at": 575
+    },
+    {
+      "frame": 263,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 59,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 5,
+      "at": 575
+    },
+    {
+      "frame": 267,
+      "op": "effect",
+      "name": "starlight.wav",
+      "handle": 57,
+      "pitch": 69800,
+      "gain": 37600,
+      "clip": 5,
+      "at": 579
+    },
+    {
+      "frame": 268,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 59,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 5,
+      "at": 580
+    },
+    {
+      "frame": 271,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 59,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 5,
+      "at": 583
+    },
+    {
+      "frame": 275,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 59,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 5,
+      "at": 587
+    },
+    {
+      "frame": 279,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 59,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 5,
+      "at": 591
+    },
+    {
+      "frame": 283,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 59,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 5,
+      "at": 595
+    },
+    {
+      "frame": 286,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 59,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 5,
+      "at": 598
+    },
+    {
+      "frame": 291,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 59,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 5,
+      "at": 603
+    },
+    {
+      "frame": 295,
+      "op": "effect-unload",
+      "name": "comet.wav",
+      "handle": 56,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 5,
+      "at": 607
+    },
+    {
+      "frame": 295,
+      "op": "effect",
+      "name": "knockout.wav",
+      "handle": 60,
+      "pitch": 82000,
+      "gain": 53500,
+      "clip": 5,
+      "at": 607
+    },
+    {
+      "frame": 295,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 59,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 5,
+      "at": 607
+    },
+    {
+      "frame": 299,
+      "op": "effect",
+      "name": "crush.wav",
+      "handle": 59,
+      "pitch": 64400,
+      "gain": 48000,
+      "clip": 5,
+      "at": 611
+    }
+  ],
+  "checks": [
+    {
+      "hero": "ryo",
+      "name": "special",
+      "duration": 79,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        54,
+        54,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "op": "effect",
+          "name": "burst.wav",
+          "handle": 52,
+          "pitch": 47800,
+          "gain": 43800
+        },
+        {
+          "frame": 18,
+          "op": "effect",
+          "name": "horizon.wav",
+          "handle": 53,
+          "pitch": 65536,
+          "gain": 39500
+        },
+        {
+          "frame": 19,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 63800,
+          "gain": 43000
+        },
+        {
+          "frame": 22,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 51,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 27,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 51,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 32,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 51,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 37,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 51,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 42,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 51,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 46,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 51,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 51,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 51,
+          "pitch": 64400,
+          "gain": 48000
+        }
+      ]
+    },
+    {
+      "hero": "ryo",
+      "name": "zenith",
+      "duration": 89,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        0,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "op": "effect",
+          "name": "overcharge.wav",
+          "handle": 54,
+          "pitch": 65536,
+          "gain": 40000
+        },
+        {
+          "frame": 26,
+          "op": "effect",
+          "name": "snap.wav",
+          "handle": 55,
+          "pitch": 78600,
+          "gain": 40400
+        },
+        {
+          "frame": 39,
+          "op": "effect",
+          "name": "rush.wav",
+          "handle": 56,
+          "pitch": 48300,
+          "gain": 31000
+        },
+        {
+          "frame": 43,
+          "op": "effect",
+          "name": "knockout.wav",
+          "handle": 57,
+          "pitch": 65536,
+          "gain": 53500
+        },
+        {
+          "frame": 45,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 63800,
+          "gain": 43000
+        }
+      ]
+    },
+    {
+      "hero": "rei",
+      "name": "special",
+      "duration": 60,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        54,
+        54,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "op": "effect",
+          "name": "burst.wav",
+          "handle": 52,
+          "pitch": 65536,
+          "gain": 43800
+        },
+        {
+          "frame": 9,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 63800,
+          "gain": 43000
+        },
+        {
+          "frame": 13,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 65900,
+          "gain": 43000
+        },
+        {
+          "frame": 17,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 68000,
+          "gain": 43000
+        },
+        {
+          "frame": 23,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 51,
+          "pitch": 64400,
+          "gain": 48000
+        }
+      ]
+    },
+    {
+      "hero": "rei",
+      "name": "zenith",
+      "duration": 100,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        0,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "op": "effect",
+          "name": "overcharge.wav",
+          "handle": 53,
+          "pitch": 65536,
+          "gain": 40000
+        },
+        {
+          "frame": 26,
+          "op": "effect",
+          "name": "snap.wav",
+          "handle": 54,
+          "pitch": 78600,
+          "gain": 40400
+        },
+        {
+          "frame": 38,
+          "op": "effect",
+          "name": "comet.wav",
+          "handle": 55,
+          "pitch": 65536,
+          "gain": 46500
+        },
+        {
+          "frame": 39,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 56,
+          "pitch": 63800,
+          "gain": 43000
+        },
+        {
+          "frame": 44,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 56,
+          "pitch": 65900,
+          "gain": 43000
+        },
+        {
+          "frame": 50,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 56,
+          "pitch": 68000,
+          "gain": 43000
+        },
+        {
+          "frame": 55,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 57,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 62,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 57,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 62,
+          "op": "effect",
+          "name": "knockout.wav",
+          "handle": 58,
+          "pitch": 76500,
+          "gain": 53500
+        }
+      ]
+    },
+    {
+      "hero": "saku",
+      "name": "special",
+      "duration": 70,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        54,
+        54,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "op": "effect",
+          "name": "burst.wav",
+          "handle": 52,
+          "pitch": 78600,
+          "gain": 43800
+        },
+        {
+          "frame": 9,
+          "op": "effect",
+          "name": "cyclone.wav",
+          "handle": 53,
+          "pitch": 62200,
+          "gain": 42000
+        },
+        {
+          "frame": 9,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 63800,
+          "gain": 43000
+        },
+        {
+          "frame": 14,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 65900,
+          "gain": 43000
+        },
+        {
+          "frame": 20,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 68000,
+          "gain": 43000
+        },
+        {
+          "frame": 25,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 51,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 33,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 51,
+          "pitch": 64400,
+          "gain": 48000
+        }
+      ]
+    },
+    {
+      "hero": "saku",
+      "name": "zenith",
+      "duration": 113,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        0,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "op": "effect",
+          "name": "overcharge.wav",
+          "handle": 54,
+          "pitch": 65536,
+          "gain": 40000
+        },
+        {
+          "frame": 26,
+          "op": "effect",
+          "name": "snap.wav",
+          "handle": 55,
+          "pitch": 78600,
+          "gain": 40400
+        },
+        {
+          "frame": 38,
+          "op": "effect",
+          "name": "comet.wav",
+          "handle": 56,
+          "pitch": 65536,
+          "gain": 46500
+        },
+        {
+          "frame": 39,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 57,
+          "pitch": 63800,
+          "gain": 43000
+        },
+        {
+          "frame": 39,
+          "op": "effect",
+          "name": "boot.wav",
+          "handle": 58,
+          "pitch": 73830,
+          "gain": 45000
+        },
+        {
+          "frame": 43,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 57,
+          "pitch": 65900,
+          "gain": 43000
+        },
+        {
+          "frame": 43,
+          "op": "effect",
+          "name": "boot.wav",
+          "handle": 58,
+          "pitch": 78100,
+          "gain": 45000
+        },
+        {
+          "frame": 47,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 57,
+          "pitch": 68000,
+          "gain": 43000
+        },
+        {
+          "frame": 47,
+          "op": "effect",
+          "name": "boot.wav",
+          "handle": 58,
+          "pitch": 82370,
+          "gain": 45000
+        },
+        {
+          "frame": 52,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 57,
+          "pitch": 70100,
+          "gain": 43000
+        },
+        {
+          "frame": 52,
+          "op": "effect",
+          "name": "boot.wav",
+          "handle": 58,
+          "pitch": 86640,
+          "gain": 45000
+        },
+        {
+          "frame": 56,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 56,
+          "op": "effect",
+          "name": "boot.wav",
+          "handle": 58,
+          "pitch": 90910,
+          "gain": 45000
+        },
+        {
+          "frame": 62,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 62,
+          "op": "effect",
+          "name": "boot.wav",
+          "handle": 58,
+          "pitch": 95180,
+          "gain": 45000
+        },
+        {
+          "frame": 67,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 67,
+          "op": "effect",
+          "name": "boot.wav",
+          "handle": 58,
+          "pitch": 99450,
+          "gain": 45000
+        },
+        {
+          "frame": 72,
+          "op": "effect",
+          "name": "knockout.wav",
+          "handle": 60,
+          "pitch": 89000,
+          "gain": 53500
+        },
+        {
+          "frame": 73,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        }
+      ]
+    },
+    {
+      "hero": "shion",
+      "name": "special",
+      "duration": 64,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        54,
+        54,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "op": "effect",
+          "name": "burst.wav",
+          "handle": 53,
+          "pitch": 84700,
+          "gain": 43800
+        },
+        {
+          "frame": 10,
+          "op": "effect",
+          "name": "mooncut.wav",
+          "handle": 54,
+          "pitch": 63800,
+          "gain": 40400
+        },
+        {
+          "frame": 10,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 51,
+          "pitch": 63800,
+          "gain": 43000
+        },
+        {
+          "frame": 15,
+          "op": "effect",
+          "name": "mooncut.wav",
+          "handle": 54,
+          "pitch": 71480,
+          "gain": 40400
+        },
+        {
+          "frame": 15,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 51,
+          "pitch": 65900,
+          "gain": 43000
+        },
+        {
+          "frame": 20,
+          "op": "effect",
+          "name": "mooncut.wav",
+          "handle": 54,
+          "pitch": 79160,
+          "gain": 40400
+        },
+        {
+          "frame": 20,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 51,
+          "pitch": 68000,
+          "gain": 43000
+        },
+        {
+          "frame": 27,
+          "op": "effect",
+          "name": "shatter.wav",
+          "handle": 55,
+          "pitch": 54000,
+          "gain": 42000
+        },
+        {
+          "frame": 27,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 56,
+          "pitch": 64400,
+          "gain": 48000
+        }
+      ]
+    },
+    {
+      "hero": "shion",
+      "name": "zenith",
+      "duration": 96,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        0,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "op": "effect",
+          "name": "overcharge.wav",
+          "handle": 57,
+          "pitch": 65536,
+          "gain": 40000
+        },
+        {
+          "frame": 26,
+          "op": "effect",
+          "name": "snap.wav",
+          "handle": 58,
+          "pitch": 78600,
+          "gain": 40400
+        },
+        {
+          "frame": 38,
+          "op": "effect",
+          "name": "comet.wav",
+          "handle": 59,
+          "pitch": 65100,
+          "gain": 46500
+        },
+        {
+          "frame": 40,
+          "op": "effect",
+          "name": "mooncut.wav",
+          "handle": 60,
+          "pitch": 63800,
+          "gain": 40400
+        },
+        {
+          "frame": 40,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 61,
+          "pitch": 63800,
+          "gain": 43000
+        },
+        {
+          "frame": 44,
+          "op": "effect",
+          "name": "mooncut.wav",
+          "handle": 60,
+          "pitch": 71480,
+          "gain": 40400
+        },
+        {
+          "frame": 44,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 61,
+          "pitch": 65900,
+          "gain": 43000
+        },
+        {
+          "frame": 49,
+          "op": "effect",
+          "name": "mooncut.wav",
+          "handle": 60,
+          "pitch": 79160,
+          "gain": 40400
+        },
+        {
+          "frame": 49,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 61,
+          "pitch": 68000,
+          "gain": 43000
+        },
+        {
+          "frame": 54,
+          "op": "effect",
+          "name": "knockout.wav",
+          "handle": 62,
+          "pitch": 70100,
+          "gain": 53500
+        },
+        {
+          "frame": 56,
+          "op": "effect",
+          "name": "shatter.wav",
+          "handle": 63,
+          "pitch": 54000,
+          "gain": 42000
+        },
+        {
+          "frame": 56,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 64,
+          "pitch": 64400,
+          "gain": 48000
+        }
+      ]
+    },
+    {
+      "hero": "hina",
+      "name": "special",
+      "duration": 94,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        54,
+        54,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "op": "effect",
+          "name": "burst.wav",
+          "handle": 52,
+          "pitch": 68700,
+          "gain": 43800
+        },
+        {
+          "frame": 9,
+          "op": "effect",
+          "name": "starlight.wav",
+          "handle": 53,
+          "pitch": 64000,
+          "gain": 37600
+        },
+        {
+          "frame": 9,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 94550,
+          "gain": 43000
+        },
+        {
+          "frame": 9,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 63800,
+          "gain": 43000
+        },
+        {
+          "frame": 12,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 95950,
+          "gain": 43000
+        },
+        {
+          "frame": 13,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 65900,
+          "gain": 43000
+        },
+        {
+          "frame": 15,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 97350,
+          "gain": 43000
+        },
+        {
+          "frame": 15,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 68000,
+          "gain": 43000
+        },
+        {
+          "frame": 18,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 98750,
+          "gain": 43000
+        },
+        {
+          "frame": 18,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 70100,
+          "gain": 43000
+        },
+        {
+          "frame": 21,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 100150,
+          "gain": 43000
+        },
+        {
+          "frame": 21,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 72200,
+          "gain": 43000
+        },
+        {
+          "frame": 24,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 101550,
+          "gain": 43000
+        },
+        {
+          "frame": 25,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 51,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 28,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 102950,
+          "gain": 43000
+        },
+        {
+          "frame": 28,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 51,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 31,
+          "op": "effect",
+          "name": "starlight.wav",
+          "handle": 53,
+          "pitch": 72000,
+          "gain": 37600
+        },
+        {
+          "frame": 32,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 104350,
+          "gain": 43000
+        },
+        {
+          "frame": 33,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 51,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 37,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 105750,
+          "gain": 43000
+        },
+        {
+          "frame": 37,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 51,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 41,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 107150,
+          "gain": 43000
+        },
+        {
+          "frame": 42,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 51,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 45,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 108550,
+          "gain": 43000
+        },
+        {
+          "frame": 46,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 51,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 49,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 50,
+          "pitch": 109950,
+          "gain": 43000
+        },
+        {
+          "frame": 51,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 51,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 54,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 51,
+          "pitch": 64400,
+          "gain": 48000
+        }
+      ]
+    },
+    {
+      "hero": "hina",
+      "name": "zenith",
+      "duration": 128,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        0,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "op": "effect",
+          "name": "overcharge.wav",
+          "handle": 54,
+          "pitch": 65536,
+          "gain": 40000
+        },
+        {
+          "frame": 26,
+          "op": "effect",
+          "name": "snap.wav",
+          "handle": 55,
+          "pitch": 78600,
+          "gain": 40400
+        },
+        {
+          "frame": 38,
+          "op": "effect",
+          "name": "comet.wav",
+          "handle": 56,
+          "pitch": 65536,
+          "gain": 46500
+        },
+        {
+          "frame": 38,
+          "op": "effect",
+          "name": "starlight.wav",
+          "handle": 57,
+          "pitch": 69800,
+          "gain": 37600
+        },
+        {
+          "frame": 39,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 63800,
+          "gain": 43000
+        },
+        {
+          "frame": 41,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 65900,
+          "gain": 43000
+        },
+        {
+          "frame": 44,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 68000,
+          "gain": 43000
+        },
+        {
+          "frame": 46,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 70100,
+          "gain": 43000
+        },
+        {
+          "frame": 49,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 72200,
+          "gain": 43000
+        },
+        {
+          "frame": 51,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 61700,
+          "gain": 43000
+        },
+        {
+          "frame": 53,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 63800,
+          "gain": 43000
+        },
+        {
+          "frame": 56,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 60,
+          "op": "effect",
+          "name": "starlight.wav",
+          "handle": 57,
+          "pitch": 69800,
+          "gain": 37600
+        },
+        {
+          "frame": 61,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 64,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 68,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 72,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 76,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 79,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 84,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 88,
+          "op": "effect",
+          "name": "knockout.wav",
+          "handle": 60,
+          "pitch": 82000,
+          "gain": 53500
+        },
+        {
+          "frame": 88,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 92,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        }
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "hero": "ryo",
+      "frames": 300,
+      "presents": 280,
+      "peak": 4587520,
+      "effects": 4,
+      "trap": null
+    },
+    {
+      "hero": "rei",
+      "frames": 285,
+      "presents": 265,
+      "peak": 4587520,
+      "effects": 4,
+      "trap": null
+    },
+    {
+      "hero": "saku",
+      "frames": 308,
+      "presents": 288,
+      "peak": 4587520,
+      "effects": 4,
+      "trap": null
+    },
+    {
+      "hero": "shion",
+      "frames": 285,
+      "presents": 265,
+      "peak": 4587520,
+      "effects": 4,
+      "trap": null
+    },
+    {
+      "hero": "hina",
+      "frames": 347,
+      "presents": 327,
+      "peak": 4587520,
+      "effects": 4,
+      "trap": null
+    }
+  ],
+  "stills": [
+    {
+      "name": "ryo-pick.png",
+      "frame": 19,
+      "hash": "745ca8cbc8ff18a47cddbb0f48a24cf1c116c9f80949fae2fd8fb00f8dae2f0b"
+    },
+    {
+      "name": "ryo-full.png",
+      "frame": 53,
+      "hash": "a37e95f8f0a36321e642d86db95961231374cce46fb94a5de5d4ae3c2b4873c3"
+    },
+    {
+      "name": "ryo-special-000.png",
+      "frame": 61,
+      "hash": "f1337454c27a11023ef397e1eb71c8b3fa2eb6a48ee6340bce02d39a50c26ae7"
+    },
+    {
+      "name": "ryo-special-004.png",
+      "frame": 65,
+      "hash": "dc7704447dcd2d7b6bec3923741b032d39348a9e40e037bbd590bfbc157f3729"
+    },
+    {
+      "name": "ryo-special-007.png",
+      "frame": 68,
+      "hash": "dc7704447dcd2d7b6bec3923741b032d39348a9e40e037bbd590bfbc157f3729"
+    },
+    {
+      "name": "ryo-special-014.png",
+      "frame": 75,
+      "hash": "3315b2e0e6f2e8e299dc6c8493f8aa197f650f828c4d5b05f77d979c5bc46445"
+    },
+    {
+      "name": "ryo-special-015.png",
+      "frame": 76,
+      "hash": "9c733187aec7524f051f4859ef2ddc43a14bb8d639844b3b629140f7a9ca4a0a"
+    },
+    {
+      "name": "ryo-special-021.png",
+      "frame": 82,
+      "hash": "fe40eaaa8044f08f20de5c9dac55dd4273854f8b4e5e26c02d9c132e8552f958"
+    },
+    {
+      "name": "ryo-special-026.png",
+      "frame": 87,
+      "hash": "8e40854825788cedad8f143368dcfbaf951176e4c0e9e158aa70f8454cadeae1"
+    },
+    {
+      "name": "ryo-special-028.png",
+      "frame": 89,
+      "hash": "301d846967ed79ffd7604222ab0113cb283e49276cf37140f45946fb3b1a95f2"
+    },
+    {
+      "name": "ryo-special-034.png",
+      "frame": 95,
+      "hash": "9e04c3caea4fb0d5e041e98fdabb85616a29190509c9f869f5dd9d04f906560b"
+    },
+    {
+      "name": "ryo-special-035.png",
+      "frame": 96,
+      "hash": "65abe32594b4c938df13d4fc87b2a9616a7781e63785ca97871339c554cc368e"
+    },
+    {
+      "name": "ryo-special-042.png",
+      "frame": 103,
+      "hash": "be47c2c873d4e3f4395d42fb2a92e19cfcee1080a68b609f48edd9427302596d"
+    },
+    {
+      "name": "ryo-special-049.png",
+      "frame": 110,
+      "hash": "8bfc51ec3e76cde16df452be547a13dbb356379202738d9d3a2324f2c0a78fc2"
+    },
+    {
+      "name": "ryo-special-056.png",
+      "frame": 117,
+      "hash": "96a84f68a0d65c68c4dd6d9e5f9055066baedb058a6ecd83d77ba85c5e0a2fe3"
+    },
+    {
+      "name": "ryo-special-063.png",
+      "frame": 124,
+      "hash": "0e6891a09ebd35687ddf68fa4359ff97be7b0126a008d9467b560a6e2abbf69b"
+    },
+    {
+      "name": "ryo-special-070.png",
+      "frame": 131,
+      "hash": "b0a55e6e144e103da3623a242a9bf71a46a7644afec41c01b8cdfe81fa6f5c23"
+    },
+    {
+      "name": "ryo-special-077.png",
+      "frame": 138,
+      "hash": "49a9cbe730fa405ccc0fb93f4b937833440488ff6260bab5199ec10a8c720369"
+    },
+    {
+      "name": "ryo-special-spent.png",
+      "frame": 151,
+      "hash": "f9edb80f7b06993029f38e0091abafe441db86bbfee1b5179be1d660438939c0"
+    },
+    {
+      "name": "ryo-zenith-000.png",
+      "frame": 200,
+      "hash": "299decaebbd6c29e1a0e770b730bbec46afc9d77ae7abd3fed6c55467b1679bb"
+    },
+    {
+      "name": "ryo-zenith-004.png",
+      "frame": 204,
+      "hash": "5f6371e9b7db6c3da90f0991b26a2c9da06079c2052e83c3bc748b3ad78a3cb5"
+    },
+    {
+      "name": "ryo-zenith-007.png",
+      "frame": 207,
+      "hash": "3a55585491ebd5345453980e00c9be60b674159b54a9aaf319339a3c005fe60a"
+    },
+    {
+      "name": "ryo-zenith-014.png",
+      "frame": 214,
+      "hash": "226f5dd5269e814ee302ee56b3196e1fa795c3e76c96cc4901c232cb5215664c"
+    },
+    {
+      "name": "ryo-zenith-021.png",
+      "frame": 221,
+      "hash": "05a69fabac56cc5ea8d366a838b70f784724b5a73ca36ddf760899f47e2c45d8"
+    },
+    {
+      "name": "ryo-zenith-028.png",
+      "frame": 228,
+      "hash": "6ea4cd13538ecad976e12e5205cd6eb8054a69d2dc4934a8d24c0327b7842ef5"
+    },
+    {
+      "name": "ryo-zenith-029.png",
+      "frame": 229,
+      "hash": "4582a791e29a6e0c9ab762037f14f73012ce3a6072e1253024090602011bf36c"
+    },
+    {
+      "name": "ryo-zenith-035.png",
+      "frame": 235,
+      "hash": "731862125a412469f9f15bdb1172dcc212878aed375a10a468d1d8a4613b388e"
+    },
+    {
+      "name": "ryo-zenith-042.png",
+      "frame": 242,
+      "hash": "8d30bcb5ae032d4e4a46cc174739d9afee2c44a2651cf5d3040b9cf93a661b7f"
+    },
+    {
+      "name": "ryo-zenith-048.png",
+      "frame": 248,
+      "hash": "4a51b6a50515052b30bfb9ff20c521d78a8a743fcccc884746686c6bb4b21787"
+    },
+    {
+      "name": "ryo-zenith-049.png",
+      "frame": 249,
+      "hash": "a99080940afd0bb89f672347433fb8ed3b5ce04b5dfb6e774965612e5cc77340"
+    },
+    {
+      "name": "ryo-zenith-056.png",
+      "frame": 256,
+      "hash": "f1cd697b9953b1252e799f8650fc7ad03fadf49b31c5cd8be98832702ae801ec"
+    },
+    {
+      "name": "ryo-zenith-060.png",
+      "frame": 260,
+      "hash": "24bbfd0ddad4c4d39e8d5340ab450d84919e63a123ca09a9ecab144b1c8826d2"
+    },
+    {
+      "name": "ryo-zenith-063.png",
+      "frame": 263,
+      "hash": "3dcd85fd5e1301cb4694dc14bfffc88edca801dce2cf0293476612e1d7f5d41d"
+    },
+    {
+      "name": "ryo-zenith-070.png",
+      "frame": 270,
+      "hash": "581aa75e4ddd40d27cbe0c65f47872a5d9ab7129c5b4881b2b07271f6c6563a3"
+    },
+    {
+      "name": "ryo-zenith-077.png",
+      "frame": 277,
+      "hash": "34fedb8ab1aab588e432b284a21c70fb29ea62d504fea193a5778a8f236271d9"
+    },
+    {
+      "name": "ryo-zenith-084.png",
+      "frame": 284,
+      "hash": "085c8e86e4d53935a4a20609e14688187eccdcfdb90d942d6a874f7d5415f6cc"
+    },
+    {
+      "name": "ryo-zenith-087.png",
+      "frame": 287,
+      "hash": "ddee43dfc021b0efd10b423987bb7873333cbce0bcdea0c0ed49d32b361c136b"
+    },
+    {
+      "name": "ryo-zenith-spent.png",
+      "frame": 300,
+      "hash": "c24cb3122f8df8c4a88f1914401560a01520d0dd262a3bd4b929b87353de92ab"
+    },
+    {
+      "name": "rei-pick.png",
+      "frame": 19,
+      "hash": "c3305dded46e6677adebca3bca9dff20eb4e8d293fd9e901bb2bb97f0e972706"
+    },
+    {
+      "name": "rei-full.png",
+      "frame": 53,
+      "hash": "402a6d31fb18a52bf2ed50b5f518754845d75d558b8fceb270f4487a488b3e32"
+    },
+    {
+      "name": "rei-special-000.png",
+      "frame": 54,
+      "hash": "79dfa284ceb95c0966c97a99c80e4f4807f77654d7954f95b2e898e9d0b94c4f"
+    },
+    {
+      "name": "rei-special-004.png",
+      "frame": 58,
+      "hash": "b779a11daa5c98fa0fc234b95390c33a510ce4b9fafca837dda66e589c548d9c"
+    },
+    {
+      "name": "rei-special-007.png",
+      "frame": 61,
+      "hash": "b779a11daa5c98fa0fc234b95390c33a510ce4b9fafca837dda66e589c548d9c"
+    },
+    {
+      "name": "rei-special-014.png",
+      "frame": 68,
+      "hash": "2d788602428645a8c301199ca7501656a8a74a3d8b12c180d6dec07626a50a6a"
+    },
+    {
+      "name": "rei-special-015.png",
+      "frame": 69,
+      "hash": "0a8aabd4ff951f20a2db4c5d3109c9f5c323377ca6d4a370908d598286123f87"
+    },
+    {
+      "name": "rei-special-021.png",
+      "frame": 75,
+      "hash": "2d7323294431da19eec75598acf51a7b44e296571de53f84be047cd7c78dee0e"
+    },
+    {
+      "name": "rei-special-026.png",
+      "frame": 80,
+      "hash": "6be4f7ff7d51b7bf9f2ded9997d54fa594f1bef9746cd2b4f2f24ac5c8f35bca"
+    },
+    {
+      "name": "rei-special-028.png",
+      "frame": 82,
+      "hash": "278bb7af6253dac696d3e9a7b49eca13e7dacf10e079d9917b78910e352f500c"
+    },
+    {
+      "name": "rei-special-034.png",
+      "frame": 88,
+      "hash": "537cef22ae0aec42ecd0203cb9ef191ec7bfb47f7b73597649ab11e932e0a746"
+    },
+    {
+      "name": "rei-special-035.png",
+      "frame": 89,
+      "hash": "43f05beac53d5df3c8a87a669aa26476e2392e11972330133a644cda018d3b8f"
+    },
+    {
+      "name": "rei-special-042.png",
+      "frame": 96,
+      "hash": "9ba955a73422db73b96f61bf6331349a887eb1d84d2d238ae6ac006e44544323"
+    },
+    {
+      "name": "rei-special-049.png",
+      "frame": 103,
+      "hash": "b59986916710bcb6fffa78592ca7d856370e6819c5a8c40ae9597e9e7bfd5862"
+    },
+    {
+      "name": "rei-special-056.png",
+      "frame": 110,
+      "hash": "6aeb5fcc0bd9d9c9ba8020ab3e88324ebe98f76e11d95ce837eb178d39f421f9"
+    },
+    {
+      "name": "rei-special-058.png",
+      "frame": 112,
+      "hash": "e6e7d61acf783a622cfbc1afe80501e4425ec31266c86a201330ccbd4504174a"
+    },
+    {
+      "name": "rei-special-spent.png",
+      "frame": 125,
+      "hash": "43e502bd63ff8cde57ee78e30279823bd4a675002de59bf2e6a6fd06bb579091"
+    },
+    {
+      "name": "rei-zenith-000.png",
+      "frame": 174,
+      "hash": "c466bab5ec9f72b851d417c95bc6eaaa773cdef60ed927f959301b6442ae6d2f"
+    },
+    {
+      "name": "rei-zenith-004.png",
+      "frame": 178,
+      "hash": "a64c5423bd41f663ecf7eba65262e77f992a24fd19276bfe55d09a65e38385c3"
+    },
+    {
+      "name": "rei-zenith-007.png",
+      "frame": 181,
+      "hash": "5f3f2242cf6901ebd7e38979d968ebb78dad1da2850d67bfd04b9069576cb33e"
+    },
+    {
+      "name": "rei-zenith-014.png",
+      "frame": 188,
+      "hash": "3d9f2a99b9180113b09ef601eab684d147b9e2ea03e1bf56efd09ce845cc9f97"
+    },
+    {
+      "name": "rei-zenith-021.png",
+      "frame": 195,
+      "hash": "7cd6887473cbcebf41add06f89182cce540e049b54df1ff0446b074cbe7e2837"
+    },
+    {
+      "name": "rei-zenith-028.png",
+      "frame": 202,
+      "hash": "631670785f3901e52d2c53d45ec333e6e894a03d51222b5633610ff62045400f"
+    },
+    {
+      "name": "rei-zenith-029.png",
+      "frame": 203,
+      "hash": "f3f153c1534316eb9cc6f281c58eade3b627040d794e2e301c80f0fa0eb58837"
+    },
+    {
+      "name": "rei-zenith-035.png",
+      "frame": 209,
+      "hash": "3134bad42de8f607367943124a3693aff2f589cef965f122390e7bef68df29f0"
+    },
+    {
+      "name": "rei-zenith-042.png",
+      "frame": 216,
+      "hash": "168e9d920bb5b26f9ebe2f1c4c881eb1cfa8417e8f082fb526fd4024b20cfee2"
+    },
+    {
+      "name": "rei-zenith-048.png",
+      "frame": 222,
+      "hash": "6ad1d0f4d56f446df1160019612e4a75a196af26f9304d86360d07058153d205"
+    },
+    {
+      "name": "rei-zenith-049.png",
+      "frame": 223,
+      "hash": "a723dc0b7636363a413a4dafeaf2eb5e5b284343a273413cd57863cca85a6543"
+    },
+    {
+      "name": "rei-zenith-056.png",
+      "frame": 230,
+      "hash": "52438fcdabf024e96ae55d5768329fac5ad843d401ecc5d0d90da119a8da2fe1"
+    },
+    {
+      "name": "rei-zenith-060.png",
+      "frame": 234,
+      "hash": "2670032503aa6c9bd093d7a480e75cc58a604b0f7be4f34d3cc721965ae0551c"
+    },
+    {
+      "name": "rei-zenith-063.png",
+      "frame": 237,
+      "hash": "9d8d51a23ba0459715af5d1ccf370357471c3866a0a9bca2c972b1acb6ffb79c"
+    },
+    {
+      "name": "rei-zenith-070.png",
+      "frame": 244,
+      "hash": "0d070c6f07e49e63a9b4d9b149c2137bed7a28bce8c3f8ce352ee9fc9b17ac5c"
+    },
+    {
+      "name": "rei-zenith-077.png",
+      "frame": 251,
+      "hash": "2abf784a802d264436ee62d3e70b7b1f20b0c583cdac71b2a040fcce5b8bf7ca"
+    },
+    {
+      "name": "rei-zenith-084.png",
+      "frame": 258,
+      "hash": "9b51ee013cff98ffd345aa6c2b8d44813162643d29e1b6a632b28545f5299ace"
+    },
+    {
+      "name": "rei-zenith-091.png",
+      "frame": 265,
+      "hash": "c135558f8b8d335ad8554fcfbd13c8a7649ea8c9377e22a0582ce0921ab6cc5d"
+    },
+    {
+      "name": "rei-zenith-098.png",
+      "frame": 272,
+      "hash": "0b68754c4a71ae837f2c4c4a171285084c269aa8e377611ef77bd92f9e1d9607"
+    },
+    {
+      "name": "rei-zenith-spent.png",
+      "frame": 285,
+      "hash": "1f6dd3c376c5df8efab6338d5515927fd3ee7147999365720154f0ff478085f6"
+    },
+    {
+      "name": "saku-pick.png",
+      "frame": 19,
+      "hash": "eb2aca234516a7f541d9ed7d52bf6f137401a5c074c9264ac558973031151b70"
+    },
+    {
+      "name": "saku-full.png",
+      "frame": 53,
+      "hash": "35fc95cb95a49d69331b0ae6149d0476a279264a79684fdf3709e82b7df7b624"
+    },
+    {
+      "name": "saku-special-000.png",
+      "frame": 54,
+      "hash": "6bc10f8f8339c4e4a554a57968547c80470bdf90f19166c9e280aff71b404ff3"
+    },
+    {
+      "name": "saku-special-004.png",
+      "frame": 58,
+      "hash": "0fd4e8100cb0ac753114babcda5d29824c690f5da363a2d73f0c577afdf33e37"
+    },
+    {
+      "name": "saku-special-007.png",
+      "frame": 61,
+      "hash": "0fd4e8100cb0ac753114babcda5d29824c690f5da363a2d73f0c577afdf33e37"
+    },
+    {
+      "name": "saku-special-014.png",
+      "frame": 68,
+      "hash": "7b68cb9465dca57f94c34c01c57a76c35d9f1f035e0baf6626da6aa7f12ea2ff"
+    },
+    {
+      "name": "saku-special-015.png",
+      "frame": 69,
+      "hash": "ebb9fe41fe1c6222ad17897cdc2723b7d6343ca740ec7df15e47718863a4c9f7"
+    },
+    {
+      "name": "saku-special-021.png",
+      "frame": 75,
+      "hash": "b8d2aa1054517d7987e4522e72224947993ccc59a6a770ff506d9b69eb0306f1"
+    },
+    {
+      "name": "saku-special-026.png",
+      "frame": 80,
+      "hash": "b28797b30808c2fb2cf928a83d31eb9c3622682d05c43b5a04172b4c6b3623b5"
+    },
+    {
+      "name": "saku-special-028.png",
+      "frame": 82,
+      "hash": "64539a15b517d8beb7436dfbc9c0bb1a91b9df0c487f52885a879ddb5997459b"
+    },
+    {
+      "name": "saku-special-034.png",
+      "frame": 88,
+      "hash": "57604d421916475cc632900025ff333ac75ae675f75c14c0599cb65cce2a19e6"
+    },
+    {
+      "name": "saku-special-035.png",
+      "frame": 89,
+      "hash": "40a3fa6728c8005b95f9c4da40abb727d1ecbc9fad5f7e61b5b3ed1bc035c4bb"
+    },
+    {
+      "name": "saku-special-042.png",
+      "frame": 96,
+      "hash": "0a254bad3099ca24ad8f404a932c82e575decbf49da460fb3da55a35051f4520"
+    },
+    {
+      "name": "saku-special-049.png",
+      "frame": 103,
+      "hash": "d3f06fe7242cea39f76bc9bbb575848698110fd8af76b5ff9786a2d9823beb9b"
+    },
+    {
+      "name": "saku-special-056.png",
+      "frame": 110,
+      "hash": "0ffd981222ebd7b6e2957aa478dc387394259fa790ce1db9915e63d54e2ae726"
+    },
+    {
+      "name": "saku-special-063.png",
+      "frame": 117,
+      "hash": "19ed79c686e0378ad23862e4db283ff44857fe878633275c496ac2646787e67f"
+    },
+    {
+      "name": "saku-special-068.png",
+      "frame": 122,
+      "hash": "477a926bd3f4931a5776b17c6500666cfc46d2e0d0f86069cb262be35cd1ed09"
+    },
+    {
+      "name": "saku-special-spent.png",
+      "frame": 135,
+      "hash": "ced5b05d9e503efc4a4ff1a257ad4c9c1b1594711f0e9dadd48836ec85676a82"
+    },
+    {
+      "name": "saku-zenith-000.png",
+      "frame": 184,
+      "hash": "5ab199c9a4ee7104f034c51e54aae51c8a4b31d368befcf150ccda54bcc8e006"
+    },
+    {
+      "name": "saku-zenith-004.png",
+      "frame": 188,
+      "hash": "4330e47c092c64907fcf0b9739eb5267e77578dc0ea45ae06343895a1baa6afa"
+    },
+    {
+      "name": "saku-zenith-007.png",
+      "frame": 191,
+      "hash": "2bca0dc38fa36f89f38b7bc73a281c57ed6870a1a4adf4fbab39156fc454d6c7"
+    },
+    {
+      "name": "saku-zenith-014.png",
+      "frame": 198,
+      "hash": "418effad5882138066d076ecb18e28bebafda857648c3e36e14708ba3b19519b"
+    },
+    {
+      "name": "saku-zenith-021.png",
+      "frame": 205,
+      "hash": "f5135e74d60cdd2d5356291420a5d6d013dfeae1dcbd4aeb58b6bb603ea1660f"
+    },
+    {
+      "name": "saku-zenith-028.png",
+      "frame": 212,
+      "hash": "db8f060b4cd76cb22662666b33f724e5cc1c23a56e748a3d3a3a1f3bf71688e1"
+    },
+    {
+      "name": "saku-zenith-029.png",
+      "frame": 213,
+      "hash": "7467b38432a3876a5b8b31d7b3b9e5761bed0a504c2b23231e8b42b6535d6eec"
+    },
+    {
+      "name": "saku-zenith-035.png",
+      "frame": 219,
+      "hash": "33511192e4a362519405c8ea179e4ebe94740a2d4de2030c3d4531171381a077"
+    },
+    {
+      "name": "saku-zenith-042.png",
+      "frame": 226,
+      "hash": "a723dc869c1a5ffc5671a2bda7a25734ac73f1957ecc3614bbcf99088380817e"
+    },
+    {
+      "name": "saku-zenith-048.png",
+      "frame": 232,
+      "hash": "ba03355552e9e72ab8e64f823e2321e83e911873fdd7a4ff4ee0aae63bf3ec11"
+    },
+    {
+      "name": "saku-zenith-049.png",
+      "frame": 233,
+      "hash": "6df3abeb47add9ccd971cc3c898150881a05e81bf2100de2b848bfa88ac258b4"
+    },
+    {
+      "name": "saku-zenith-056.png",
+      "frame": 240,
+      "hash": "9384c8151e6e669681beea0b9252ab6367adb1ab9e552a6498d1e5d48dbf8973"
+    },
+    {
+      "name": "saku-zenith-060.png",
+      "frame": 244,
+      "hash": "6e3a0054282e5b1201632ea1da5c2a6b2d8bfa8111c3c9dbc18480c0cacc255f"
+    },
+    {
+      "name": "saku-zenith-063.png",
+      "frame": 247,
+      "hash": "5fa950aa7ae7ae6443707694e86adb40255da0fb361c8f61bf999b527c55e783"
+    },
+    {
+      "name": "saku-zenith-070.png",
+      "frame": 254,
+      "hash": "4eaf0f079380045e984a894b3dd29df28d50a3968ffa41aedf69d86f2713bd68"
+    },
+    {
+      "name": "saku-zenith-077.png",
+      "frame": 261,
+      "hash": "cfe6e50368519bd30804ad1cb77c62c4b28e2ce6e08dd8ae55b6e6a499f12fad"
+    },
+    {
+      "name": "saku-zenith-084.png",
+      "frame": 268,
+      "hash": "afd913aa50b2a8f79cc6404a32b2562ab99af7ca651bbda8f79f3fa49cc22ace"
+    },
+    {
+      "name": "saku-zenith-091.png",
+      "frame": 275,
+      "hash": "acee79a1739caf164818edeb1ab597f5114243fad1689e9eb9a5694a96b2813d"
+    },
+    {
+      "name": "saku-zenith-098.png",
+      "frame": 282,
+      "hash": "33dc3ecabe47c134edf3450974cd0fa247907ee420642890fd558072450ff57f"
+    },
+    {
+      "name": "saku-zenith-105.png",
+      "frame": 289,
+      "hash": "a85095d1a0a47cf2dcbd8a398ca10278197ccc1a6c10a7c2f2d298b79ca0ad97"
+    },
+    {
+      "name": "saku-zenith-111.png",
+      "frame": 295,
+      "hash": "cd59a676ff0c6de0db91fde22dd78cf52ca44ab151e64e1078f375ffcd67facc"
+    },
+    {
+      "name": "saku-zenith-112.png",
+      "frame": 296,
+      "hash": "8e3720aab60ca2683686dc55a0f62e9cda7923eb2436f3dc701b097506c2a337"
+    },
+    {
+      "name": "saku-zenith-spent.png",
+      "frame": 308,
+      "hash": "67c82e06126712b4535b231d26ef142cfb5a5562856385ead5bf55f2855363f6"
+    },
+    {
+      "name": "shion-pick.png",
+      "frame": 19,
+      "hash": "b383f7a9136491413977a89494673cd55ecb3cbdacf7b6e531d4af2a77901406"
+    },
+    {
+      "name": "shion-full.png",
+      "frame": 53,
+      "hash": "db8db0ba58866a6fbfee26491bce9ebc854fed107127c35769602693c2e67357"
+    },
+    {
+      "name": "shion-special-000.png",
+      "frame": 54,
+      "hash": "8fa0e2aa39854c80bea6e107d30b59c662554bd56081569827697aea21ed4398"
+    },
+    {
+      "name": "shion-special-004.png",
+      "frame": 58,
+      "hash": "f6771790839bc9f7080ec36162020c51a9ffab810f43e293f252b84701b0f197"
+    },
+    {
+      "name": "shion-special-007.png",
+      "frame": 61,
+      "hash": "f6771790839bc9f7080ec36162020c51a9ffab810f43e293f252b84701b0f197"
+    },
+    {
+      "name": "shion-special-014.png",
+      "frame": 68,
+      "hash": "4b06de9f0b892bdfb654c165cc0cedf297d814d92ed2b49a6dcfc471fd4f5722"
+    },
+    {
+      "name": "shion-special-015.png",
+      "frame": 69,
+      "hash": "bbe72338c1faf8fd63a4e7da32b93f631d66d4673fae27e8fa2a6207ac8fca5b"
+    },
+    {
+      "name": "shion-special-021.png",
+      "frame": 75,
+      "hash": "cba4d7a3b9ee1f303f701cba3d032c1bf46f94124f68cf1cfb8b51b87a12fe04"
+    },
+    {
+      "name": "shion-special-026.png",
+      "frame": 80,
+      "hash": "c694af1ee9de152a9486e2c4f4a15546946efdbbe7af60ad256743115c23f808"
+    },
+    {
+      "name": "shion-special-028.png",
+      "frame": 82,
+      "hash": "c1ce70762ea69bf57ae5ca603fae3212555d801afeac0e72d0c1a8d5e6b3eb1d"
+    },
+    {
+      "name": "shion-special-034.png",
+      "frame": 88,
+      "hash": "3d5f8d3eed148167446629c1cdc4b6051629f1fd32394a51630ef080f393eadc"
+    },
+    {
+      "name": "shion-special-035.png",
+      "frame": 89,
+      "hash": "add5d27842358e3965299b9792bb32ca172d390009d6b7c48732f47c50e4ff56"
+    },
+    {
+      "name": "shion-special-042.png",
+      "frame": 96,
+      "hash": "58ff51939a0b769f8fd8727760b51b6873280df76e45d69ffc130c6c5186a3d3"
+    },
+    {
+      "name": "shion-special-049.png",
+      "frame": 103,
+      "hash": "1c1b6636e449ebf3682a1214dee0ec574c5e77e1a6298145b1b9a94a214ea8ff"
+    },
+    {
+      "name": "shion-special-056.png",
+      "frame": 110,
+      "hash": "d2b8d9b07303e1de08e2569c41e67dd7aa06caf194376b1e4b5f88eec7967cb4"
+    },
+    {
+      "name": "shion-special-062.png",
+      "frame": 116,
+      "hash": "61d84f8f819430987c81231875f2ed29f1ce4e0fcc54ccec05f169e68eadea66"
+    },
+    {
+      "name": "shion-special-063.png",
+      "frame": 117,
+      "hash": "8ab02dca9f0adabd0b227e026fb10c198c67df8345f2f9c3977af0994f9bd4cb"
+    },
+    {
+      "name": "shion-special-spent.png",
+      "frame": 129,
+      "hash": "90d7e1b9609700d0abd2e9d2c5d28630f5ce27ad3c860b1eb94df1dbfc01b055"
+    },
+    {
+      "name": "shion-zenith-000.png",
+      "frame": 178,
+      "hash": "4299ae74bea4bb2df064971b0eb322c787a191e6144eb8578dfe0d3a4909711d"
+    },
+    {
+      "name": "shion-zenith-004.png",
+      "frame": 182,
+      "hash": "0fbb9bd4826760020fd12db6c7b2ffa489c0d17761463f96efd67ca874179dc2"
+    },
+    {
+      "name": "shion-zenith-007.png",
+      "frame": 185,
+      "hash": "2d66de6fbda8d6a0c96cd416d1db0c68106d805b2cae4c6c616c54196f2d1d8d"
+    },
+    {
+      "name": "shion-zenith-014.png",
+      "frame": 192,
+      "hash": "5e170e384f90199908ba23a9304b6e787fba4b1572f8dc70730b1cc318232ccc"
+    },
+    {
+      "name": "shion-zenith-021.png",
+      "frame": 199,
+      "hash": "a4144aa4f0aae1fa995cafa4edaf2ddd6b1782160a46fa5ee3fe0ab2765c71c3"
+    },
+    {
+      "name": "shion-zenith-028.png",
+      "frame": 206,
+      "hash": "37bc8458093b88a0ed3b0b52235aee6588e107ed41b5276dfa3aba66f86fcc8b"
+    },
+    {
+      "name": "shion-zenith-029.png",
+      "frame": 207,
+      "hash": "bb44186dd4890e13d74f9a3dcb99a5d05a71b03a48457307a2a46050958241bc"
+    },
+    {
+      "name": "shion-zenith-035.png",
+      "frame": 213,
+      "hash": "4a2e732fb00f3e079e445ec2b72e7fca7062badedbd868faa91118ed927e9551"
+    },
+    {
+      "name": "shion-zenith-042.png",
+      "frame": 220,
+      "hash": "788e6eea17a85425bb7ebefc8e3646e2cf802420896f8300261f9e3e3de4049e"
+    },
+    {
+      "name": "shion-zenith-048.png",
+      "frame": 226,
+      "hash": "83ca7b781129e5a24a6361eaa8645b684d4b9319556c0a89b6c072accef31e00"
+    },
+    {
+      "name": "shion-zenith-049.png",
+      "frame": 227,
+      "hash": "cdd9e84070c5052f2dc93966d9f10accc50074c486a2f5b63db6f7316bb63f10"
+    },
+    {
+      "name": "shion-zenith-056.png",
+      "frame": 234,
+      "hash": "460cf32d64088f5e76f58cc338433683764bbe9f78dbdebaff5ce4583aa1943c"
+    },
+    {
+      "name": "shion-zenith-060.png",
+      "frame": 238,
+      "hash": "a6c388b0b5e14984e9f1b3a1271e33bab1cd1b41583de30c8e01d120eade46b8"
+    },
+    {
+      "name": "shion-zenith-063.png",
+      "frame": 241,
+      "hash": "c957965e5dbcc166f99798952d4b9ee2ed6c193f6b48738308ed8e0d41c42cb3"
+    },
+    {
+      "name": "shion-zenith-070.png",
+      "frame": 248,
+      "hash": "b81ca9b4cac26efa2af101f2ea7dfd05f95988c2e97db78d20bd08eff8b9dc49"
+    },
+    {
+      "name": "shion-zenith-077.png",
+      "frame": 255,
+      "hash": "a2bb059792ec11773f8f6fa3886dd8f2431e334dab51409ac9cc726bb8123d8b"
+    },
+    {
+      "name": "shion-zenith-084.png",
+      "frame": 262,
+      "hash": "cc45e7b484aa2951177d3f80505f36ae9ed6580dd481151d22667aad5fb6b077"
+    },
+    {
+      "name": "shion-zenith-091.png",
+      "frame": 269,
+      "hash": "ad84dfe25bdf9c4424dc43feafdd388e4f03e7bee8c52b1fb10907f013b19891"
+    },
+    {
+      "name": "shion-zenith-094.png",
+      "frame": 272,
+      "hash": "fcae713463d6ddf6edb1d3f3a93570c41421a2bc85cc354532c3f656747ae660"
+    },
+    {
+      "name": "shion-zenith-spent.png",
+      "frame": 285,
+      "hash": "be5f414b994de848a970afdf49d3745437660fa7935713ece3ab34f56107c678"
+    },
+    {
+      "name": "hina-pick.png",
+      "frame": 19,
+      "hash": "7f7d1e7c8c9ee04f34f441503ffcb3c67f6fc58888272b1d7fa9a9d594271587"
+    },
+    {
+      "name": "hina-full.png",
+      "frame": 53,
+      "hash": "8d6f71f383065a0d945bd39c2fc88ee5c3b13439f4e4706fb8adeb563bdf0049"
+    },
+    {
+      "name": "hina-special-000.png",
+      "frame": 54,
+      "hash": "ba6d9291d534453d06d3ca6cb74d660fb3c1880d3f3d64d4f3f1971abffac129"
+    },
+    {
+      "name": "hina-special-004.png",
+      "frame": 58,
+      "hash": "9e325e9d10ae002f14afa581e7ea6e2e0958a25e7f0cc9d8fb1594f004a0dd2c"
+    },
+    {
+      "name": "hina-special-007.png",
+      "frame": 61,
+      "hash": "9e325e9d10ae002f14afa581e7ea6e2e0958a25e7f0cc9d8fb1594f004a0dd2c"
+    },
+    {
+      "name": "hina-special-014.png",
+      "frame": 68,
+      "hash": "02f6c821932a1059491d02415eeaca762ebd6893909053cdff189002c87cb1e0"
+    },
+    {
+      "name": "hina-special-015.png",
+      "frame": 69,
+      "hash": "dc1f6676e4ca76146caf356bca049f33af48cd53f2b3feb7553f750bd53dac23"
+    },
+    {
+      "name": "hina-special-021.png",
+      "frame": 75,
+      "hash": "89b3d5423a31b6d9ab70ae4d8e12525d84e63975be4f0b64eb2e968ce99cab72"
+    },
+    {
+      "name": "hina-special-026.png",
+      "frame": 80,
+      "hash": "2d14ffffb475142f2ef542da58f9379ea849b97fc676f6ba40b1a135e8cdeb8b"
+    },
+    {
+      "name": "hina-special-028.png",
+      "frame": 82,
+      "hash": "af2fd3e6894c26d1cd5611770f3621a4fe29d7889701ba0b4ba7aff48d7c21bb"
+    },
+    {
+      "name": "hina-special-034.png",
+      "frame": 88,
+      "hash": "372b71f28f5886f661238b056785d049636850454f06481b60db9a9a4cfeb134"
+    },
+    {
+      "name": "hina-special-035.png",
+      "frame": 89,
+      "hash": "7b67626d0764fa557c76de1d88d9a07fac22c9877bb9359a96854fdb24cfb723"
+    },
+    {
+      "name": "hina-special-042.png",
+      "frame": 96,
+      "hash": "eac4ba089dd717c90ed55695b5117941b0436c19203b0fd7e58a50b1f9a3b583"
+    },
+    {
+      "name": "hina-special-049.png",
+      "frame": 103,
+      "hash": "fee486f334165de2a759f44052817e7e3f974be452fdc85dba0d061f74f64b4f"
+    },
+    {
+      "name": "hina-special-056.png",
+      "frame": 110,
+      "hash": "f51f4a746ad46d708e6221e8646a4dd0cb9656ea3808bcadcfaa6fb5028410ed"
+    },
+    {
+      "name": "hina-special-063.png",
+      "frame": 117,
+      "hash": "8bc172c9c723c67aa268d6bbc3c8b2a2065962135c494200c00a03a3aae4e3a7"
+    },
+    {
+      "name": "hina-special-070.png",
+      "frame": 124,
+      "hash": "711ba1af1c1774086a1fb0bb38da2eda8b68171a75c1256d2084251812438eef"
+    },
+    {
+      "name": "hina-special-077.png",
+      "frame": 131,
+      "hash": "e129f58b042dfa22d6916bc96a78d5064316728a0a3193065b509fbd758d70ce"
+    },
+    {
+      "name": "hina-special-084.png",
+      "frame": 138,
+      "hash": "e00bac1da7320a7f57a27c5cc3af959a3dc4728ccc3ba92a89b710e28c068a81"
+    },
+    {
+      "name": "hina-special-091.png",
+      "frame": 145,
+      "hash": "693959ab7dd72bf34a66768af1c1444744eb556ccb8c228e5cd3c3d03318a858"
+    },
+    {
+      "name": "hina-special-092.png",
+      "frame": 146,
+      "hash": "87b3a5d28dada5a67c3645285047b22a31c22078482c6c66d79f0bc2cd48e9ce"
+    },
+    {
+      "name": "hina-special-spent.png",
+      "frame": 159,
+      "hash": "7b7106625bd22fcd176c156ee7046c9b1093cbef834efe58c9f3831cf2ef5c8a"
+    },
+    {
+      "name": "hina-zenith-000.png",
+      "frame": 208,
+      "hash": "f2653200dd9f709d1d02a572fa9d7a5cd51939733558fbc1e8e6f6cf7c9a2314"
+    },
+    {
+      "name": "hina-zenith-004.png",
+      "frame": 212,
+      "hash": "946ec296ffd7de3e12c78a6678a71bb735bc4b19ea83ec6143725b9671c72845"
+    },
+    {
+      "name": "hina-zenith-007.png",
+      "frame": 215,
+      "hash": "9dd632bf1bb099b1d2aa744396be38e44aefb469be4d6688d30c7e9f3e7d89fe"
+    },
+    {
+      "name": "hina-zenith-014.png",
+      "frame": 222,
+      "hash": "21aa7a718f0ab2555dd36ae3cd008ed2956ec226003a9a5fdd80dee9ef4ef436"
+    },
+    {
+      "name": "hina-zenith-021.png",
+      "frame": 229,
+      "hash": "4d4da8d92935e061ca3bb9e7e894e281ef423b9ef42a6ea071c5b36623228d89"
+    },
+    {
+      "name": "hina-zenith-028.png",
+      "frame": 236,
+      "hash": "255fb15734840cdf78622792176e851dceb8bb5f254c01c7f7a37659cbeb2916"
+    },
+    {
+      "name": "hina-zenith-029.png",
+      "frame": 237,
+      "hash": "00a9a535eb3cc657c5b3a6cf13fd890d59a85905adb90edb5fdbdbd2d7877927"
+    },
+    {
+      "name": "hina-zenith-035.png",
+      "frame": 243,
+      "hash": "b257deac8b34f01f0d9e9ca3c72a908c7c0ae88adfc7683511554f4ab0392d91"
+    },
+    {
+      "name": "hina-zenith-042.png",
+      "frame": 250,
+      "hash": "ee3a7b921259c5bdbb0bc4a9f08bc101dc3e3c4c3134e2f4e109311ecda24b7a"
+    },
+    {
+      "name": "hina-zenith-048.png",
+      "frame": 256,
+      "hash": "5b6c78a5b10d99f2543ac2ae78df4285d16c849bbe7bed43b85a1f10e2d475ad"
+    },
+    {
+      "name": "hina-zenith-049.png",
+      "frame": 257,
+      "hash": "377493755b47faf5b0b6f985f46bb2ec3de1d988646da8f9823b1b832d97a362"
+    },
+    {
+      "name": "hina-zenith-056.png",
+      "frame": 264,
+      "hash": "7932d720a67bbb03bc11e0496a2e87ad110ea992fe4d71450608c83ee5445274"
+    },
+    {
+      "name": "hina-zenith-060.png",
+      "frame": 268,
+      "hash": "9520ac79dd6d7cb5eb858bb13d95e102effae1dfa6d2db0d63d002d64c4ffdc1"
+    },
+    {
+      "name": "hina-zenith-063.png",
+      "frame": 271,
+      "hash": "bd093420fd01c0232f264bf6c495fa4dd412fef9b95f3479597896ab33071297"
+    },
+    {
+      "name": "hina-zenith-070.png",
+      "frame": 278,
+      "hash": "da7af8d0746bfd1aab98fc55f999ad85fa02085d322dfb8541191b442f3ac98f"
+    },
+    {
+      "name": "hina-zenith-077.png",
+      "frame": 285,
+      "hash": "ca8ec36c378385ee014e1a45f3b0be34dcf07780de9c7f700e7cc23843b3fc3e"
+    },
+    {
+      "name": "hina-zenith-084.png",
+      "frame": 292,
+      "hash": "3973b6bb6564bc157d49513aa44e6e8130f33c288d743027d90763f69f388572"
+    },
+    {
+      "name": "hina-zenith-091.png",
+      "frame": 299,
+      "hash": "f719d085d0e1f137cac5dd6a6ca5ebfc09248e02e55d1928475e127590368873"
+    },
+    {
+      "name": "hina-zenith-098.png",
+      "frame": 306,
+      "hash": "47b00ef1a1857e2508108c3001f6ce5e6a838bfb1281498d3b86f003cba19dfb"
+    },
+    {
+      "name": "hina-zenith-105.png",
+      "frame": 313,
+      "hash": "846022db666e1232589e49ffac3171a66dc32a350491338db02ceba904904f09"
+    },
+    {
+      "name": "hina-zenith-112.png",
+      "frame": 320,
+      "hash": "82e42e31e43addf114dcee87a2357733a00d53aed7fad06075702a2bc8563e84"
+    },
+    {
+      "name": "hina-zenith-119.png",
+      "frame": 327,
+      "hash": "c35b654246eb23e51e7f57f749482fc8e676c74db1bf044e40fd8454ce44c02c"
+    },
+    {
+      "name": "hina-zenith-126.png",
+      "frame": 334,
+      "hash": "2570b80ebe0e99159f2fd35235093f552b049db042789aa79ccc40a29fceabef"
+    },
+    {
+      "name": "hina-zenith-spent.png",
+      "frame": 347,
+      "hash": "04e91d1b224ca71cdb4c64f2ad4362ad5e26df5432642344997425bdcb19680d"
+    }
+  ],
+  "frames": 647,
+  "music": "district1.mp3",
+  "offset": 1134,
+  "size": 6899778
+}

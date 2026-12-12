@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "step_ms": 34,
+  "seed": 2069,
+  "frames": 134,
+  "events": [
+    {
+      "type": "touch",
+      "action": 1,
+      "x": 246,
+      "y": 336,
+      "slot": 0,
+      "frame": 8
+    },
+    {
+      "type": "touch",
+      "action": 3,
+      "x": 246,
+      "y": 336,
+      "slot": 0,
+      "frame": 9
+    },
+    {
+      "type": "touch",
+      "action": 1,
+      "x": 440,
+      "y": 28,
+      "slot": 0,
+      "frame": 15
+    },
+    {
+      "type": "touch",
+      "action": 3,
+      "x": 440,
+      "y": 28,
+      "slot": 0,
+      "frame": 16
+    },
+    {
+      "type": "touch",
+      "action": 1,
+      "x": 413,
+      "y": 409,
+      "slot": 1,
+      "frame": 19
+    },
+    {
+      "type": "touch",
+      "action": 3,
+      "x": 413,
+      "y": 409,
+      "slot": 1,
+      "frame": 21
+    },
+    {
+      "type": "touch",
+      "action": 1,
+      "x": 413,
+      "y": 409,
+      "slot": 1,
+      "frame": 26
+    },
+    {
+      "type": "touch",
+      "action": 3,
+      "x": 413,
+      "y": 409,
+      "slot": 1,
+      "frame": 28
+    },
+    {
+      "type": "touch",
+      "action": 1,
+      "x": 413,
+      "y": 409,
+      "slot": 1,
+      "frame": 33
+    },
+    {
+      "type": "touch",
+      "action": 3,
+      "x": 413,
+      "y": 409,
+      "slot": 1,
+      "frame": 35
+    },
+    {
+      "type": "touch",
+      "action": 1,
+      "x": 413,
+      "y": 409,
+      "slot": 1,
+      "frame": 40
+    },
+    {
+      "type": "touch",
+      "action": 3,
+      "x": 413,
+      "y": 409,
+      "slot": 1,
+      "frame": 42
+    },
+    {
+      "type": "touch",
+      "action": 1,
+      "x": 413,
+      "y": 409,
+      "slot": 1,
+      "frame": 47
+    },
+    {
+      "type": "touch",
+      "action": 3,
+      "x": 413,
+      "y": 409,
+      "slot": 1,
+      "frame": 49
+    },
+    {
+      "type": "touch",
+      "action": 1,
+      "x": 413,
+      "y": 409,
+      "slot": 1,
+      "frame": 54
+    },
+    {
+      "type": "touch",
+      "action": 3,
+      "x": 413,
+      "y": 409,
+      "slot": 1,
+      "frame": 56
+    },
+    {
+      "type": "touch",
+      "action": 1,
+      "x": 413,
+      "y": 409,
+      "slot": 1,
+      "frame": 61
+    },
+    {
+      "type": "touch",
+      "action": 3,
+      "x": 413,
+      "y": 409,
+      "slot": 1,
+      "frame": 63
+    },
+    {
+      "type": "touch",
+      "action": 1,
+      "x": 150,
+      "y": 423,
+      "slot": 0,
+      "frame": 68
+    },
+    {
+      "type": "touch",
+      "action": 1,
+      "x": 241,
+      "y": 415,
+      "slot": 1,
+      "frame": 71
+    },
+    {
+      "type": "touch",
+      "action": 3,
+      "x": 241,
+      "y": 415,
+      "slot": 1,
+      "frame": 75
+    },
+    {
+      "type": "touch",
+      "action": 3,
+      "x": 150,
+      "y": 423,
+      "slot": 0,
+      "frame": 75
+    },
+    {
+      "type": "key",
+      "code": 36,
+      "pressed": true,
+      "frame": 81
+    },
+    {
+      "type": "key",
+      "code": 36,
+      "pressed": false,
+      "frame": 98
+    },
+    {
+      "type": "touch",
+      "action": 1,
+      "x": 453,
+      "y": 20,
+      "slot": 0,
+      "frame": 116
+    },
+    {
+      "type": "touch",
+      "action": 3,
+      "x": 453,
+      "y": 20,
+      "slot": 0,
+      "frame": 117
+    },
+    {
+      "type": "touch",
+      "action": 1,
+      "x": 229,
+      "y": 213,
+      "slot": 0,
+      "frame": 125
+    },
+    {
+      "type": "touch",
+      "action": 3,
+      "x": 229,
+      "y": 213,
+      "slot": 0,
+      "frame": 126
+    }
+  ]
+}

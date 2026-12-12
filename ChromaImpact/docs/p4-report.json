@@ -1,0 +1,102 @@
+{
+  "app": "aster.chromaimpact",
+  "board": "osptek-p4-st7102",
+  "firmware_abi": "4.7",
+  "installed": true,
+  "version": "1.0.1",
+  "last_state": 1,
+  "aot_ready": true,
+  "title_ready": true,
+  "native_mp3": true,
+  "runtime_memory": {
+    "mode": "on-demand",
+    "initial": 2359296,
+    "available": 3145728,
+    "max_pages": 48,
+    "host_heap": 786432
+  },
+  "free_bytes": [
+    {
+      "internal": 258863,
+      "psram": 27621140
+    },
+    {
+      "internal": 258863,
+      "psram": 27581196
+    }
+  ],
+  "measurements": {
+    "crowd": {
+      "frames": 181,
+      "elapsed_ms": 6005,
+      "fps": 30.14,
+      "failed": 0
+    },
+    "boss": {
+      "frames": 182,
+      "elapsed_ms": 6038,
+      "fps": 30.14,
+      "failed": 0
+    }
+  },
+  "windows": [
+    {
+      "mode": 1,
+      "district": 3,
+      "wave": 2,
+      "elapsed_ms": 3005,
+      "presents": 91,
+      "failed": 0,
+      "hits": 19,
+      "effects_ok": 24,
+      "effects_failed": 0,
+      "fps": 30.2,
+      "draw_ms": 14.5,
+      "present_ms": 3.2
+    },
+    {
+      "mode": 1,
+      "district": 3,
+      "wave": 2,
+      "elapsed_ms": 3000,
+      "presents": 90,
+      "failed": 0,
+      "hits": 32,
+      "effects_ok": 49,
+      "effects_failed": 0,
+      "fps": 30.0,
+      "draw_ms": 13.6,
+      "present_ms": 3.4
+    },
+    {
+      "mode": 2,
+      "district": 1,
+      "wave": 3,
+      "elapsed_ms": 3004,
+      "presents": 91,
+      "failed": 0,
+      "hits": 9,
+      "effects_ok": 85,
+      "effects_failed": 0,
+      "fps": 30.2,
+      "draw_ms": 14.3,
+      "present_ms": 3.1
+    },
+    {
+      "mode": 2,
+      "district": 1,
+      "wave": 3,
+      "elapsed_ms": 3034,
+      "presents": 91,
+      "failed": 0,
+      "hits": 19,
+      "effects_ok": 109,
+      "effects_failed": 0,
+      "fps": 29.9,
+      "draw_ms": 14.0,
+      "present_ms": 3.1
+    }
+  ],
+  "local_package_sha256": "e3c54019adb1ebc539ff93dcf78026e03bfcc1a7005d317618f888d8702c0037",
+  "local_package_bytes": 10967480
+}

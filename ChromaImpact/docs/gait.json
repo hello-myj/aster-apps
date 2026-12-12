@@ -1,0 +1,40 @@
+{
+  "characters": [
+    {
+      "id": 0,
+      "bytes": 264624,
+      "frames": 32,
+      "combatSpeed": 5,
+      "streetSpeed": 5
+    },
+    {
+      "id": 1,
+      "bytes": 283014,
+      "frames": 32,
+      "combatSpeed": 4,
+      "streetSpeed": 5
+    },
+    {
+      "id": 2,
+      "bytes": 269094,
+      "frames": 32,
+      "combatSpeed": 5,
+      "streetSpeed": 6
+    },
+    {
+      "id": 3,
+      "bytes": 301890,
+      "frames": 32,
+      "combatSpeed": 5,
+      "streetSpeed": 5
+    },
+    {
+      "id": 4,
+      "bytes": 287054,
+      "frames": 32,
+      "combatSpeed": 5,
+      "streetSpeed": 5
+    }
+  ],
+  "frames": 450
+}

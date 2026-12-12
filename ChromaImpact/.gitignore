@@ -1,0 +1,3 @@
+# Saves and retired 1.3.2 speech exports stay local.
+*.sav
+/res/audio/voice_*.wav

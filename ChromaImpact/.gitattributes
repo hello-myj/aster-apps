@@ -1,0 +1,4 @@
+# Preserve the exact bytes of the two text assets in the P4C5 package.
+res/efforts.txt text eol=lf
+res/OFL.txt text eol=crlf
+tools/desktop-47.patch text eol=lf

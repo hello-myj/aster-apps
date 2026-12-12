@@ -1,0 +1,39 @@
+[app]
+id = "aster.chromaimpact"
+name = "極彩夜行·重击"
+description = "穿过霓虹，去月亮背面接你。"
+version = "1.4.1"
+abi_min = "4.6"
+aot = true
+optimize = "O3"
+orientation = "portrait"
+category = "game"
+stack = 65536
+initial_memory = 5505024
+max_memory = 6291456
+heap = 786432
+requires = ["display", "touch", "filesystem", "audio-out", "audio-effects", "audio-effects-memory"]
+permissions = ["fs"]
+supported_boards = ["osptek-p4-st7102", "aster.simulator"]
+icon = "res/icon.bin"
+assets = [
+  "res/font.bin", "res/OFL.txt", "res/efforts.txt", "res/book.bin", "res/actors.bin", "res/prints.bin",
+  "res/encore.bin", "res/omens.bin", "res/sound.bin", "res/audio/trials.mp3",
+  "res/audio/title.mp3", "res/audio/hub.mp3", "res/audio/district1.mp3",
+  "res/audio/district2.mp3", "res/audio/district3.mp3", "res/audio/district4.mp3",
+  "res/audio/district5.mp3", "res/audio/boss.mp3", "res/audio/ending.mp3",
+  "res/audio/walk.mp3", "res/audio/den.mp3", "res/audio/surge.mp3",
+  "res/audio/nemesis.mp3", "res/audio/sunrise.mp3", "res/audio/arrival.mp3",
+  "res/audio/neon.mp3", "res/audio/train.mp3", "res/audio/tower.mp3", "res/audio/dawn.mp3",
+  "res/audio/district6.mp3",
+  "res/audio/boss1.mp3", "res/audio/boss2.mp3", "res/audio/boss3.mp3",
+  "res/audio/boss4.mp3", "res/audio/boss5.mp3", "res/audio/boss6.mp3",
+  "res/audio/sfx_select.wav", "res/audio/sfx_error.wav",
+  "res/audio/sfx_victory.wav", "res/audio/sfx_defeat.wav"
+]
+
+[sdk]
+target = "riscv"
+
+[build]
+cflags = ["-mbulk-memory", "-Werror"]

@@ -1,0 +1,9 @@
+rival 0 walk + J left 615 HP, REI win 13.77 s, perfect dodges 8 signature strings 3
+rival 0 fights with each released move type normal=120/120 tech=120/120 burst=120/120 zenith=106/120
+rival 1 walk + J left 599 HP, REI win 20.706 s, perfect dodges 11 signature strings 4
+rival 1 fights with each released move type normal=120/120 tech=118/120 burst=120/120 zenith=119/120
+rival 2 walk + J left 657 HP, REI win 14.348 s, perfect dodges 10 signature strings 3
+rival 2 fights with each released move type normal=120/120 tech=120/120 burst=120/120 zenith=111/120
+rival 3 walk + J left 301 HP, REI win 19.074 s, perfect dodges 8 signature strings 4
+rival 3 fights with each released move type normal=120/120 tech=119/120 burst=120/120 zenith=119/120
+Cleared 120 matchups. Walk + J wins 0/480, mixed inputs 480/480

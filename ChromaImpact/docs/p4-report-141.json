@@ -1,0 +1,34 @@
+{
+  "app": "aster.chromaimpact",
+  "board": "osptek-p4-st7102",
+  "firmware_abi": "4.7",
+  "installed": true,
+  "version": "1.4.1",
+  "last_state": 1,
+  "aot_ready": true,
+  "title_ready": true,
+  "native_mp3": true,
+  "stride_banks_loaded": 0,
+  "stride_fallback": false,
+  "runtime_memory": {
+    "mode": "on-demand",
+    "initial": 5505024,
+    "available": 6291456,
+    "max_pages": 96,
+    "host_heap": 786432
+  },
+  "free_bytes": [
+    {
+      "internal": 258515,
+      "psram": 23846992
+    },
+    {
+      "internal": 258515,
+      "psram": 23846992
+    }
+  ],
+  "measurements": {},
+  "windows": [],
+  "local_package_sha256": "30a2e0145c7daa5bef5689092b85bf91ab996d371bf2a785028a371f7fdcbfa6",
+  "local_package_bytes": 26112760
+}

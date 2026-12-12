@@ -1,0 +1,282 @@
+{
+  "version": "1.4.0",
+  "abi": "4.7.0",
+  "packageSHA256": "393b2e2c5026ad15aaf296b0c7295a2b359c080fa71d21cfbd543f7bc2c2996e",
+  "sink": {
+    "device": true,
+    "supportsStereoS16": true,
+    "hasIO": true,
+    "state": "IdleState",
+    "error": "NoError",
+    "processedUs": 0
+  },
+  "stereoRate": 48000,
+  "checks": [
+    {
+      "name": "jump",
+      "durationMs": 950,
+      "packets": 10,
+      "peak": 6426,
+      "rms": 452.1,
+      "matched": 971,
+      "checked": 971,
+      "cachedAcrossBgmChange": true,
+      "plays": [
+        [
+          "rush",
+          16,
+          140
+        ]
+      ]
+    },
+    {
+      "name": "ryo",
+      "durationMs": 4642,
+      "packets": 143,
+      "peak": 22078,
+      "rms": 2123.61,
+      "matched": 4741,
+      "checked": 4741,
+      "plays": [
+        [
+          "effort_ryo_hold",
+          857,
+          472
+        ],
+        [
+          "z_charge",
+          934,
+          1032
+        ],
+        [
+          "effort_ryo_release",
+          1933,
+          403
+        ],
+        [
+          "z_punch",
+          2134,
+          860
+        ],
+        [
+          "z_after",
+          2555,
+          473
+        ]
+      ]
+    },
+    {
+      "name": "rei",
+      "durationMs": 4639,
+      "packets": 161,
+      "peak": 21994,
+      "rms": 2144.9,
+      "matched": 4738,
+      "checked": 4738,
+      "plays": [
+        [
+          "effort_rei_hold",
+          483,
+          310
+        ],
+        [
+          "z_vacuum",
+          765,
+          1351
+        ],
+        [
+          "effort_rei_release",
+          2089,
+          454
+        ],
+        [
+          "z_invert",
+          2322,
+          641
+        ]
+      ]
+    },
+    {
+      "name": "shion",
+      "durationMs": 4618,
+      "packets": 149,
+      "peak": 17837,
+      "rms": 2952.67,
+      "matched": 4717,
+      "checked": 4717,
+      "plays": [
+        [
+          "effort_shion_hold",
+          668,
+          145
+        ],
+        [
+          "effort_shion_release",
+          872,
+          257
+        ],
+        [
+          "z_cut_b",
+          1042,
+          342
+        ],
+        [
+          "z_lock",
+          1756,
+          111
+        ],
+        [
+          "z_cut_a",
+          1990,
+          343
+        ],
+        [
+          "z_cut_b",
+          2128,
+          335
+        ],
+        [
+          "z_cut_a",
+          2254,
+          326
+        ],
+        [
+          "z_cut_b",
+          2364,
+          312
+        ],
+        [
+          "z_cut_a",
+          2457,
+          303
+        ],
+        [
+          "z_cut_b",
+          2549,
+          292
+        ],
+        [
+          "z_cut_a",
+          2642,
+          285
+        ],
+        [
+          "z_slice",
+          2784,
+          700
+        ]
+      ]
+    },
+    {
+      "name": "hina",
+      "durationMs": 4629,
+      "packets": 189,
+      "peak": 18976,
+      "rms": 3397.44,
+      "matched": 4728,
+      "checked": 4728,
+      "plays": [
+        [
+          "effort_hina_hold",
+          606,
+          510
+        ],
+        [
+          "z_fall",
+          1042,
+          142
+        ],
+        [
+          "z_thunder",
+          1120,
+          338
+        ],
+        [
+          "z_thunder",
+          1290,
+          300
+        ],
+        [
+          "z_fall",
+          1352,
+          142
+        ],
+        [
+          "z_thunder",
+          1492,
+          316
+        ],
+        [
+          "z_thunder",
+          1646,
+          309
+        ],
+        [
+          "z_fall",
+          1678,
+          143
+        ],
+        [
+          "z_thunder",
+          1818,
+          334
+        ],
+        [
+          "z_thunder",
+          2019,
+          305
+        ],
+        [
+          "z_fall",
+          2050,
+          144
+        ],
+        [
+          "z_thunder",
+          2174,
+          321
+        ],
+        [
+          "z_thunder",
+          2299,
+          312
+        ],
+        [
+          "z_thunder",
+          2377,
+          281
+        ],
+        [
+          "z_thunder",
+          2456,
+          293
+        ],
+        [
+          "z_thunder",
+          2548,
+          319
+        ],
+        [
+          "z_thunder",
+          2625,
+          305
+        ],
+        [
+          "effort_hina_release",
+          2657,
+          330
+        ],
+        [
+          "z_fall",
+          2765,
+          139
+        ],
+        [
+          "z_laser",
+          2907,
+          703
+        ]
+      ]
+    }
+  ]
+}

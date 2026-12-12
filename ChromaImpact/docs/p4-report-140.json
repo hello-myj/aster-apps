@@ -1,0 +1,140 @@
+{
+  "app": "aster.chromaimpact",
+  "board": "osptek-p4-st7102",
+  "firmware_abi": "4.7",
+  "installed": true,
+  "version": "1.4.0",
+  "last_state": 1,
+  "aot_ready": true,
+  "title_ready": true,
+  "native_mp3": true,
+  "stride_banks_loaded": 0,
+  "stride_fallback": false,
+  "runtime_memory": {
+    "mode": "on-demand",
+    "initial": 5505024,
+    "available": 6291456,
+    "max_pages": 96,
+    "host_heap": 786432
+  },
+  "free_bytes": [
+    {
+      "internal": 258579,
+      "psram": 23881080
+    },
+    {
+      "internal": 258579,
+      "psram": 23881080
+    }
+  ],
+  "measurements": {
+    "manual": {
+      "frames": 635,
+      "elapsed_ms": 21110,
+      "fps": 30.08,
+      "failed": 0
+    }
+  },
+  "windows": [
+    {
+      "mode": 0,
+      "district": 1,
+      "wave": 1,
+      "elapsed_ms": 3005,
+      "presents": 91,
+      "failed": 0,
+      "hits": 7,
+      "effects_ok": 17,
+      "effects_failed": 0,
+      "fps": 30.2,
+      "draw_ms": 13.1,
+      "present_ms": 3.4
+    },
+    {
+      "mode": 0,
+      "district": 1,
+      "wave": 3,
+      "elapsed_ms": 3001,
+      "presents": 90,
+      "failed": 0,
+      "hits": 36,
+      "effects_ok": 106,
+      "effects_failed": 0,
+      "fps": 29.9,
+      "draw_ms": 13.4,
+      "present_ms": 3.3
+    },
+    {
+      "mode": 0,
+      "district": 1,
+      "wave": 3,
+      "elapsed_ms": 3033,
+      "presents": 91,
+      "failed": 0,
+      "hits": 45,
+      "effects_ok": 133,
+      "effects_failed": 0,
+      "fps": 30.0,
+      "draw_ms": 13.6,
+      "present_ms": 3.3
+    },
+    {
+      "mode": 0,
+      "district": 1,
+      "wave": 3,
+      "elapsed_ms": 3034,
+      "presents": 91,
+      "failed": 0,
+      "hits": 49,
+      "effects_ok": 151,
+      "effects_failed": 0,
+      "fps": 29.9,
+      "draw_ms": 14.0,
+      "present_ms": 3.2
+    },
+    {
+      "mode": 0,
+      "district": 1,
+      "wave": 3,
+      "elapsed_ms": 3028,
+      "presents": 91,
+      "failed": 0,
+      "hits": 51,
+      "effects_ok": 154,
+      "effects_failed": 0,
+      "fps": 30.0,
+      "draw_ms": 15.7,
+      "present_ms": 3.3
+    },
+    {
+      "mode": 0,
+      "district": 2,
+      "wave": 1,
+      "elapsed_ms": 3007,
+      "presents": 91,
+      "failed": 0,
+      "hits": 61,
+      "effects_ok": 175,
+      "effects_failed": 0,
+      "fps": 30.2,
+      "draw_ms": 15.2,
+      "present_ms": 3.6
+    },
+    {
+      "mode": 0,
+      "district": 2,
+      "wave": 1,
+      "elapsed_ms": 3002,
+      "presents": 90,
+      "failed": 0,
+      "hits": 68,
+      "effects_ok": 197,
+      "effects_failed": 0,
+      "fps": 29.9,
+      "draw_ms": 14.2,
+      "present_ms": 3.6
+    }
+  ],
+  "local_package_sha256": "393b2e2c5026ad15aaf296b0c7295a2b359c080fa71d21cfbd543f7bc2c2996e",
+  "local_package_bytes": 26049704
+}

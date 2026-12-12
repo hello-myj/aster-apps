@@ -1,0 +1,262 @@
+--- a/desktop/native/CMakeLists.txt
++++ b/desktop/native/CMakeLists.txt
+@@ -23,7 +23,7 @@
+   "${ASTER_FIRMWARE}/common/port/aster_services.c"
+   "${UI}/launcher/flux.c" "${UI}/launcher/flux_font.c" "${UI}/flux_draw.c"
+   "${UI}/font_sd.c" "${UI}/ui_font.c" "${UI}/gesture.c" "${UI}/qpanel.c"
+-  "${UI}/wifi_settings.c" "${UI}/ui_splash.c"
++  "${UI}/launcher/keyboard.c" "${UI}/wifi_settings.c" "${UI}/ui_splash.c"
+   "${ASTER_FIRMWARE}/platform/esp32s3/touch_ui.c" "${ASTER_SYSTEM_FONT}"
+   ${LV_SOURCES}
+   "${ASTER_FIRMWARE}/third_party/lvgl/src/libs/bin_decoder/lv_bin_decoder.c"
+--- a/src/host.js
++++ b/src/host.js
+@@ -325,6 +325,16 @@
+     if (s.ptr) to565(s.canvas).copy(this.buffer(), s.ptr);
+   }
+   present(s) {
++    // The desktop worker presents this unscaled little-endian RGB565 surface
++    // directly to Qt. Other hosts still need the composited canvas.
++    if (process.env.ASTER_DESKTOP_RGB565 === '1' && s.ptr && !(s.flags & 2) &&
++        s.w === this.width && s.h === this.height && s.w === 480 && s.h === 480) {
++      this.fit = null;
++      this.presentCount++;
++      const data = require('node:zlib').deflateSync(this.bytes(s.ptr, s.w*s.h*2), {level:1});
++      this.send({type:'frame', codec:'rgb565-z', data});
++      return 0;
++    }
+     this.syncIn(s);
+     const c = this.screen.getContext('2d');
+     c.fillStyle = '#000';
+--- a/src/desktop-worker.js
++++ b/src/desktop-worker.js
+@@ -6,6 +6,7 @@
+     { DesktopCatalog } = require('./desktop-catalog');
+   let host,
+     timer,
++    nextFrame = 0,
+     finished = false;
+   const registry = new DesktopCatalog(options.state),
+     catalog = registry.list();
+@@ -43,6 +44,7 @@
+   }
+   function run() {
+     try {
++      const startTime = performance.now();
+       host.tick();
+       if (host.exitCode !== null) {
+         const next = host.switchTo;
+@@ -56,7 +58,14 @@
+         return;
+       }
+       send({ type: 'heartbeat', frames: host.frame });
+-      timer = setTimeout(run, 1000 / host.fps);
++      const step = 1000 / host.fps;
++      if (process.env.ASTER_DESKTOP_RGB565 === '1') {
++        // Anchor the next frame to its deadline, not the last timer wakeup.
++        // Do not accumulate catch-up work while a window is suspended.
++        if (startTime - nextFrame > step) nextFrame = startTime;
++        nextFrame += step;
++        timer = setTimeout(run, Math.max(1, nextFrame - performance.now()));
++      } else timer = setTimeout(run, step);
+     } catch (e) {
+       home(e);
+     }
+--- a/desktop/main.py
++++ b/desktop/main.py
+@@ -662,6 +662,8 @@
+                     ),
+                 )
+         elif kind == 'ready':
++            # A direct APP-to-APP switch can send ready without a preceding home.
++            self.stop_audio(release_effects=True)
+             self.active = message['manifest']
+             self.overlay = False
+             size = (message['width'], message['height'])
+@@ -673,7 +675,14 @@
+                 f"{self.active.get('name')} · {size[0]} × {size[1]} · WASM 桌面执行"
+             )
+         elif kind == 'frame':
+-            image = QImage.fromData(base64.b64decode(message['data']), 'PNG')
++            if message.get('codec') == 'rgb565-z':
++                import zlib
++                raw = zlib.decompress(base64.b64decode(message['data']))
++                if len(raw) != 480*480*2:
++                    return
++                image = QImage(raw,480,480,960,QImage.Format.Format_RGB16).copy()
++            else:
++                image = QImage.fromData(base64.b64decode(message['data']), 'PNG')
+             if not image.isNull() and self.active:
+                 if not self.overlay:
+                     self.screen.set_image(image)
+@@ -687,6 +696,8 @@
+                     )
+                     self.core.write(f'B {len(raw)}\n'.encode() + raw)
+         elif kind == 'home':
++            # Also handles a crashed worker that never sent its unload messages.
++            self.stop_audio(release_effects=True)
+             if self.active:
+                 self.active = None
+                 self.overlay = False
+@@ -747,6 +758,16 @@
+                 if written > 0:
+                     del self.pcm_queue[:written]
+-
++
++    def stop_audio(self, *, release_effects=False):
++        # The host keeps effect handles across audio_stop and audio_start_file.
++        self.native_command('Z' if release_effects else 'Z stop')
++        self.music_session = None
++        self.music.stop()
++        self.music.setSource(QUrl())
++        self.pcm_queue.clear()
++        if self.record_audio:
++            self.record_audio.reset('music')
++
+     def audio_message(self, message):
+         op = message.get('op')
+         handle = message.get('handle', 0)
+@@ -797,13 +818,7 @@
+             self.music_output.setVolume(message.get('volume', 70) / 100)
+             self.music.play()
+         elif op == 'stop':
+-            self.native_command('Z')
+-            self.music_session = None
+-            self.music.stop()
+-            self.music.setSource(QUrl())
+-            self.pcm_queue.clear()
+-            if self.record_audio:
+-                self.record_audio.reset('music')
++            self.stop_audio()
+         elif op == 'pause':
+             self.music.pause()
+         elif op == 'resume':
+--- a/desktop/native/audio.c
++++ b/desktop/native/audio.c
+@@ -83,9 +83,18 @@
+         return;
+     }
+     if (op == 'Z') {
++        /* A music change stops playback, but the APP still owns its handles.
++         * Only a session boundary (bare Z) releases their PCM. */
++        bool keep = strcmp(line, "Z stop") == 0;
+         for (int i = 0; i < 4; i++) {
+-            free(slots[i].data);
+-            memset(&slots[i], 0, sizeof(slots[i]));
++            if (keep) {
++                audio_effect_voice_t *v = &slots[i].voice;
++                v->playing = v->stopping = false;
++                v->phase = 0;
++            } else {
++                free(slots[i].data);
++                memset(&slots[i], 0, sizeof(slots[i]));
++            }
+         }
+         paused = false;
+         return;
+--- /dev/null
++++ b/desktop/test_effect_lifecycle.py
+@@ -0,0 +1,103 @@
++"""Exercise the desktop mixer's real PCM stream without opening an audio device."""
++
++from importlib.util import find_spec
++from pathlib import Path
++import struct
++import subprocess
++import sys
++import tempfile
++from unittest import TestCase, main
++from unittest.mock import Mock
++
++
++ROOT = Path(__file__).resolve().parents[1]
++CORE = ROOT / (
++    'build/desktop-windows/aster-desktop-core.exe'
++    if sys.platform == 'win32'
++    else 'build/desktop-core/aster-desktop-core'
++)
++
++
++def load(handle):
++    # A nonconstant, 100 ms mono ramp makes cursor reset visible in the PCM.
++    data = struct.pack('<2205h', *range(1000, 3205))
++    return f'L {handle} 22050 1 {len(data)}\n'.encode() + data
++
++
++def play(handle):
++    return f'E {handle} 0 0 0 0 65536 42000 0\n'.encode()
++
++
++class EffectLifecycle(TestCase):
++    def render(self, commands):
++        with tempfile.TemporaryDirectory(dir=ROOT / 'build') as sd:
++            out = subprocess.run(
++                [str(CORE), '480', '480', sd],
++                input=b'H\n' + commands + b'Q\n',
++                capture_output=True,
++                check=True,
++                timeout=10,
++                creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
++            ).stdout
++        frames, data = [], b''
++        offset = 0
++        while offset < len(out):
++            magic, kind, size = struct.unpack_from('<III', out, offset)
++            self.assertEqual(magic, 0x4D495341)
++            offset += 12
++            self.assertLessEqual(offset + size, len(out))
++            if kind == 3:
++                data += out[offset : offset + size]
++            if kind == 4:
++                frames.append(data)
++                data = b''
++            offset += size
++        return frames
++
++    def test_stop_halts_pcm_but_cached_handles_can_retrigger(self):
++        tick = b'T 16\n'
++        frames = self.render(
++            load(11) + play(11) + tick
++            + b'Z stop\n' + tick
++            + b'Z stop\n' + play(11) + tick  # start_file sends another stop
++            + play(11) + tick  # same handle restarts, no layering
++            + b'X 11\n' + play(11) + tick
++        )
++        first = frames[0]
++        self.assertEqual(len(first), 16 * 48 * 4)
++        self.assertTrue(any(first))
++        self.assertEqual([bool(data) for data in frames], [True, False, True, True, False])
++        self.assertEqual(first, frames[2])
++        self.assertEqual(first, frames[3])
++
++    def test_session_reset_drops_all_four_handles_and_releases_slots(self):
++        frames = self.render(
++            b''.join(load(h) for h in range(11, 15))
++            + b'Z\n' + b''.join(play(h) for h in range(11, 15)) + b'T 16\n'
++            + b''.join(load(h) for h in range(20, 24)) + play(23) + b'T 16\n'
++        )
++        self.assertEqual([bool(data) for data in frames], [False, True])
++
++    def test_bridge_distinguishes_music_from_app_switch_and_home(self):
++        if find_spec('PySide6') is None:
++            self.skipTest('Desktop Python dependencies are not installed')
++        from main import Window
++
++        window = Mock()
++        window.stop_audio = lambda **kw: Window.stop_audio(window, **kw)
++        window.audio_message = lambda msg: Window.audio_message(window, msg)
++        window.native_size = window.base_size = (480, 480)
++        window.pending_launch = None
++        window.profile = {'label': 'Test'}
++        window.catalog = []
++        window.active = {'name': 'first'}
++        ready = {'type': 'ready', 'manifest': {'name': 'second'}, 'width': 480, 'height': 480}
++        Window.bridge_message(window, {'type': 'audio', 'op': 'stop'})
++        Window.bridge_message(window, ready)
++        Window.bridge_message(window, {'type': 'home'})
++        commands = [call.args[0] for call in window.native_command.call_args_list]
++        self.assertEqual(commands, ['Z stop', 'Z', 'H', 'Z', 'R'])
++
++
++if __name__ == '__main__':
++    main()

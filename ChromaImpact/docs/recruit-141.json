@@ -1,0 +1,388 @@
+{
+  "version": "1.4.1",
+  "abi": "4.7.0",
+  "wasm": "fd642d0345f603bc918ee2f1a513eeb397f732db1fe87fa55f61300c5fc11755",
+  "duels": [
+    {
+      "won": true,
+      "area": 0,
+      "hero": 0,
+      "level": 1,
+      "pace": 0,
+      "style": 0,
+      "hard": 0,
+      "seconds": 13.77,
+      "hp": 120,
+      "remaining": 0,
+      "perfect": 8,
+      "hits": 17,
+      "signatures": 3,
+      "phase": 1,
+      "chains": 0,
+      "acts": 127,
+      "tells": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "releases": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "highest": 300,
+      "basicLinks": 0,
+      "frames": 405,
+      "roster": 1,
+      "story": "14f00e62ac36a8e8dfe652463b9c90e394abd8e1d86087c557901ee470d6797b"
+    },
+    {
+      "won": true,
+      "area": 1,
+      "hero": 0,
+      "level": 1,
+      "pace": 0,
+      "style": 0,
+      "hard": 0,
+      "seconds": 20.706,
+      "hp": 105,
+      "remaining": 0,
+      "perfect": 11,
+      "hits": 19,
+      "signatures": 4,
+      "phase": 1,
+      "chains": 1,
+      "acts": 127,
+      "tells": [
+        3,
+        1,
+        2,
+        1
+      ],
+      "releases": [
+        3,
+        1,
+        2,
+        1
+      ],
+      "highest": 300,
+      "basicLinks": 1,
+      "frames": 609,
+      "roster": 3,
+      "story": "1b4835ff3409527d3aaaf652c61ff6509de54d9fb279e535848a0b0c4af041c8"
+    },
+    {
+      "won": true,
+      "area": 2,
+      "hero": 0,
+      "level": 1,
+      "pace": 0,
+      "style": 0,
+      "hard": 0,
+      "seconds": 14.348,
+      "hp": 120,
+      "remaining": 0,
+      "perfect": 10,
+      "hits": 19,
+      "signatures": 3,
+      "phase": 1,
+      "chains": 0,
+      "acts": 111,
+      "tells": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "releases": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "highest": 300,
+      "basicLinks": 0,
+      "frames": 422,
+      "roster": 7,
+      "story": "4c2236e83d9473b0d515d02697b952d85f533225cf684092c09373512ce3f2ff"
+    },
+    {
+      "won": true,
+      "area": 3,
+      "hero": 0,
+      "level": 1,
+      "pace": 0,
+      "style": 0,
+      "hard": 0,
+      "seconds": 19.074,
+      "hp": 109,
+      "remaining": 0,
+      "perfect": 8,
+      "hits": 19,
+      "signatures": 4,
+      "phase": 1,
+      "chains": 0,
+      "acts": 127,
+      "tells": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "releases": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "highest": 300,
+      "basicLinks": 0,
+      "frames": 561,
+      "roster": 15,
+      "story": "3fea760c31083cc1b648dbe3a241b43eed02cad7a4ca1869ff8ff51447130902"
+    }
+  ],
+  "sessions": [
+    {
+      "frames": 13,
+      "presents": 8,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 13,
+      "presents": 8,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 49,
+      "presents": 9,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 13,
+      "presents": 8,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 31,
+      "presents": 6,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 31,
+      "presents": 6,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 31,
+      "presents": 6,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 31,
+      "presents": 7,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 49,
+      "presents": 16,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 13,
+      "presents": 8,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 774,
+      "presents": 700,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 19,
+      "presents": 5,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 665,
+      "presents": 620,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 19,
+      "presents": 5,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 478,
+      "presents": 433,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 19,
+      "presents": 5,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 617,
+      "presents": 572,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 19,
+      "presents": 5,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 467,
+      "presents": 415,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 375,
+      "presents": 343,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 31,
+      "presents": 6,
+      "peak": 5505024,
+      "trap": null
+    },
+    {
+      "frames": 2522,
+      "presents": 2417,
+      "peak": 5505024,
+      "trap": null
+    }
+  ],
+  "captures": {
+    "before-swap-3-4": "16e344865d3a7aec710f6d884884718f14c7abdeb475c1572e79f1d0e362ddf5",
+    "switch-ask": "9221238e31fc9600fab5178e32ad33a79632d9fb27bdb386254c29a4a8b0faae",
+    "switch-storage-full": "57a98dab1c82566725833dc742f4b5b0765708bf4c2752ead747184b28f8faca",
+    "locked-2": "47f2d593ca550c0f03c615ce1878d1f2f72abdf1521de55b69d9a880f574a6b5",
+    "locked-3": "177583fe02394c97097c471e6dbd7cb0d32371c19ad55f785c8a739e329ac51e",
+    "locked-4": "195bea8357bdfb695fc04d7de4a250ad40e2d3cb159654bc0f1a29789a930e6c",
+    "ryo-confirmation": "9221238e31fc9600fab5178e32ad33a79632d9fb27bdb386254c29a4a8b0faae",
+    "resumed-ryo-3-1": "335af5cf540e00626a781ad4a8c40ff029b291cf540c3b842073a8a23109885f",
+    "back-to-rei-confirmation": "4df904cd6c61b64e54df83496978cc504b98bce3bc7305d3d9026ea182637a22",
+    "resumed-rei-3-1": "71bf3dd25b8248ec842b3f4e10efcbb1998383940ce59f3be2edde6eb770c342",
+    "duel-0-chapter": "c7704e15fe871f7c979e989e9757a222c1706bc38cab421b62c8ad9dec0ecabf",
+    "duel-0-invitation": "2cd30803152c8a3e729149e814275fda08798bb66f562cd77eb2ac116f1c0f40",
+    "deferred": "7b88b0818147e9b129318b9eb18e83f1d82686e55fdc2e09687fbf9c88058baa",
+    "reopened": "2cd30803152c8a3e729149e814275fda08798bb66f562cd77eb2ac116f1c0f40",
+    "paused": "824b9c8cb38ba424d3c553e20a9e96311bfbf007bddbf8832ee9025ee022686e",
+    "pause-hold": "824b9c8cb38ba424d3c553e20a9e96311bfbf007bddbf8832ee9025ee022686e",
+    "defeat": "73f2fb61cc6f8ec16fe8c3ece623007838795417384168b3fbcdcdac81a44f96",
+    "duel-0-combat-0": "71728a6fd63755c01011e30d1a7399540e62cd9e76515e6bdebbcd049d8d3981",
+    "duel-0-combat-202": "eb0d1d18951d1a9d45a6e9183a62e20e5ecc979a0f20a62e56d047a28a0aa9a4",
+    "duel-0-prize": "498825ae06c4f3411c4ffef4f1962a8e2d5652d3141ee7edab8b6a2ac72d2318",
+    "duel-0-victory": "d621e0897ba39364e1ddbf61bcbaf231b4277c377b2821fa6e5491285ce55387",
+    "duel-0-joined": "29646c8f44d9078f25189cc6133fb930ec2d257995dc2ef4628aaa37b4cb410b",
+    "duel-1-chapter": "0da4f599b376fca277a84ff6e3192a76f1a340586ef3f9f455b0db8c9f1d38cf",
+    "duel-1-invitation": "47f2d593ca550c0f03c615ce1878d1f2f72abdf1521de55b69d9a880f574a6b5",
+    "duel-1-combat-0": "9877cd7a463bfdec32d7c37e8e99af569df1fa0554407e3dc26bdbcb35caa918",
+    "duel-1-combat-304": "7abfb46b8fab3d5390e359a6ff90b956d87971cd65e4a3fb1f0a849274fac154",
+    "duel-1-prize": "38e87d31cf2cc38221af75cfc36d4105ccd78015f95c25cfeeedeea59baf5e43",
+    "duel-1-victory": "5b25c565fff99ce19448d8c241b4ed82f619abd7505bc9d6069a615cc564ce72",
+    "duel-1-joined": "a7ee3eca24e65ca2097b13799ee7e113c22fd3bddf331b6e1e73af0084ab6c13",
+    "duel-2-chapter": "6dd177330450bf9147c1ed8876b13d0b2bce3db7e6bcb6e809ec9fc128f9f261",
+    "duel-2-invitation": "6841828bade9f7316499c76498d6914bccdb25498d02f1a7c57d799b401bc87b",
+    "duel-2-combat-0": "0a539b1fc0bb2cc17d24c72c7567d828fb20f693678e8a43ac822f4e1dea10a6",
+    "duel-2-combat-211": "6ec06a6c0a530ed60cf246542d754a811136c8f128ce57162d260a2586850e79",
+    "duel-2-prize": "b321e44cfec94099f683ce09e9f3b17b5b2078cc08fedd7dea74a022f9e5d9c0",
+    "duel-2-victory": "0b6c7ad498828debc92f4b5178b1c23b19b913206a67830c6454e0a22abcd4e9",
+    "duel-2-joined": "41998a58f0fc3c5cfd1a1888f4f46e9650f207cfe95fafb67c83fbe6aab96510",
+    "duel-3-chapter": "c536bfe556f3af63e5b2f9fa90e3bf63a239455f65d543c5ac58bc3c6a0645ca",
+    "duel-3-invitation": "a9ac3f97e990e43db46130bc60214ab20c6b873a50b6f5e7119ab11df37ee125",
+    "duel-3-combat-0": "5bef1bcf42593a43d3bf7f9bd9b28ae9279a133b1f8db72b8d5680217a19f703",
+    "duel-3-combat-280": "eb10f59bc2b6a1ab9ffe2db86ba8a44faed5dd6feeedc59002ee476f971c6e8d",
+    "duel-3-prize": "23b2882651578e925d9aaeb1a7f7f903afc62be83e82b4902ff241ea499eed6d",
+    "duel-3-victory": "2da7388584549dbd91d668f24424ad0a4d11eb4a293b01496031ca51092d35d6",
+    "duel-3-joined": "fce2d13ffb8dbbbebf52a596f88332e4034422062e155df37a939003c54f2af6",
+    "crew-invite": "2cd30803152c8a3e729149e814275fda08798bb66f562cd77eb2ac116f1c0f40",
+    "crew-combat-0": "71728a6fd63755c01011e30d1a7399540e62cd9e76515e6bdebbcd049d8d3981",
+    "crew-combat-202": "eb0d1d18951d1a9d45a6e9183a62e20e5ecc979a0f20a62e56d047a28a0aa9a4",
+    "crew-prize": "6a30112926985786f3f44b296adb8821413c719c14c9721bb5bbe361b0aec783",
+    "crew-return": "e877c25dfa6301eef5b1cdb68397d412cf7e241b09a06f2531f762e8cceb7598",
+    "crew-return-selected": "9221238e31fc9600fab5178e32ad33a79632d9fb27bdb386254c29a4a8b0faae",
+    "crew-return-cancelled": "5fafe5e4ae630a1dd339251cb933948ef4df3f65efbabd2e44bbe5b00f89f897",
+    "normal-board": "17cf6c2bd573c3aafb8e0eff736030bc7aeb039c38176c4c53c20bbfbc997074",
+    "normal-brief": "afb92d7b1ece3af9b1ca65b8400d4ad82c99ada6c02a304933f73472e9ff1d49",
+    "normal-combat-0": "96eaffcc64a47ade888812cb6d4eec90e24f88078f358586f481f1de7f8b4cdd",
+    "normal-combat-168": "2e830c52720341c20999135f55c5ffafcc807119eea40d309d4cc095bba1a2c4",
+    "normal-prize": "27b5f0e471c9dd82ad812b9bf3c3348ea947f44311a88328d2a11289c8f679c6",
+    "badges-only": "3bc584f6a39c05bcb1da7c2be5e72bc8d085cf9fa90b9123bbe20c136c7ce9aa",
+    "rematch-0-crew": "50fbdd4fd59d831240d174179a66c18dd14d7d177aee78d8d67b7845d698de6d",
+    "rematch-0-invite": "cbd9824874fe3989605aad006357557f5ebaa55bcc71b1c821029091a728af8d",
+    "rematch-0-combat-0": "6b4df7a57ad414eb28699a70188a889bb890cb6703917d5ac52c6a013d09d5c3",
+    "rematch-0-combat-202": "c0c7d417226808bed2588a913a6b43fa04f2fc995f0e4b60036fce51503094b6",
+    "rematch-0-prize": "54f64d67b605b578271484ef572e667f82b7f63a537c7b2789a5ff6d55e21462",
+    "rematch-again-combat-0": "6b4df7a57ad414eb28699a70188a889bb890cb6703917d5ac52c6a013d09d5c3",
+    "rematch-again-combat-202": "c0c7d417226808bed2588a913a6b43fa04f2fc995f0e4b60036fce51503094b6",
+    "rematch-again-prize": "54f64d67b605b578271484ef572e667f82b7f63a537c7b2789a5ff6d55e21462",
+    "rematch-1-crew": "13133ca66bef397b3c9309fab35f392216beb7b56e44609993a09a082bcc77a5",
+    "rematch-1-invite": "7ede5710580a2fc0d2b9a5fec4e270a44d52c3bdf3d924a06c5f25a3a979c6f0",
+    "rematch-1-combat-0": "637ac7a695e7c398b3407e7dae18dd6c732c945269c32e263797133f6ad223eb",
+    "rematch-1-combat-304": "556c05938fe9412a328e1705564a44a55ab48ac7ced1d547f0c0bb061bd93d00",
+    "rematch-1-prize": "2fefc7d631e7c5808f07194485417fa69a5a43406887dc0a3dbc48cf906de472",
+    "rematch-2-crew": "2b645b69f637a7b0584229771434cc5f63f5bd87cd7db99ae4a0de25bb5e1c78",
+    "rematch-2-invite": "cc9475aeec50d9892ed8ee70bc885c8e1cd89d3ca07605916e24ec1dcd74b582",
+    "rematch-2-combat-0": "4d135f8d0dc21192c9adb15d48977d9399dbcf9d41240b827b90dee0d1daf5f2",
+    "rematch-2-combat-211": "e0769127fb61e282315b6bdcd46249d72a0427ed807cd1348cfe4b4925daff6d",
+    "rematch-2-prize": "7dbaedcb220a5a846e03865ee553278656a2ad144564d104a2e605e577a4d3a3",
+    "rematch-3-crew": "73d4785a7b74c3dbf0fe938498796cdac4366f1e9dac8dd0cb3c5a98ebe853d5",
+    "rematch-3-invite": "c5ddf04226c8d0d29cac896e1a278917828c3a3991d308766957b069888ba3b7",
+    "rematch-3-combat-0": "b7caade9d79cfb9ded3adc232521c098a749c5fb98f7c3e925ff0057d8dc7546",
+    "rematch-3-combat-280": "2e09dbfaa9c5ee454e32b45bf6a53b1d7a49868c30bdbb9512d7976bf290e279",
+    "rematch-3-prize": "210c4dbdbb1a07e3a45f64096c9e87066b2086404e45d00a1e208354f05915c8"
+  },
+  "switches": [
+    {
+      "pick": 1,
+      "serial": 2,
+      "recordHash": "9b92624d143074739957e6e6ee03843c24b5f0c4e96da8d150fdbb8fdde7e548"
+    },
+    {
+      "pick": 0,
+      "serial": 3,
+      "recordHash": "9b92624d143074739957e6e6ee03843c24b5f0c4e96da8d150fdbb8fdde7e548"
+    }
+  ],
+  "trial": {
+    "won": true,
+    "area": 0,
+    "leg": 2,
+    "hero": 0,
+    "pace": 0,
+    "attempt": 0,
+    "frame": 337,
+    "ms": 11458,
+    "hp": 120,
+    "peak": 20,
+    "perfect": 2,
+    "hits": 20
+  }
+}

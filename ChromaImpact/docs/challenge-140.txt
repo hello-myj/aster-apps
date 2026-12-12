@@ -1,0 +1,5 @@
+rival 0 walk + J left 371 HP, REI win 11.764 s, perfect dodges 8 signature strings 1
+rival 1 walk + J left 289 HP, REI win 17.204 s, perfect dodges 7 signature strings 2
+rival 2 walk + J left 383 HP, REI win 13.396 s, perfect dodges 10 signature strings 1
+rival 3 walk + J left 283 HP, REI win 12.41 s, perfect dodges 7 signature strings 1
+Cleared 120 matchups. Walk + J wins 0/480, mixed inputs 476/480

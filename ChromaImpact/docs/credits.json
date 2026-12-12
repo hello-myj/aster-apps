@@ -1,0 +1,38 @@
+{
+  "neon": {
+    "title": "红鞋打个节拍",
+    "duration": 85.96,
+    "selected": "https://suno.com/song/1af6f590-04ed-46ab-af59-6675bd592714",
+    "versions": [
+      "https://suno.com/song/029f2763-0c00-4252-b3b0-ec18ba1268a4",
+      "https://suno.com/song/1af6f590-04ed-46ab-af59-6675bd592714"
+    ]
+  },
+  "train": {
+    "title": "末班车不回头",
+    "duration": 178.4,
+    "selected": "https://suno.com/song/75876e3f-688e-4203-8182-e5df894e146a",
+    "versions": [
+      "https://suno.com/song/9af8ea17-65df-49ee-90e3-230ac762aa93",
+      "https://suno.com/song/75876e3f-688e-4203-8182-e5df894e146a"
+    ]
+  },
+  "tower": {
+    "title": "白纸黑字",
+    "duration": 121.2,
+    "selected": "https://suno.com/song/72d0541a-4bf1-4833-9c39-cc884e03cb47",
+    "versions": [
+      "https://suno.com/song/df5a00ed-a12e-443e-ad66-dabdd6c6160e",
+      "https://suno.com/song/72d0541a-4bf1-4833-9c39-cc884e03cb47"
+    ]
+  },
+  "dawn": {
+    "title": "天亮以前的蓝",
+    "duration": 177.6,
+    "selected": "https://suno.com/song/1c18f4e4-1fa0-44cc-967b-22d5e8713929",
+    "versions": [
+      "https://suno.com/song/1c18f4e4-1fa0-44cc-967b-22d5e8713929",
+      "https://suno.com/song/bfad0574-0ccf-4849-a898-59c789c82b0a"
+    ]
+  }
+}

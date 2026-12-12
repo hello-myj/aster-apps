@@ -1,0 +1,6169 @@
+{
+  "version": "1.3.2",
+  "abi": "4.7.0",
+  "wasm": "87aebc1aa7a1fefb9e4dd3bfce5a65dc6aa98eb0846ebeefd3f1ef02555a682e",
+  "package": "e837020f0e6e837785e4de916fb5c3de18bbec8be7a2d95b704c9eadbef8afd8",
+  "rate": 30,
+  "hz": 48000,
+  "scenes": [
+    {
+      "id": 0,
+      "hero": "ryo",
+      "name": "zenith",
+      "input": "touch",
+      "start": 0,
+      "contactTicks": [
+        132
+      ],
+      "activation": 6,
+      "end": 124,
+      "contactFrames": [
+        69
+      ]
+    },
+    {
+      "id": 1,
+      "hero": "rei",
+      "name": "zenith",
+      "input": "I",
+      "start": 124,
+      "contactTicks": [
+        114,
+        144
+      ],
+      "activation": 130,
+      "end": 254,
+      "contactFrames": [
+        185,
+        199
+      ]
+    },
+    {
+      "id": 2,
+      "hero": "saku",
+      "name": "zenith",
+      "input": "touch",
+      "start": 254,
+      "contactTicks": [
+        61,
+        98,
+        151
+      ],
+      "activation": 260,
+      "end": 383,
+      "contactFrames": [
+        289,
+        307,
+        332
+      ]
+    },
+    {
+      "id": 3,
+      "hero": "shion",
+      "name": "zenith",
+      "input": "I",
+      "start": 383,
+      "contactTicks": [
+        49,
+        65,
+        80,
+        94,
+        107,
+        119,
+        130,
+        174
+      ],
+      "activation": 389,
+      "end": 520,
+      "contactFrames": [
+        412,
+        420,
+        427,
+        434,
+        440,
+        446,
+        451,
+        472
+      ]
+    },
+    {
+      "id": 4,
+      "hero": "hina",
+      "name": "zenith",
+      "input": "touch",
+      "start": 520,
+      "contactTicks": [
+        70,
+        81,
+        92,
+        103,
+        114,
+        125,
+        136,
+        144,
+        149,
+        154,
+        159,
+        164,
+        182
+      ],
+      "activation": 526,
+      "end": 660,
+      "contactFrames": [
+        559,
+        565,
+        570,
+        575,
+        581,
+        586,
+        591,
+        595,
+        597,
+        600,
+        602,
+        605,
+        613
+      ]
+    }
+  ],
+  "events": [
+    {
+      "frame": 59,
+      "ms": 1967,
+      "op": "effect-unload",
+      "name": "rush.wav",
+      "handle": 56,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 0,
+      "at": 6
+    },
+    {
+      "frame": 59,
+      "ms": 1967,
+      "op": "effect",
+      "name": "guard.wav",
+      "handle": 60,
+      "pitch": 38200,
+      "gain": 38200,
+      "clip": 0,
+      "at": 6
+    },
+    {
+      "frame": 63,
+      "ms": 2100,
+      "op": "effect-unload",
+      "name": "jab.wav",
+      "handle": 57,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 0,
+      "at": 10
+    },
+    {
+      "frame": 63,
+      "ms": 2100,
+      "op": "effect",
+      "name": "voice_ryo.wav",
+      "handle": 61,
+      "pitch": 65536,
+      "gain": 42000,
+      "clip": 0,
+      "at": 10
+    },
+    {
+      "frame": 85,
+      "ms": 2833,
+      "op": "effect-unload",
+      "name": "strike.wav",
+      "handle": 58,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 0,
+      "at": 32
+    },
+    {
+      "frame": 85,
+      "ms": 2833,
+      "op": "effect",
+      "name": "overcharge.wav",
+      "handle": 62,
+      "pitch": 65536,
+      "gain": 40000,
+      "clip": 0,
+      "at": 32
+    },
+    {
+      "frame": 104,
+      "ms": 3467,
+      "op": "effect-unload",
+      "name": "crush.wav",
+      "handle": 59,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 0,
+      "at": 51
+    },
+    {
+      "frame": 104,
+      "ms": 3467,
+      "op": "effect",
+      "name": "snap.wav",
+      "handle": 63,
+      "pitch": 67500,
+      "gain": 40400,
+      "clip": 0,
+      "at": 51
+    },
+    {
+      "frame": 106,
+      "ms": 3533,
+      "op": "effect-unload",
+      "name": "guard.wav",
+      "handle": 60,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 0,
+      "at": 53
+    },
+    {
+      "frame": 106,
+      "ms": 3533,
+      "op": "effect",
+      "name": "apex.wav",
+      "handle": 64,
+      "pitch": 65536,
+      "gain": 28100,
+      "clip": 0,
+      "at": 53
+    },
+    {
+      "frame": 117,
+      "ms": 3900,
+      "op": "effect-unload",
+      "name": "voice_ryo.wav",
+      "handle": 61,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 0,
+      "at": 64
+    },
+    {
+      "frame": 117,
+      "ms": 3900,
+      "op": "effect",
+      "name": "rush.wav",
+      "handle": 65,
+      "pitch": 47800,
+      "gain": 31000,
+      "clip": 0,
+      "at": 64
+    },
+    {
+      "frame": 120,
+      "ms": 4000,
+      "op": "effect-unload",
+      "name": "snap.wav",
+      "handle": 63,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 0,
+      "at": 67
+    },
+    {
+      "frame": 120,
+      "ms": 4000,
+      "op": "effect",
+      "name": "knockout.wav",
+      "handle": 66,
+      "pitch": 65536,
+      "gain": 53500,
+      "clip": 0,
+      "at": 67
+    },
+    {
+      "frame": 122,
+      "ms": 4067,
+      "op": "effect-unload",
+      "name": "apex.wav",
+      "handle": 64,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 0,
+      "at": 69
+    },
+    {
+      "frame": 122,
+      "ms": 4067,
+      "op": "effect",
+      "name": "piston.wav",
+      "handle": 67,
+      "pitch": 65536,
+      "gain": 29700,
+      "clip": 0,
+      "at": 69
+    },
+    {
+      "frame": 131,
+      "ms": 4367,
+      "op": "effect-unload",
+      "name": "overcharge.wav",
+      "handle": 62,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 0,
+      "at": 78
+    },
+    {
+      "frame": 131,
+      "ms": 4367,
+      "op": "effect",
+      "name": "rubble.wav",
+      "handle": 68,
+      "pitch": 59200,
+      "gain": 25000,
+      "clip": 0,
+      "at": 78
+    },
+    {
+      "frame": 59,
+      "ms": 1967,
+      "op": "effect-unload",
+      "name": "rush.wav",
+      "handle": 56,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 1,
+      "at": 130
+    },
+    {
+      "frame": 59,
+      "ms": 1967,
+      "op": "effect",
+      "name": "guard.wav",
+      "handle": 60,
+      "pitch": 48500,
+      "gain": 38200,
+      "clip": 1,
+      "at": 130
+    },
+    {
+      "frame": 62,
+      "ms": 2067,
+      "op": "effect-unload",
+      "name": "jab.wav",
+      "handle": 57,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 1,
+      "at": 133
+    },
+    {
+      "frame": 62,
+      "ms": 2067,
+      "op": "effect",
+      "name": "voice_rei.wav",
+      "handle": 61,
+      "pitch": 65536,
+      "gain": 42000,
+      "clip": 1,
+      "at": 133
+    },
+    {
+      "frame": 74,
+      "ms": 2467,
+      "op": "effect-unload",
+      "name": "strike.wav",
+      "handle": 58,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 1,
+      "at": 145
+    },
+    {
+      "frame": 74,
+      "ms": 2467,
+      "op": "effect",
+      "name": "snap.wav",
+      "handle": 62,
+      "pitch": 51000,
+      "gain": 40400,
+      "clip": 1,
+      "at": 145
+    },
+    {
+      "frame": 82,
+      "ms": 2733,
+      "op": "effect-unload",
+      "name": "crush.wav",
+      "handle": 59,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 1,
+      "at": 153
+    },
+    {
+      "frame": 82,
+      "ms": 2733,
+      "op": "effect",
+      "name": "implosion.wav",
+      "handle": 63,
+      "pitch": 65536,
+      "gain": 30400,
+      "clip": 1,
+      "at": 153
+    },
+    {
+      "frame": 113,
+      "ms": 3767,
+      "op": "effect-unload",
+      "name": "guard.wav",
+      "handle": 60,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 1,
+      "at": 184
+    },
+    {
+      "frame": 113,
+      "ms": 3767,
+      "op": "effect",
+      "name": "gravity.wav",
+      "handle": 64,
+      "pitch": 65536,
+      "gain": 41800,
+      "clip": 1,
+      "at": 184
+    },
+    {
+      "frame": 133,
+      "ms": 4433,
+      "op": "effect-unload",
+      "name": "snap.wav",
+      "handle": 62,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 1,
+      "at": 204
+    },
+    {
+      "frame": 133,
+      "ms": 4433,
+      "op": "effect",
+      "name": "rubble.wav",
+      "handle": 65,
+      "pitch": 80200,
+      "gain": 25000,
+      "clip": 1,
+      "at": 204
+    },
+    {
+      "frame": 59,
+      "ms": 1967,
+      "op": "effect-unload",
+      "name": "rush.wav",
+      "handle": 56,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 2,
+      "at": 260
+    },
+    {
+      "frame": 59,
+      "ms": 1967,
+      "op": "effect",
+      "name": "slip.wav",
+      "handle": 60,
+      "pitch": 52800,
+      "gain": 30500,
+      "clip": 2,
+      "at": 260
+    },
+    {
+      "frame": 62,
+      "ms": 2067,
+      "op": "effect-unload",
+      "name": "jab.wav",
+      "handle": 57,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 2,
+      "at": 263
+    },
+    {
+      "frame": 62,
+      "ms": 2067,
+      "op": "effect",
+      "name": "voice_saku.wav",
+      "handle": 61,
+      "pitch": 65536,
+      "gain": 40200,
+      "clip": 2,
+      "at": 263
+    },
+    {
+      "frame": 75,
+      "ms": 2500,
+      "op": "effect-unload",
+      "name": "strike.wav",
+      "handle": 58,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 2,
+      "at": 276
+    },
+    {
+      "frame": 75,
+      "ms": 2500,
+      "op": "effect",
+      "name": "rush.wav",
+      "handle": 62,
+      "pitch": 65536,
+      "gain": 31000,
+      "clip": 2,
+      "at": 276
+    },
+    {
+      "frame": 83,
+      "ms": 2767,
+      "op": "effect-unload",
+      "name": "crush.wav",
+      "handle": 59,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 2,
+      "at": 284
+    },
+    {
+      "frame": 83,
+      "ms": 2767,
+      "op": "effect",
+      "name": "corkscrew.wav",
+      "handle": 63,
+      "pitch": 65536,
+      "gain": 36900,
+      "clip": 2,
+      "at": 284
+    },
+    {
+      "frame": 88,
+      "ms": 2933,
+      "op": "effect-unload",
+      "name": "slip.wav",
+      "handle": 60,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 2,
+      "at": 289
+    },
+    {
+      "frame": 88,
+      "ms": 2933,
+      "op": "effect",
+      "name": "boot.wav",
+      "handle": 64,
+      "pitch": 82000,
+      "gain": 45000,
+      "clip": 2,
+      "at": 289
+    },
+    {
+      "frame": 101,
+      "ms": 3367,
+      "op": "effect",
+      "name": "corkscrew.wav",
+      "handle": 63,
+      "pitch": 72400,
+      "gain": 36900,
+      "clip": 2,
+      "at": 302
+    },
+    {
+      "frame": 106,
+      "ms": 3533,
+      "op": "effect",
+      "name": "boot.wav",
+      "handle": 64,
+      "pitch": 71800,
+      "gain": 45000,
+      "clip": 2,
+      "at": 307
+    },
+    {
+      "frame": 114,
+      "ms": 3800,
+      "op": "effect-unload",
+      "name": "rush.wav",
+      "handle": 62,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 2,
+      "at": 315
+    },
+    {
+      "frame": 114,
+      "ms": 3800,
+      "op": "effect",
+      "name": "typhoon.wav",
+      "handle": 65,
+      "pitch": 65536,
+      "gain": 45600,
+      "clip": 2,
+      "at": 315
+    },
+    {
+      "frame": 135,
+      "ms": 4500,
+      "op": "effect-unload",
+      "name": "voice_saku.wav",
+      "handle": 61,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 2,
+      "at": 336
+    },
+    {
+      "frame": 135,
+      "ms": 4500,
+      "op": "effect",
+      "name": "rubble.wav",
+      "handle": 66,
+      "pitch": 71100,
+      "gain": 25000,
+      "clip": 2,
+      "at": 336
+    },
+    {
+      "frame": 59,
+      "ms": 1967,
+      "op": "effect-unload",
+      "name": "rush.wav",
+      "handle": 57,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 3,
+      "at": 389
+    },
+    {
+      "frame": 59,
+      "ms": 1967,
+      "op": "effect",
+      "name": "mooncut.wav",
+      "handle": 61,
+      "pitch": 43200,
+      "gain": 40400,
+      "clip": 3,
+      "at": 389
+    },
+    {
+      "frame": 82,
+      "ms": 2733,
+      "op": "effect-unload",
+      "name": "jab.wav",
+      "handle": 58,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 3,
+      "at": 412
+    },
+    {
+      "frame": 82,
+      "ms": 2733,
+      "op": "effect",
+      "name": "edge1.wav",
+      "handle": 62,
+      "pitch": 59500,
+      "gain": 40400,
+      "clip": 3,
+      "at": 412
+    },
+    {
+      "frame": 89,
+      "ms": 2967,
+      "op": "effect-unload",
+      "name": "strike.wav",
+      "handle": 59,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 3,
+      "at": 419
+    },
+    {
+      "frame": 89,
+      "ms": 2967,
+      "op": "effect",
+      "name": "edge2.wav",
+      "handle": 63,
+      "pitch": 61700,
+      "gain": 32100,
+      "clip": 3,
+      "at": 419
+    },
+    {
+      "frame": 97,
+      "ms": 3233,
+      "op": "effect",
+      "name": "edge1.wav",
+      "handle": 62,
+      "pitch": 63900,
+      "gain": 40400,
+      "clip": 3,
+      "at": 427
+    },
+    {
+      "frame": 103,
+      "ms": 3433,
+      "op": "effect",
+      "name": "edge2.wav",
+      "handle": 63,
+      "pitch": 66100,
+      "gain": 32100,
+      "clip": 3,
+      "at": 433
+    },
+    {
+      "frame": 110,
+      "ms": 3667,
+      "op": "effect",
+      "name": "edge1.wav",
+      "handle": 62,
+      "pitch": 68300,
+      "gain": 40400,
+      "clip": 3,
+      "at": 440
+    },
+    {
+      "frame": 115,
+      "ms": 3833,
+      "op": "effect",
+      "name": "edge2.wav",
+      "handle": 63,
+      "pitch": 70500,
+      "gain": 32100,
+      "clip": 3,
+      "at": 445
+    },
+    {
+      "frame": 121,
+      "ms": 4033,
+      "op": "effect",
+      "name": "edge1.wav",
+      "handle": 62,
+      "pitch": 72700,
+      "gain": 40400,
+      "clip": 3,
+      "at": 451
+    },
+    {
+      "frame": 122,
+      "ms": 4067,
+      "op": "effect-unload",
+      "name": "crush.wav",
+      "handle": 60,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 3,
+      "at": 452
+    },
+    {
+      "frame": 122,
+      "ms": 4067,
+      "op": "effect",
+      "name": "voice_shion.wav",
+      "handle": 64,
+      "pitch": 73900,
+      "gain": 47500,
+      "clip": 3,
+      "at": 452
+    },
+    {
+      "frame": 132,
+      "ms": 4400,
+      "op": "effect-unload",
+      "name": "mooncut.wav",
+      "handle": 61,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 3,
+      "at": 462
+    },
+    {
+      "frame": 132,
+      "ms": 4400,
+      "op": "effect",
+      "name": "sheathe.wav",
+      "handle": 65,
+      "pitch": 65536,
+      "gain": 47800,
+      "clip": 3,
+      "at": 462
+    },
+    {
+      "frame": 148,
+      "ms": 4933,
+      "op": "effect-unload",
+      "name": "edge2.wav",
+      "handle": 63,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 3,
+      "at": 478
+    },
+    {
+      "frame": 148,
+      "ms": 4933,
+      "op": "effect",
+      "name": "rubble.wav",
+      "handle": 66,
+      "pitch": 86500,
+      "gain": 25000,
+      "clip": 3,
+      "at": 478
+    },
+    {
+      "frame": 59,
+      "ms": 1967,
+      "op": "effect-unload",
+      "name": "rush.wav",
+      "handle": 56,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 4,
+      "at": 526
+    },
+    {
+      "frame": 59,
+      "ms": 1967,
+      "op": "effect",
+      "name": "starlight.wav",
+      "handle": 60,
+      "pitch": 58900,
+      "gain": 37600,
+      "clip": 4,
+      "at": 526
+    },
+    {
+      "frame": 62,
+      "ms": 2067,
+      "op": "effect-unload",
+      "name": "jab.wav",
+      "handle": 57,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 4,
+      "at": 529
+    },
+    {
+      "frame": 62,
+      "ms": 2067,
+      "op": "effect",
+      "name": "voice_hina.wav",
+      "handle": 61,
+      "pitch": 65536,
+      "gain": 37100,
+      "clip": 4,
+      "at": 529
+    },
+    {
+      "frame": 73,
+      "ms": 2433,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 58,
+      "pitch": 96000,
+      "gain": 43000,
+      "clip": 4,
+      "at": 540
+    },
+    {
+      "frame": 79,
+      "ms": 2633,
+      "op": "effect",
+      "name": "strike.wav",
+      "handle": 58,
+      "pitch": 104000,
+      "gain": 43000,
+      "clip": 4,
+      "at": 546
+    },
+    {
+      "frame": 79,
+      "ms": 2633,
+      "op": "effect-unload",
+      "name": "crush.wav",
+      "handle": 59,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 4,
+      "at": 546
+    },
+    {
+      "frame": 79,
+      "ms": 2633,
+      "op": "effect",
+      "name": "pier.wav",
+      "handle": 62,
+      "pitch": 65536,
+      "gain": 28200,
+      "clip": 4,
+      "at": 546
+    },
+    {
+      "frame": 85,
+      "ms": 2833,
+      "op": "effect-unload",
+      "name": "starlight.wav",
+      "handle": 60,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 4,
+      "at": 552
+    },
+    {
+      "frame": 85,
+      "ms": 2833,
+      "op": "effect",
+      "name": "pier_floor.wav",
+      "handle": 63,
+      "pitch": 76500,
+      "gain": 34000,
+      "clip": 4,
+      "at": 552
+    },
+    {
+      "frame": 88,
+      "ms": 2933,
+      "op": "effect-unload",
+      "name": "strike.wav",
+      "handle": 58,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 4,
+      "at": 555
+    },
+    {
+      "frame": 88,
+      "ms": 2933,
+      "op": "effect",
+      "name": "pier_floor.wav",
+      "handle": 64,
+      "pitch": 76500,
+      "gain": 34000,
+      "clip": 4,
+      "at": 555
+    },
+    {
+      "frame": 92,
+      "ms": 3067,
+      "op": "effect",
+      "name": "pier_floor.wav",
+      "handle": 63,
+      "pitch": 56800,
+      "gain": 34000,
+      "clip": 4,
+      "at": 559
+    },
+    {
+      "frame": 97,
+      "ms": 3233,
+      "op": "effect",
+      "name": "pier.wav",
+      "handle": 62,
+      "pitch": 65536,
+      "gain": 28200,
+      "clip": 4,
+      "at": 564
+    },
+    {
+      "frame": 98,
+      "ms": 3267,
+      "op": "effect",
+      "name": "pier_floor.wav",
+      "handle": 64,
+      "pitch": 60400,
+      "gain": 34000,
+      "clip": 4,
+      "at": 565
+    },
+    {
+      "frame": 103,
+      "ms": 3433,
+      "op": "effect",
+      "name": "pier_floor.wav",
+      "handle": 63,
+      "pitch": 64000,
+      "gain": 34000,
+      "clip": 4,
+      "at": 570
+    },
+    {
+      "frame": 108,
+      "ms": 3600,
+      "op": "effect",
+      "name": "pier_floor.wav",
+      "handle": 64,
+      "pitch": 67600,
+      "gain": 34000,
+      "clip": 4,
+      "at": 575
+    },
+    {
+      "frame": 114,
+      "ms": 3800,
+      "op": "effect",
+      "name": "pier.wav",
+      "handle": 62,
+      "pitch": 65536,
+      "gain": 28200,
+      "clip": 4,
+      "at": 581
+    },
+    {
+      "frame": 114,
+      "ms": 3800,
+      "op": "effect",
+      "name": "pier_floor.wav",
+      "handle": 63,
+      "pitch": 71200,
+      "gain": 34000,
+      "clip": 4,
+      "at": 581
+    },
+    {
+      "frame": 119,
+      "ms": 3967,
+      "op": "effect",
+      "name": "pier_floor.wav",
+      "handle": 64,
+      "pitch": 74800,
+      "gain": 34000,
+      "clip": 4,
+      "at": 586
+    },
+    {
+      "frame": 124,
+      "ms": 4133,
+      "op": "effect",
+      "name": "pier_floor.wav",
+      "handle": 63,
+      "pitch": 56800,
+      "gain": 34000,
+      "clip": 4,
+      "at": 591
+    },
+    {
+      "frame": 125,
+      "ms": 4167,
+      "op": "effect",
+      "name": "pier.wav",
+      "handle": 62,
+      "pitch": 65536,
+      "gain": 28200,
+      "clip": 4,
+      "at": 592
+    },
+    {
+      "frame": 127,
+      "ms": 4233,
+      "op": "effect-unload",
+      "name": "voice_hina.wav",
+      "handle": 61,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 4,
+      "at": 594
+    },
+    {
+      "frame": 127,
+      "ms": 4233,
+      "op": "effect",
+      "name": "orbital.wav",
+      "handle": 65,
+      "pitch": 65536,
+      "gain": 41800,
+      "clip": 4,
+      "at": 594
+    },
+    {
+      "frame": 128,
+      "ms": 4267,
+      "op": "effect",
+      "name": "pier_floor.wav",
+      "handle": 64,
+      "pitch": 60400,
+      "gain": 34000,
+      "clip": 4,
+      "at": 595
+    },
+    {
+      "frame": 130,
+      "ms": 4333,
+      "op": "effect-unload",
+      "name": "pier.wav",
+      "handle": 62,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 4,
+      "at": 597
+    },
+    {
+      "frame": 130,
+      "ms": 4333,
+      "op": "effect",
+      "name": "pier_floor.wav",
+      "handle": 66,
+      "pitch": 64000,
+      "gain": 34000,
+      "clip": 4,
+      "at": 597
+    },
+    {
+      "frame": 133,
+      "ms": 4433,
+      "op": "effect",
+      "name": "pier_floor.wav",
+      "handle": 63,
+      "pitch": 67600,
+      "gain": 34000,
+      "clip": 4,
+      "at": 600
+    },
+    {
+      "frame": 135,
+      "ms": 4500,
+      "op": "effect-unload",
+      "name": "pier_floor.wav",
+      "handle": 64,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 4,
+      "at": 602
+    },
+    {
+      "frame": 135,
+      "ms": 4500,
+      "op": "effect",
+      "name": "pier_floor.wav",
+      "handle": 67,
+      "pitch": 71200,
+      "gain": 34000,
+      "clip": 4,
+      "at": 602
+    },
+    {
+      "frame": 138,
+      "ms": 4600,
+      "op": "effect",
+      "name": "pier_floor.wav",
+      "handle": 66,
+      "pitch": 74800,
+      "gain": 34000,
+      "clip": 4,
+      "at": 605
+    },
+    {
+      "frame": 141,
+      "ms": 4700,
+      "op": "effect-unload",
+      "name": "pier_floor.wav",
+      "handle": 63,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 4,
+      "at": 608
+    },
+    {
+      "frame": 141,
+      "ms": 4700,
+      "op": "effect",
+      "name": "pier.wav",
+      "handle": 68,
+      "pitch": 65536,
+      "gain": 28200,
+      "clip": 4,
+      "at": 608
+    },
+    {
+      "frame": 146,
+      "ms": 4867,
+      "op": "effect",
+      "name": "pier_floor.wav",
+      "handle": 67,
+      "pitch": 42200,
+      "gain": 34000,
+      "clip": 4,
+      "at": 613
+    },
+    {
+      "frame": 151,
+      "ms": 5033,
+      "op": "effect-unload",
+      "name": "pier_floor.wav",
+      "handle": 66,
+      "pitch": 65536,
+      "gain": 65536,
+      "clip": 4,
+      "at": 618
+    },
+    {
+      "frame": 151,
+      "ms": 5033,
+      "op": "effect",
+      "name": "rubble.wav",
+      "handle": 69,
+      "pitch": 73600,
+      "gain": 25000,
+      "clip": 4,
+      "at": 618
+    }
+  ],
+  "checks": [
+    {
+      "hero": "ryo",
+      "name": "zenith",
+      "input": "touch",
+      "duration": 118,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        0,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "ms": 0,
+          "op": "effect",
+          "name": "guard.wav",
+          "handle": 60,
+          "pitch": 38200,
+          "gain": 38200
+        },
+        {
+          "frame": 4,
+          "ms": 133,
+          "op": "effect",
+          "name": "voice_ryo.wav",
+          "handle": 61,
+          "pitch": 65536,
+          "gain": 42000
+        },
+        {
+          "frame": 26,
+          "ms": 866,
+          "op": "effect",
+          "name": "overcharge.wav",
+          "handle": 62,
+          "pitch": 65536,
+          "gain": 40000
+        },
+        {
+          "frame": 45,
+          "ms": 1500,
+          "op": "effect",
+          "name": "snap.wav",
+          "handle": 63,
+          "pitch": 67500,
+          "gain": 40400
+        },
+        {
+          "frame": 47,
+          "ms": 1566,
+          "op": "effect",
+          "name": "apex.wav",
+          "handle": 64,
+          "pitch": 65536,
+          "gain": 28100
+        },
+        {
+          "frame": 58,
+          "ms": 1933,
+          "op": "effect",
+          "name": "rush.wav",
+          "handle": 65,
+          "pitch": 47800,
+          "gain": 31000
+        },
+        {
+          "frame": 61,
+          "ms": 2033,
+          "op": "effect",
+          "name": "knockout.wav",
+          "handle": 66,
+          "pitch": 65536,
+          "gain": 53500
+        },
+        {
+          "frame": 63,
+          "ms": 2100,
+          "op": "effect",
+          "name": "piston.wav",
+          "handle": 67,
+          "pitch": 65536,
+          "gain": 29700
+        },
+        {
+          "frame": 72,
+          "ms": 2400,
+          "op": "effect",
+          "name": "rubble.wav",
+          "handle": 68,
+          "pitch": 59200,
+          "gain": 25000
+        }
+      ],
+      "hits": [
+        {
+          "frame": 63,
+          "score": 5060
+        }
+      ],
+      "predicted": [
+        63
+      ]
+    },
+    {
+      "hero": "rei",
+      "name": "zenith",
+      "input": "I",
+      "duration": 124,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        0,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "ms": 0,
+          "op": "effect",
+          "name": "guard.wav",
+          "handle": 60,
+          "pitch": 48500,
+          "gain": 38200
+        },
+        {
+          "frame": 3,
+          "ms": 100,
+          "op": "effect",
+          "name": "voice_rei.wav",
+          "handle": 61,
+          "pitch": 65536,
+          "gain": 42000
+        },
+        {
+          "frame": 15,
+          "ms": 500,
+          "op": "effect",
+          "name": "snap.wav",
+          "handle": 62,
+          "pitch": 51000,
+          "gain": 40400
+        },
+        {
+          "frame": 23,
+          "ms": 766,
+          "op": "effect",
+          "name": "implosion.wav",
+          "handle": 63,
+          "pitch": 65536,
+          "gain": 30400
+        },
+        {
+          "frame": 54,
+          "ms": 1800,
+          "op": "effect",
+          "name": "gravity.wav",
+          "handle": 64,
+          "pitch": 65536,
+          "gain": 41800
+        },
+        {
+          "frame": 74,
+          "ms": 2466,
+          "op": "effect",
+          "name": "rubble.wav",
+          "handle": 65,
+          "pitch": 80200,
+          "gain": 25000
+        }
+      ],
+      "hits": [
+        {
+          "frame": 55,
+          "score": 506
+        },
+        {
+          "frame": 69,
+          "score": 4754
+        }
+      ],
+      "predicted": [
+        55,
+        69
+      ]
+    },
+    {
+      "hero": "saku",
+      "name": "zenith",
+      "input": "touch",
+      "duration": 123,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        0,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "ms": 0,
+          "op": "effect",
+          "name": "slip.wav",
+          "handle": 60,
+          "pitch": 52800,
+          "gain": 30500
+        },
+        {
+          "frame": 3,
+          "ms": 100,
+          "op": "effect",
+          "name": "voice_saku.wav",
+          "handle": 61,
+          "pitch": 65536,
+          "gain": 40200
+        },
+        {
+          "frame": 16,
+          "ms": 533,
+          "op": "effect",
+          "name": "rush.wav",
+          "handle": 62,
+          "pitch": 65536,
+          "gain": 31000
+        },
+        {
+          "frame": 24,
+          "ms": 800,
+          "op": "effect",
+          "name": "corkscrew.wav",
+          "handle": 63,
+          "pitch": 65536,
+          "gain": 36900
+        },
+        {
+          "frame": 29,
+          "ms": 966,
+          "op": "effect",
+          "name": "boot.wav",
+          "handle": 64,
+          "pitch": 82000,
+          "gain": 45000
+        },
+        {
+          "frame": 42,
+          "ms": 1400,
+          "op": "effect",
+          "name": "corkscrew.wav",
+          "handle": 63,
+          "pitch": 72400,
+          "gain": 36900
+        },
+        {
+          "frame": 47,
+          "ms": 1566,
+          "op": "effect",
+          "name": "boot.wav",
+          "handle": 64,
+          "pitch": 71800,
+          "gain": 45000
+        },
+        {
+          "frame": 55,
+          "ms": 1833,
+          "op": "effect",
+          "name": "typhoon.wav",
+          "handle": 65,
+          "pitch": 65536,
+          "gain": 45600
+        },
+        {
+          "frame": 76,
+          "ms": 2533,
+          "op": "effect",
+          "name": "rubble.wav",
+          "handle": 66,
+          "pitch": 71100,
+          "gain": 25000
+        }
+      ],
+      "hits": [
+        {
+          "frame": 29,
+          "score": 374
+        },
+        {
+          "frame": 47,
+          "score": 782
+        },
+        {
+          "frame": 72,
+          "score": 5488
+        }
+      ],
+      "predicted": [
+        29,
+        47,
+        72
+      ]
+    },
+    {
+      "hero": "shion",
+      "name": "zenith",
+      "input": "I",
+      "duration": 131,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        0,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "ms": 0,
+          "op": "effect",
+          "name": "mooncut.wav",
+          "handle": 61,
+          "pitch": 43200,
+          "gain": 40400
+        },
+        {
+          "frame": 23,
+          "ms": 766,
+          "op": "effect",
+          "name": "edge1.wav",
+          "handle": 62,
+          "pitch": 59500,
+          "gain": 40400
+        },
+        {
+          "frame": 30,
+          "ms": 1000,
+          "op": "effect",
+          "name": "edge2.wav",
+          "handle": 63,
+          "pitch": 61700,
+          "gain": 32100
+        },
+        {
+          "frame": 38,
+          "ms": 1266,
+          "op": "effect",
+          "name": "edge1.wav",
+          "handle": 62,
+          "pitch": 63900,
+          "gain": 40400
+        },
+        {
+          "frame": 44,
+          "ms": 1466,
+          "op": "effect",
+          "name": "edge2.wav",
+          "handle": 63,
+          "pitch": 66100,
+          "gain": 32100
+        },
+        {
+          "frame": 51,
+          "ms": 1700,
+          "op": "effect",
+          "name": "edge1.wav",
+          "handle": 62,
+          "pitch": 68300,
+          "gain": 40400
+        },
+        {
+          "frame": 56,
+          "ms": 1866,
+          "op": "effect",
+          "name": "edge2.wav",
+          "handle": 63,
+          "pitch": 70500,
+          "gain": 32100
+        },
+        {
+          "frame": 62,
+          "ms": 2066,
+          "op": "effect",
+          "name": "edge1.wav",
+          "handle": 62,
+          "pitch": 72700,
+          "gain": 40400
+        },
+        {
+          "frame": 63,
+          "ms": 2100,
+          "op": "effect",
+          "name": "voice_shion.wav",
+          "handle": 64,
+          "pitch": 73900,
+          "gain": 47500
+        },
+        {
+          "frame": 73,
+          "ms": 2433,
+          "op": "effect",
+          "name": "sheathe.wav",
+          "handle": 65,
+          "pitch": 65536,
+          "gain": 47800
+        },
+        {
+          "frame": 89,
+          "ms": 2966,
+          "op": "effect",
+          "name": "rubble.wav",
+          "handle": 66,
+          "pitch": 86500,
+          "gain": 25000
+        }
+      ],
+      "hits": [
+        {
+          "frame": 23,
+          "score": 209
+        },
+        {
+          "frame": 31,
+          "score": 437
+        },
+        {
+          "frame": 38,
+          "score": 684
+        },
+        {
+          "frame": 45,
+          "score": 950
+        },
+        {
+          "frame": 51,
+          "score": 1235
+        },
+        {
+          "frame": 57,
+          "score": 1539
+        },
+        {
+          "frame": 62,
+          "score": 1862
+        },
+        {
+          "frame": 83,
+          "score": 7388
+        }
+      ],
+      "predicted": [
+        24,
+        31,
+        38,
+        45,
+        51,
+        57,
+        62,
+        84
+      ]
+    },
+    {
+      "hero": "hina",
+      "name": "zenith",
+      "input": "touch",
+      "duration": 134,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        0,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "ms": 0,
+          "op": "effect",
+          "name": "starlight.wav",
+          "handle": 60,
+          "pitch": 58900,
+          "gain": 37600
+        },
+        {
+          "frame": 3,
+          "ms": 100,
+          "op": "effect",
+          "name": "voice_hina.wav",
+          "handle": 61,
+          "pitch": 65536,
+          "gain": 37100
+        },
+        {
+          "frame": 14,
+          "ms": 466,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 96000,
+          "gain": 43000
+        },
+        {
+          "frame": 20,
+          "ms": 666,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 104000,
+          "gain": 43000
+        },
+        {
+          "frame": 20,
+          "ms": 666,
+          "op": "effect",
+          "name": "pier.wav",
+          "handle": 62,
+          "pitch": 65536,
+          "gain": 28200
+        },
+        {
+          "frame": 26,
+          "ms": 866,
+          "op": "effect",
+          "name": "pier_floor.wav",
+          "handle": 63,
+          "pitch": 76500,
+          "gain": 34000
+        },
+        {
+          "frame": 29,
+          "ms": 966,
+          "op": "effect",
+          "name": "pier_floor.wav",
+          "handle": 64,
+          "pitch": 76500,
+          "gain": 34000
+        },
+        {
+          "frame": 33,
+          "ms": 1100,
+          "op": "effect",
+          "name": "pier_floor.wav",
+          "handle": 63,
+          "pitch": 56800,
+          "gain": 34000
+        },
+        {
+          "frame": 38,
+          "ms": 1266,
+          "op": "effect",
+          "name": "pier.wav",
+          "handle": 62,
+          "pitch": 65536,
+          "gain": 28200
+        },
+        {
+          "frame": 39,
+          "ms": 1300,
+          "op": "effect",
+          "name": "pier_floor.wav",
+          "handle": 64,
+          "pitch": 60400,
+          "gain": 34000
+        },
+        {
+          "frame": 44,
+          "ms": 1466,
+          "op": "effect",
+          "name": "pier_floor.wav",
+          "handle": 63,
+          "pitch": 64000,
+          "gain": 34000
+        },
+        {
+          "frame": 49,
+          "ms": 1633,
+          "op": "effect",
+          "name": "pier_floor.wav",
+          "handle": 64,
+          "pitch": 67600,
+          "gain": 34000
+        },
+        {
+          "frame": 55,
+          "ms": 1833,
+          "op": "effect",
+          "name": "pier.wav",
+          "handle": 62,
+          "pitch": 65536,
+          "gain": 28200
+        },
+        {
+          "frame": 55,
+          "ms": 1833,
+          "op": "effect",
+          "name": "pier_floor.wav",
+          "handle": 63,
+          "pitch": 71200,
+          "gain": 34000
+        },
+        {
+          "frame": 60,
+          "ms": 2000,
+          "op": "effect",
+          "name": "pier_floor.wav",
+          "handle": 64,
+          "pitch": 74800,
+          "gain": 34000
+        },
+        {
+          "frame": 65,
+          "ms": 2166,
+          "op": "effect",
+          "name": "pier_floor.wav",
+          "handle": 63,
+          "pitch": 56800,
+          "gain": 34000
+        },
+        {
+          "frame": 66,
+          "ms": 2200,
+          "op": "effect",
+          "name": "pier.wav",
+          "handle": 62,
+          "pitch": 65536,
+          "gain": 28200
+        },
+        {
+          "frame": 68,
+          "ms": 2266,
+          "op": "effect",
+          "name": "orbital.wav",
+          "handle": 65,
+          "pitch": 65536,
+          "gain": 41800
+        },
+        {
+          "frame": 69,
+          "ms": 2300,
+          "op": "effect",
+          "name": "pier_floor.wav",
+          "handle": 64,
+          "pitch": 60400,
+          "gain": 34000
+        },
+        {
+          "frame": 71,
+          "ms": 2366,
+          "op": "effect",
+          "name": "pier_floor.wav",
+          "handle": 66,
+          "pitch": 64000,
+          "gain": 34000
+        },
+        {
+          "frame": 74,
+          "ms": 2466,
+          "op": "effect",
+          "name": "pier_floor.wav",
+          "handle": 63,
+          "pitch": 67600,
+          "gain": 34000
+        },
+        {
+          "frame": 76,
+          "ms": 2533,
+          "op": "effect",
+          "name": "pier_floor.wav",
+          "handle": 67,
+          "pitch": 71200,
+          "gain": 34000
+        },
+        {
+          "frame": 79,
+          "ms": 2633,
+          "op": "effect",
+          "name": "pier_floor.wav",
+          "handle": 66,
+          "pitch": 74800,
+          "gain": 34000
+        },
+        {
+          "frame": 82,
+          "ms": 2733,
+          "op": "effect",
+          "name": "pier.wav",
+          "handle": 68,
+          "pitch": 65536,
+          "gain": 28200
+        },
+        {
+          "frame": 87,
+          "ms": 2900,
+          "op": "effect",
+          "name": "pier_floor.wav",
+          "handle": 67,
+          "pitch": 42200,
+          "gain": 34000
+        },
+        {
+          "frame": 92,
+          "ms": 3066,
+          "op": "effect",
+          "name": "rubble.wav",
+          "handle": 69,
+          "pitch": 73600,
+          "gain": 25000
+        }
+      ],
+      "hits": [
+        {
+          "frame": 33,
+          "score": 176
+        },
+        {
+          "frame": 39,
+          "score": 368
+        },
+        {
+          "frame": 44,
+          "score": 576
+        },
+        {
+          "frame": 49,
+          "score": 800
+        },
+        {
+          "frame": 55,
+          "score": 1040
+        },
+        {
+          "frame": 60,
+          "score": 1296
+        },
+        {
+          "frame": 65,
+          "score": 1568
+        },
+        {
+          "frame": 69,
+          "score": 1856
+        },
+        {
+          "frame": 71,
+          "score": 2160
+        },
+        {
+          "frame": 74,
+          "score": 2480
+        },
+        {
+          "frame": 76,
+          "score": 2816
+        },
+        {
+          "frame": 79,
+          "score": 3168
+        },
+        {
+          "frame": 87,
+          "score": 9332
+        }
+      ],
+      "predicted": [
+        34,
+        39,
+        44,
+        49,
+        55,
+        60,
+        65,
+        69,
+        72,
+        74,
+        76,
+        79,
+        87
+      ]
+    },
+    {
+      "hero": "ryo",
+      "name": "special",
+      "input": "L",
+      "duration": 99,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        54,
+        54,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "ms": 0,
+          "op": "effect",
+          "name": "burst.wav",
+          "handle": 60,
+          "pitch": 47800,
+          "gain": 43800
+        },
+        {
+          "frame": 18,
+          "ms": 600,
+          "op": "effect",
+          "name": "horizon.wav",
+          "handle": 61,
+          "pitch": 65536,
+          "gain": 39500
+        },
+        {
+          "frame": 19,
+          "ms": 633,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 63800,
+          "gain": 43000
+        },
+        {
+          "frame": 22,
+          "ms": 733,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 27,
+          "ms": 900,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 32,
+          "ms": 1066,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 37,
+          "ms": 1233,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 41,
+          "ms": 1366,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 46,
+          "ms": 1533,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 51,
+          "ms": 1700,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        }
+      ],
+      "hits": [
+        {
+          "frame": 19,
+          "score": 93
+        },
+        {
+          "frame": 22,
+          "score": 225
+        },
+        {
+          "frame": 27,
+          "score": 368
+        },
+        {
+          "frame": 32,
+          "score": 522
+        },
+        {
+          "frame": 37,
+          "score": 687
+        },
+        {
+          "frame": 41,
+          "score": 863
+        },
+        {
+          "frame": 46,
+          "score": 1050
+        },
+        {
+          "frame": 51,
+          "score": 1689
+        }
+      ],
+      "predicted": []
+    },
+    {
+      "hero": "rei",
+      "name": "special",
+      "input": "L",
+      "duration": 99,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        54,
+        54,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "ms": 0,
+          "op": "effect",
+          "name": "burst.wav",
+          "handle": 60,
+          "pitch": 65536,
+          "gain": 43800
+        },
+        {
+          "frame": 9,
+          "ms": 300,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 63800,
+          "gain": 43000
+        },
+        {
+          "frame": 13,
+          "ms": 433,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 65900,
+          "gain": 43000
+        },
+        {
+          "frame": 17,
+          "ms": 566,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 68000,
+          "gain": 43000
+        },
+        {
+          "frame": 23,
+          "ms": 766,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        }
+      ],
+      "hits": [
+        {
+          "frame": 9,
+          "score": 126
+        },
+        {
+          "frame": 13,
+          "score": 264
+        },
+        {
+          "frame": 17,
+          "score": 413
+        },
+        {
+          "frame": 23,
+          "score": 784
+        }
+      ],
+      "predicted": []
+    },
+    {
+      "hero": "saku",
+      "name": "special",
+      "input": "L",
+      "duration": 99,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        54,
+        54,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "ms": 0,
+          "op": "effect",
+          "name": "burst.wav",
+          "handle": 60,
+          "pitch": 78600,
+          "gain": 43800
+        },
+        {
+          "frame": 9,
+          "ms": 300,
+          "op": "effect",
+          "name": "cyclone.wav",
+          "handle": 61,
+          "pitch": 62200,
+          "gain": 42000
+        },
+        {
+          "frame": 9,
+          "ms": 300,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 63800,
+          "gain": 43000
+        },
+        {
+          "frame": 14,
+          "ms": 466,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 65900,
+          "gain": 43000
+        },
+        {
+          "frame": 20,
+          "ms": 666,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 68000,
+          "gain": 43000
+        },
+        {
+          "frame": 25,
+          "ms": 833,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 33,
+          "ms": 1100,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        }
+      ],
+      "hits": [
+        {
+          "frame": 9,
+          "score": 143
+        },
+        {
+          "frame": 14,
+          "score": 299
+        },
+        {
+          "frame": 20,
+          "score": 468
+        },
+        {
+          "frame": 25,
+          "score": 650
+        },
+        {
+          "frame": 33,
+          "score": 1085
+        }
+      ],
+      "predicted": []
+    },
+    {
+      "hero": "shion",
+      "name": "special",
+      "input": "L",
+      "duration": 99,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        54,
+        54,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "ms": 0,
+          "op": "effect",
+          "name": "burst.wav",
+          "handle": 61,
+          "pitch": 84700,
+          "gain": 43800
+        },
+        {
+          "frame": 10,
+          "ms": 333,
+          "op": "effect",
+          "name": "mooncut.wav",
+          "handle": 62,
+          "pitch": 63800,
+          "gain": 40400
+        },
+        {
+          "frame": 10,
+          "ms": 333,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 59,
+          "pitch": 63800,
+          "gain": 43000
+        },
+        {
+          "frame": 15,
+          "ms": 500,
+          "op": "effect",
+          "name": "mooncut.wav",
+          "handle": 62,
+          "pitch": 71480,
+          "gain": 40400
+        },
+        {
+          "frame": 15,
+          "ms": 500,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 59,
+          "pitch": 65900,
+          "gain": 43000
+        },
+        {
+          "frame": 20,
+          "ms": 666,
+          "op": "effect",
+          "name": "mooncut.wav",
+          "handle": 62,
+          "pitch": 79160,
+          "gain": 40400
+        },
+        {
+          "frame": 20,
+          "ms": 666,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 59,
+          "pitch": 68000,
+          "gain": 43000
+        },
+        {
+          "frame": 27,
+          "ms": 900,
+          "op": "effect",
+          "name": "shatter.wav",
+          "handle": 63,
+          "pitch": 54000,
+          "gain": 42000
+        },
+        {
+          "frame": 27,
+          "ms": 900,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 64,
+          "pitch": 64400,
+          "gain": 48000
+        }
+      ],
+      "hits": [
+        {
+          "frame": 10,
+          "score": 143
+        },
+        {
+          "frame": 15,
+          "score": 299
+        },
+        {
+          "frame": 20,
+          "score": 468
+        },
+        {
+          "frame": 27,
+          "score": 1154
+        }
+      ],
+      "predicted": []
+    },
+    {
+      "hero": "hina",
+      "name": "special",
+      "input": "L",
+      "duration": 99,
+      "before": [
+        54,
+        54,
+        54
+      ],
+      "spent": [
+        54,
+        54,
+        0
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "ms": 0,
+          "op": "effect",
+          "name": "burst.wav",
+          "handle": 60,
+          "pitch": 68700,
+          "gain": 43800
+        },
+        {
+          "frame": 9,
+          "ms": 300,
+          "op": "effect",
+          "name": "starlight.wav",
+          "handle": 61,
+          "pitch": 64000,
+          "gain": 37600
+        },
+        {
+          "frame": 9,
+          "ms": 300,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 94550,
+          "gain": 43000
+        },
+        {
+          "frame": 9,
+          "ms": 300,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 63800,
+          "gain": 43000
+        },
+        {
+          "frame": 12,
+          "ms": 400,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 95950,
+          "gain": 43000
+        },
+        {
+          "frame": 13,
+          "ms": 433,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 65900,
+          "gain": 43000
+        },
+        {
+          "frame": 15,
+          "ms": 500,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 97350,
+          "gain": 43000
+        },
+        {
+          "frame": 15,
+          "ms": 500,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 68000,
+          "gain": 43000
+        },
+        {
+          "frame": 18,
+          "ms": 600,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 98750,
+          "gain": 43000
+        },
+        {
+          "frame": 18,
+          "ms": 600,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 70100,
+          "gain": 43000
+        },
+        {
+          "frame": 21,
+          "ms": 700,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 100150,
+          "gain": 43000
+        },
+        {
+          "frame": 21,
+          "ms": 700,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 72200,
+          "gain": 43000
+        },
+        {
+          "frame": 24,
+          "ms": 800,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 101550,
+          "gain": 43000
+        },
+        {
+          "frame": 25,
+          "ms": 833,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 28,
+          "ms": 933,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 102950,
+          "gain": 43000
+        },
+        {
+          "frame": 28,
+          "ms": 933,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 31,
+          "ms": 1033,
+          "op": "effect",
+          "name": "starlight.wav",
+          "handle": 61,
+          "pitch": 72000,
+          "gain": 37600
+        },
+        {
+          "frame": 32,
+          "ms": 1066,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 104350,
+          "gain": 43000
+        },
+        {
+          "frame": 33,
+          "ms": 1100,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 37,
+          "ms": 1233,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 105750,
+          "gain": 43000
+        },
+        {
+          "frame": 37,
+          "ms": 1233,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 41,
+          "ms": 1366,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 107150,
+          "gain": 43000
+        },
+        {
+          "frame": 42,
+          "ms": 1400,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 45,
+          "ms": 1500,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 108550,
+          "gain": 43000
+        },
+        {
+          "frame": 46,
+          "ms": 1533,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 49,
+          "ms": 1633,
+          "op": "effect",
+          "name": "strike.wav",
+          "handle": 58,
+          "pitch": 109950,
+          "gain": 43000
+        },
+        {
+          "frame": 51,
+          "ms": 1700,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        },
+        {
+          "frame": 54,
+          "ms": 1800,
+          "op": "effect",
+          "name": "crush.wav",
+          "handle": 59,
+          "pitch": 64400,
+          "gain": 48000
+        }
+      ],
+      "hits": [
+        {
+          "frame": 9,
+          "score": 99
+        },
+        {
+          "frame": 13,
+          "score": 207
+        },
+        {
+          "frame": 15,
+          "score": 324
+        },
+        {
+          "frame": 18,
+          "score": 450
+        },
+        {
+          "frame": 21,
+          "score": 585
+        },
+        {
+          "frame": 25,
+          "score": 729
+        },
+        {
+          "frame": 28,
+          "score": 882
+        },
+        {
+          "frame": 33,
+          "score": 1044
+        },
+        {
+          "frame": 37,
+          "score": 1215
+        },
+        {
+          "frame": 42,
+          "score": 1395
+        },
+        {
+          "frame": 46,
+          "score": 1584
+        },
+        {
+          "frame": 51,
+          "score": 1782
+        },
+        {
+          "frame": 54,
+          "score": 2357
+        }
+      ],
+      "predicted": []
+    }
+  ],
+  "diagnostics": [
+    {
+      "hero": "ryo",
+      "variant": "default",
+      "frames": 189,
+      "presents": 174,
+      "peak": 5505024,
+      "effects": 4,
+      "trap": null
+    },
+    {
+      "hero": "rei",
+      "variant": "default",
+      "frames": 195,
+      "presents": 180,
+      "peak": 5505024,
+      "effects": 4,
+      "trap": null
+    },
+    {
+      "hero": "saku",
+      "variant": "default",
+      "frames": 194,
+      "presents": 179,
+      "peak": 5505024,
+      "effects": 4,
+      "trap": null
+    },
+    {
+      "hero": "shion",
+      "variant": "default",
+      "frames": 202,
+      "presents": 187,
+      "peak": 5505024,
+      "effects": 4,
+      "trap": null
+    },
+    {
+      "hero": "hina",
+      "variant": "default",
+      "frames": 205,
+      "presents": 190,
+      "peak": 5505024,
+      "effects": 4,
+      "trap": null
+    },
+    {
+      "hero": "ryo",
+      "variant": "default",
+      "frames": 164,
+      "presents": 149,
+      "peak": 5505024,
+      "effects": 4,
+      "trap": null
+    },
+    {
+      "hero": "rei",
+      "variant": "default",
+      "frames": 164,
+      "presents": 149,
+      "peak": 5505024,
+      "effects": 4,
+      "trap": null
+    },
+    {
+      "hero": "saku",
+      "variant": "default",
+      "frames": 164,
+      "presents": 149,
+      "peak": 5505024,
+      "effects": 4,
+      "trap": null
+    },
+    {
+      "hero": "shion",
+      "variant": "default",
+      "frames": 164,
+      "presents": 149,
+      "peak": 5505024,
+      "effects": 4,
+      "trap": null
+    },
+    {
+      "hero": "hina",
+      "variant": "default",
+      "frames": 164,
+      "presents": 149,
+      "peak": 5505024,
+      "effects": 4,
+      "trap": null
+    },
+    {
+      "hero": "ryo",
+      "variant": "settings",
+      "frames": 25,
+      "presents": 7,
+      "peak": 5505024,
+      "effects": 1,
+      "trap": null
+    },
+    {
+      "hero": "ryo",
+      "variant": "muted",
+      "frames": 189,
+      "presents": 174,
+      "peak": 5505024,
+      "effects": 4,
+      "trap": null
+    }
+  ],
+  "stills": [
+    {
+      "name": "ryo-pick.png",
+      "frame": 18,
+      "hash": "745ca8cbc8ff18a47cddbb0f48a24cf1c116c9f80949fae2fd8fb00f8dae2f0b"
+    },
+    {
+      "name": "ryo-full.png",
+      "frame": 52,
+      "hash": "a37e95f8f0a36321e642d86db95961231374cce46fb94a5de5d4ae3c2b4873c3"
+    },
+    {
+      "name": "ryo-zenith-000.png",
+      "frame": 59,
+      "relative": 0,
+      "videoFrame": 6,
+      "hash": "f77f1ef5a577a19b4219e0a2df0621b38309f165e152ee888487ed15f905637c"
+    },
+    {
+      "name": "ryo-zenith-003.png",
+      "frame": 62,
+      "relative": 3,
+      "videoFrame": 9,
+      "hash": "439df72668423fcc7134eacca686cd413a3a064efe98d92a6208e67f08b28a1f"
+    },
+    {
+      "name": "ryo-zenith-006.png",
+      "frame": 65,
+      "relative": 6,
+      "videoFrame": 12,
+      "hash": "ff608a8cd0d252fe8a2a147b240ad80494f30246bcbffe20570753c1ca4b3373"
+    },
+    {
+      "name": "ryo-zenith-009.png",
+      "frame": 68,
+      "relative": 9,
+      "videoFrame": 15,
+      "hash": "8dc9561b32da30bbb6dfc2a5ecc3d606036437c3e094da95f49c5d19fd58fb2e"
+    },
+    {
+      "name": "ryo-zenith-012.png",
+      "frame": 71,
+      "relative": 12,
+      "videoFrame": 18,
+      "hash": "ea7c517808be9350fd7aaecfdf2d674983a7c910120bd462d6a4317907e8d638"
+    },
+    {
+      "name": "ryo-zenith-015.png",
+      "frame": 74,
+      "relative": 15,
+      "videoFrame": 21,
+      "hash": "fb412d64e4de5240249a3bd8abba6933d50ae0a06948fa4429556f0e14339461"
+    },
+    {
+      "name": "ryo-zenith-018.png",
+      "frame": 77,
+      "relative": 18,
+      "videoFrame": 24,
+      "hash": "0bb6e3dfb94b9324fe68d76b0550803a33d36079c5ac958252637704dfa3fccf"
+    },
+    {
+      "name": "ryo-zenith-021.png",
+      "frame": 80,
+      "relative": 21,
+      "videoFrame": 27,
+      "hash": "969fe09088444714e0802dd4e2ab28c0787934277b7054b725673c8234030792"
+    },
+    {
+      "name": "ryo-zenith-024.png",
+      "frame": 83,
+      "relative": 24,
+      "videoFrame": 30,
+      "hash": "40a6c84a863ceac632f219179d9d913f417dc0f92c9517c38bab385b906d8d6e"
+    },
+    {
+      "name": "ryo-zenith-027.png",
+      "frame": 86,
+      "relative": 27,
+      "videoFrame": 33,
+      "hash": "6343055e88d228c6b4970a7caddf5bd00af56fdeea8c3d3bd413c793c3514e6f"
+    },
+    {
+      "name": "ryo-zenith-030.png",
+      "frame": 89,
+      "relative": 30,
+      "videoFrame": 36,
+      "hash": "cd52ae4e7338554d1341843a981f4541c24c4375529471cca940a9d320385666"
+    },
+    {
+      "name": "ryo-zenith-033.png",
+      "frame": 92,
+      "relative": 33,
+      "videoFrame": 39,
+      "hash": "0d2b7f40fe9349ac1d4e7d3149258f5ef29aa84d04c3011a88fb080450ac492f"
+    },
+    {
+      "name": "ryo-zenith-036.png",
+      "frame": 95,
+      "relative": 36,
+      "videoFrame": 42,
+      "hash": "5707780452d009d2536bc9806238301096844e262401ce6e9c876bf513d12ef8"
+    },
+    {
+      "name": "ryo-zenith-039.png",
+      "frame": 98,
+      "relative": 39,
+      "videoFrame": 45,
+      "hash": "acedff1f0a86e548ffa0f69233c25b2d70013dcef048824af464ab41ba377c29"
+    },
+    {
+      "name": "ryo-zenith-042.png",
+      "frame": 101,
+      "relative": 42,
+      "videoFrame": 48,
+      "hash": "a86e85b6de62012bf90aca9013777b88eed295f568d60a19275340f89ccb5482"
+    },
+    {
+      "name": "ryo-zenith-045.png",
+      "frame": 104,
+      "relative": 45,
+      "videoFrame": 51,
+      "hash": "cb066e44f5f3a5cb27ae7ae7fe239245dcf92005e266bcecacb37a052150421d"
+    },
+    {
+      "name": "ryo-zenith-048.png",
+      "frame": 107,
+      "relative": 48,
+      "videoFrame": 54,
+      "hash": "c7057615b4a797ce68cec48c152b534c497b4b157ac3ab1414d0ceba1bf515d4"
+    },
+    {
+      "name": "ryo-zenith-051.png",
+      "frame": 110,
+      "relative": 51,
+      "videoFrame": 57,
+      "hash": "9e4012e2058e65fe08fe65fba3b29e57a013595193eddf5512083afe99be2382"
+    },
+    {
+      "name": "ryo-zenith-054.png",
+      "frame": 113,
+      "relative": 54,
+      "videoFrame": 60,
+      "hash": "6e279058060c9c99f174046c5dcf02ca1d053d2478c52612dc1b9c151ffe5738"
+    },
+    {
+      "name": "ryo-zenith-057.png",
+      "frame": 116,
+      "relative": 57,
+      "videoFrame": 63,
+      "hash": "54c010d964adad9de6154fa06eda0bf1ef78caac5674a38b4fecbdc78c16d7c7"
+    },
+    {
+      "name": "ryo-zenith-060.png",
+      "frame": 119,
+      "relative": 60,
+      "videoFrame": 66,
+      "hash": "9b9558334899a5e6892e8bb339613fe3a53d3225268dddbbaed386a0fc4e3feb"
+    },
+    {
+      "name": "ryo-zenith-063.png",
+      "frame": 122,
+      "relative": 63,
+      "videoFrame": 69,
+      "hash": "956ef310977406de9ba642007a7cc57f6e3e7869b9fa6a3f8471f69cd00edfe6"
+    },
+    {
+      "name": "ryo-zenith-066.png",
+      "frame": 125,
+      "relative": 66,
+      "videoFrame": 72,
+      "hash": "5753f04e516a2713d32e821288210385ab7c86148ecbebf162088f5972f870fb"
+    },
+    {
+      "name": "ryo-zenith-069.png",
+      "frame": 128,
+      "relative": 69,
+      "videoFrame": 75,
+      "hash": "2dc279825eece30ca24d8340d09782b0e773e1a2d1544767fad12108db386991"
+    },
+    {
+      "name": "ryo-zenith-072.png",
+      "frame": 131,
+      "relative": 72,
+      "videoFrame": 78,
+      "hash": "94cacb7caffdf4b731dd345c1fcde170fa8b890d1d6f91b2e904e0f546649058"
+    },
+    {
+      "name": "ryo-zenith-075.png",
+      "frame": 134,
+      "relative": 75,
+      "videoFrame": 81,
+      "hash": "72be956454991c127734cfb1bf2175843318dd72e36c5d7c45008b6dec3e30ff"
+    },
+    {
+      "name": "ryo-zenith-078.png",
+      "frame": 137,
+      "relative": 78,
+      "videoFrame": 84,
+      "hash": "74190f6e5cb3b6aa6441f3b1a4fbd1f231ac8e873e43d7b79d056b8b6e16cd98"
+    },
+    {
+      "name": "ryo-zenith-081.png",
+      "frame": 140,
+      "relative": 81,
+      "videoFrame": 87,
+      "hash": "9adfb348828e5b76dfebe24268bdf74fd0ae6f977f272bf02d3ee27e2512aa9f"
+    },
+    {
+      "name": "ryo-zenith-084.png",
+      "frame": 143,
+      "relative": 84,
+      "videoFrame": 90,
+      "hash": "2bfc464b688036cff8336f85747b2b577bb9a3d278beaf0cd03752ffcdb5f8f0"
+    },
+    {
+      "name": "ryo-zenith-087.png",
+      "frame": 146,
+      "relative": 87,
+      "videoFrame": 93,
+      "hash": "201dc2d59b27902ceccc1a8c03eb0f7fe766182c73a4224df84da4a6795727a2"
+    },
+    {
+      "name": "ryo-zenith-090.png",
+      "frame": 149,
+      "relative": 90,
+      "videoFrame": 96,
+      "hash": "6e7bb5af73e45e2eafcd57004ad0a3f792b52e4e333340a1a76f38f4afb724ca"
+    },
+    {
+      "name": "ryo-zenith-093.png",
+      "frame": 152,
+      "relative": 93,
+      "videoFrame": 99,
+      "hash": "6814551b8bd3b654e213c12f63d4611c515f57b9934d9f30ee8cde163c57801f"
+    },
+    {
+      "name": "ryo-zenith-096.png",
+      "frame": 155,
+      "relative": 96,
+      "videoFrame": 102,
+      "hash": "5cb1a9211bf328357ea9895567dbeb67b421aba0f781633042f68cf82e5271f1"
+    },
+    {
+      "name": "ryo-zenith-099.png",
+      "frame": 158,
+      "relative": 99,
+      "videoFrame": 105,
+      "hash": "ebeb01704640cbefcb870daee92d767c26c67d1c91805a44179bb17e4a18088d"
+    },
+    {
+      "name": "ryo-zenith-102.png",
+      "frame": 161,
+      "relative": 102,
+      "videoFrame": 108,
+      "hash": "6d5edd1f8fd632cfd4af967667dece9ceca9188c58e6a0fd1a1691010e886eb8"
+    },
+    {
+      "name": "ryo-zenith-105.png",
+      "frame": 164,
+      "relative": 105,
+      "videoFrame": 111,
+      "hash": "f5af717d85bdea565a83e02d7ab32427d8be56b10cee3c28943e8d3a57f80acd"
+    },
+    {
+      "name": "ryo-zenith-108.png",
+      "frame": 167,
+      "relative": 108,
+      "videoFrame": 114,
+      "hash": "de0b7890fd2a27508766e96f65c2c3f9846664ed0eaea406f2ea91b159c9b6a1"
+    },
+    {
+      "name": "ryo-zenith-111.png",
+      "frame": 170,
+      "relative": 111,
+      "videoFrame": 117,
+      "hash": "1f1c5df3406c70b979acda10f8575ef5bde069ec5aaa573284d49aeabe10c6f2"
+    },
+    {
+      "name": "ryo-zenith-114.png",
+      "frame": 173,
+      "relative": 114,
+      "videoFrame": 120,
+      "hash": "cbf4c40cf83bdee849ff084da87a435ade92e963c59a9ae8cbde857f4513e09b"
+    },
+    {
+      "name": "ryo-zenith-117.png",
+      "frame": 176,
+      "relative": 117,
+      "videoFrame": 123,
+      "hash": "662036005be4fb7e5c9caeea8fb118478fe60d1e89a20ea734f3d8dd1e6013b3"
+    },
+    {
+      "name": "ryo-zenith-spent.png",
+      "frame": 188,
+      "hash": "f03b5426e82c1d7666183028ebdc136f0d2be94052461be587f867c88c7758eb"
+    },
+    {
+      "name": "rei-pick.png",
+      "frame": 18,
+      "hash": "d2ad971ccb367bdc1c2489704d44f47cdd036eb2a835933a222c83dbeb519112"
+    },
+    {
+      "name": "rei-full.png",
+      "frame": 52,
+      "hash": "402a6d31fb18a52bf2ed50b5f518754845d75d558b8fceb270f4487a488b3e32"
+    },
+    {
+      "name": "rei-zenith-000.png",
+      "frame": 59,
+      "relative": 0,
+      "videoFrame": 130,
+      "hash": "5ecbebb3cca0e6272a346ebf77fded35056261b09d2a722db321f432f8982122"
+    },
+    {
+      "name": "rei-zenith-003.png",
+      "frame": 62,
+      "relative": 3,
+      "videoFrame": 133,
+      "hash": "d0f18a7c109eafede55c94af3d01bb770d3d1c1c344f911bc2b813b9e77e8e7c"
+    },
+    {
+      "name": "rei-zenith-006.png",
+      "frame": 65,
+      "relative": 6,
+      "videoFrame": 136,
+      "hash": "58948c95ebb660819d3221d35c48481ab0bd9a2bf265701d03c65d41ba6063bf"
+    },
+    {
+      "name": "rei-zenith-009.png",
+      "frame": 68,
+      "relative": 9,
+      "videoFrame": 139,
+      "hash": "d133d1682a96e1205e20e8bfb178991cd30aca505a234366712234e26e04edfc"
+    },
+    {
+      "name": "rei-zenith-012.png",
+      "frame": 71,
+      "relative": 12,
+      "videoFrame": 142,
+      "hash": "c90bb35f86c9da54446d55bd86de65792ebb4774a8ab4b23ace02c7b89058ef0"
+    },
+    {
+      "name": "rei-zenith-015.png",
+      "frame": 74,
+      "relative": 15,
+      "videoFrame": 145,
+      "hash": "0670d40694823e81696f45a1afe275508bce2b60a590d0ccaabecf6ae5dbafd1"
+    },
+    {
+      "name": "rei-zenith-018.png",
+      "frame": 77,
+      "relative": 18,
+      "videoFrame": 148,
+      "hash": "b1e091252f91fdda1e4a391866f11497929421f4b5448629ec183e0974b15a12"
+    },
+    {
+      "name": "rei-zenith-021.png",
+      "frame": 80,
+      "relative": 21,
+      "videoFrame": 151,
+      "hash": "cc1da3d34bd0b61c31d654c99b6868589b1878402b946e69d43c15ce2570a53d"
+    },
+    {
+      "name": "rei-zenith-024.png",
+      "frame": 83,
+      "relative": 24,
+      "videoFrame": 154,
+      "hash": "fc436a11ab187b1ed27b0cdf19a21452ff37f80fa1b7065d099c542ac7cc34f4"
+    },
+    {
+      "name": "rei-zenith-027.png",
+      "frame": 86,
+      "relative": 27,
+      "videoFrame": 157,
+      "hash": "89ff6d6fd47f84e3f5f8d3e2751a1b0205050c9cb2486d98843f2243f3943541"
+    },
+    {
+      "name": "rei-zenith-030.png",
+      "frame": 89,
+      "relative": 30,
+      "videoFrame": 160,
+      "hash": "1186ec185c7edfae765e5ba22fbb5d28fccbd4a28caa170f72bb440c751cba2d"
+    },
+    {
+      "name": "rei-zenith-033.png",
+      "frame": 92,
+      "relative": 33,
+      "videoFrame": 163,
+      "hash": "c9c0ec44db1c5fdbaa50b42c43404a94ea58530e6bc603fd662eff429e8f1590"
+    },
+    {
+      "name": "rei-zenith-036.png",
+      "frame": 95,
+      "relative": 36,
+      "videoFrame": 166,
+      "hash": "3a691b81598e4be84a574729d286f8a0e20eeaa281061d5ba9ad03716642fee1"
+    },
+    {
+      "name": "rei-zenith-039.png",
+      "frame": 98,
+      "relative": 39,
+      "videoFrame": 169,
+      "hash": "5908a5420a030b66c755f5f351082a86e3f861179f76e5b0bb57f19bf98d4432"
+    },
+    {
+      "name": "rei-zenith-042.png",
+      "frame": 101,
+      "relative": 42,
+      "videoFrame": 172,
+      "hash": "85221f8ccefd47c96c1d5e6c4dda88ea0b7a0d51e5a4cdf042e1b781614dd415"
+    },
+    {
+      "name": "rei-zenith-045.png",
+      "frame": 104,
+      "relative": 45,
+      "videoFrame": 175,
+      "hash": "aa3f3620fa2d222de0c1c170391fd16d626d707544c386a12999c478348184bb"
+    },
+    {
+      "name": "rei-zenith-048.png",
+      "frame": 107,
+      "relative": 48,
+      "videoFrame": 178,
+      "hash": "231d4421e48bcd42ffe3addb3afbecc91a4feb1481eb689d10a0946f55557fbc"
+    },
+    {
+      "name": "rei-zenith-051.png",
+      "frame": 110,
+      "relative": 51,
+      "videoFrame": 181,
+      "hash": "0ecfbc9130ed8d9b80c340003a1e250d85b29384277782f60d75909dcce34e2a"
+    },
+    {
+      "name": "rei-zenith-054.png",
+      "frame": 113,
+      "relative": 54,
+      "videoFrame": 184,
+      "hash": "59698337d4c31b83a47fa8bb52f8cbb87f7e0895ef4a99c81c76d36d209c1189"
+    },
+    {
+      "name": "rei-zenith-055.png",
+      "frame": 114,
+      "relative": 55,
+      "videoFrame": 185,
+      "hash": "c51d792d4ccfe58b9c57926c76508a11d9938d44e2028a2a8784a20392ff78bf"
+    },
+    {
+      "name": "rei-zenith-057.png",
+      "frame": 116,
+      "relative": 57,
+      "videoFrame": 187,
+      "hash": "82219ef0f7b2c92ffa6482c3073df5df4e143c14b7620610c291d35b15bb6797"
+    },
+    {
+      "name": "rei-zenith-060.png",
+      "frame": 119,
+      "relative": 60,
+      "videoFrame": 190,
+      "hash": "0b081d18f904b4628300012ce397b3a42abec74f0002b397d24043de47478e62"
+    },
+    {
+      "name": "rei-zenith-063.png",
+      "frame": 122,
+      "relative": 63,
+      "videoFrame": 193,
+      "hash": "ae6a781015cb90c59679fb5d52da39075c4ef480218a651f2487f0735bf8f0e5"
+    },
+    {
+      "name": "rei-zenith-066.png",
+      "frame": 125,
+      "relative": 66,
+      "videoFrame": 196,
+      "hash": "c07c751853cb2f98fa4b2abe39acd3070c644c83bd9e041980a0dea9eb5c03d0"
+    },
+    {
+      "name": "rei-zenith-069.png",
+      "frame": 128,
+      "relative": 69,
+      "videoFrame": 199,
+      "hash": "f42c2522a17a2c52447acbc965de06d339a3ffbe567149daebea057751bc063c"
+    },
+    {
+      "name": "rei-zenith-072.png",
+      "frame": 131,
+      "relative": 72,
+      "videoFrame": 202,
+      "hash": "4e274db604bb70ea4f86d209c6452b3f09669fc2777731c731c17b6e58057a7b"
+    },
+    {
+      "name": "rei-zenith-075.png",
+      "frame": 134,
+      "relative": 75,
+      "videoFrame": 205,
+      "hash": "a0edeca40379ba675b34c1087c0d80c53cd9b6ec29d5b61de14c4a0e0c9d4194"
+    },
+    {
+      "name": "rei-zenith-078.png",
+      "frame": 137,
+      "relative": 78,
+      "videoFrame": 208,
+      "hash": "b0c0323eb94dc20cf288e320f4bf5312fb6c6e3ab865264aee43689fb56bd623"
+    },
+    {
+      "name": "rei-zenith-081.png",
+      "frame": 140,
+      "relative": 81,
+      "videoFrame": 211,
+      "hash": "d5cdb5ac9c58edf3fae7e34067ed4d563ad1c623710d1b579a66dde6d98e03ff"
+    },
+    {
+      "name": "rei-zenith-084.png",
+      "frame": 143,
+      "relative": 84,
+      "videoFrame": 214,
+      "hash": "ab1c243fed67a3a4d2eb013328d88c1bc1cc9aca0421a33b60f0f4030faca39c"
+    },
+    {
+      "name": "rei-zenith-087.png",
+      "frame": 146,
+      "relative": 87,
+      "videoFrame": 217,
+      "hash": "20cc73e866b4c41ff888019c6653c17b1691f022c1d5eca7afd5753ad88fb0d3"
+    },
+    {
+      "name": "rei-zenith-090.png",
+      "frame": 149,
+      "relative": 90,
+      "videoFrame": 220,
+      "hash": "ec024d8ca3a350064ce2b46cf19b3d6416db5e6f4ab525470daad27f1aeaf919"
+    },
+    {
+      "name": "rei-zenith-093.png",
+      "frame": 152,
+      "relative": 93,
+      "videoFrame": 223,
+      "hash": "729b523fff79c04f0e273f53de394ea0a31ed71986aff85b00071784a2e866fd"
+    },
+    {
+      "name": "rei-zenith-096.png",
+      "frame": 155,
+      "relative": 96,
+      "videoFrame": 226,
+      "hash": "06f01ec19958abb0bc91ced2a624463423795a16fc059fbd45dd5c4d6db41039"
+    },
+    {
+      "name": "rei-zenith-099.png",
+      "frame": 158,
+      "relative": 99,
+      "videoFrame": 229,
+      "hash": "951b889dae82befa61294abd28d4ccc94a121bee589084e4cc03a0c6438765fc"
+    },
+    {
+      "name": "rei-zenith-102.png",
+      "frame": 161,
+      "relative": 102,
+      "videoFrame": 232,
+      "hash": "baddb36c60cfbe10b04876d29b912c2d3824e1be971494a1dd34988568fb65f1"
+    },
+    {
+      "name": "rei-zenith-105.png",
+      "frame": 164,
+      "relative": 105,
+      "videoFrame": 235,
+      "hash": "c68128500f6d8ba6725cb54c2ec3ba10df55a2123d0bbdf22b5fadd2b962bf3e"
+    },
+    {
+      "name": "rei-zenith-108.png",
+      "frame": 167,
+      "relative": 108,
+      "videoFrame": 238,
+      "hash": "d2bda3c62e78fe42a797e6fbe769435a7d8707cc9154541285898a72e399696f"
+    },
+    {
+      "name": "rei-zenith-111.png",
+      "frame": 170,
+      "relative": 111,
+      "videoFrame": 241,
+      "hash": "4f8b4a660ffb1d12760abb7daada581b1315c11717dbf9b9f181fc6090912133"
+    },
+    {
+      "name": "rei-zenith-114.png",
+      "frame": 173,
+      "relative": 114,
+      "videoFrame": 244,
+      "hash": "71d302d9eb36c650f07e3e7efd83092298be5a762cc0c4464ee2ce1e3f2745ce"
+    },
+    {
+      "name": "rei-zenith-117.png",
+      "frame": 176,
+      "relative": 117,
+      "videoFrame": 247,
+      "hash": "346ab647f788a871eb1e5ffb6b811ce7d14de196e56ba2715c2845b93c2d61dc"
+    },
+    {
+      "name": "rei-zenith-120.png",
+      "frame": 179,
+      "relative": 120,
+      "videoFrame": 250,
+      "hash": "1e13f6b0366a5a35797a9e42392063e8de395689596027cac693fd1236fd45e5"
+    },
+    {
+      "name": "rei-zenith-123.png",
+      "frame": 182,
+      "relative": 123,
+      "videoFrame": 253,
+      "hash": "3a76d8ddd428f35ce90be15b0043a3e7559484c409bd444723e6ecf613009623"
+    },
+    {
+      "name": "rei-zenith-spent.png",
+      "frame": 194,
+      "hash": "ee648cfdefc2990ff06a5c567b85d816cb16e6ca9bf3f503a9f06ab12784197e"
+    },
+    {
+      "name": "saku-pick.png",
+      "frame": 18,
+      "hash": "2af9f55e93a915edb198ab60727a736a308f972b176d9c3fb07a28ac68c8f619"
+    },
+    {
+      "name": "saku-full.png",
+      "frame": 52,
+      "hash": "35fc95cb95a49d69331b0ae6149d0476a279264a79684fdf3709e82b7df7b624"
+    },
+    {
+      "name": "saku-zenith-000.png",
+      "frame": 59,
+      "relative": 0,
+      "videoFrame": 260,
+      "hash": "78338507c40d6682c94e3cf078f370cf8d75ae686d768066d2ef138926fd7f8d"
+    },
+    {
+      "name": "saku-zenith-003.png",
+      "frame": 62,
+      "relative": 3,
+      "videoFrame": 263,
+      "hash": "69e90435a34d46c5b8d1e522c27369e3e0e9fbfd3bcef12d3fde91e16f1133d4"
+    },
+    {
+      "name": "saku-zenith-006.png",
+      "frame": 65,
+      "relative": 6,
+      "videoFrame": 266,
+      "hash": "827b2c36205a6518386f533eb2058ee42d71c4ed17652c9ce423c229f9a7c92a"
+    },
+    {
+      "name": "saku-zenith-009.png",
+      "frame": 68,
+      "relative": 9,
+      "videoFrame": 269,
+      "hash": "337e23fd5cbb1f93b2161fae05a327b332834205cea8cfac8941e798440fbc6c"
+    },
+    {
+      "name": "saku-zenith-012.png",
+      "frame": 71,
+      "relative": 12,
+      "videoFrame": 272,
+      "hash": "a88db48ea9c409e8cc67b4194a35b0534a57e2130e9bd8fa9d9f4095dcddb3e4"
+    },
+    {
+      "name": "saku-zenith-015.png",
+      "frame": 74,
+      "relative": 15,
+      "videoFrame": 275,
+      "hash": "f715cd79014f6a58207238d9a66e6298155857bd6c22e098d91583e9c641405a"
+    },
+    {
+      "name": "saku-zenith-018.png",
+      "frame": 77,
+      "relative": 18,
+      "videoFrame": 278,
+      "hash": "eacf00a01383d5840530260a556091c7560e9c3820df0d8cf1d7c817ee653d66"
+    },
+    {
+      "name": "saku-zenith-021.png",
+      "frame": 80,
+      "relative": 21,
+      "videoFrame": 281,
+      "hash": "732adb6a8b35273eaca9fdc0dbd747022b7f0a8f165a61373af4f2ae9c5b3e4a"
+    },
+    {
+      "name": "saku-zenith-024.png",
+      "frame": 83,
+      "relative": 24,
+      "videoFrame": 284,
+      "hash": "68759efa554dd25977c5a12a74e4efdb6df74feae77cc799122a75878a3aaa15"
+    },
+    {
+      "name": "saku-zenith-027.png",
+      "frame": 86,
+      "relative": 27,
+      "videoFrame": 287,
+      "hash": "dd1badebd526e3067743107228f050e572407be225a7f8e014eed431fc1a99a8"
+    },
+    {
+      "name": "saku-zenith-029.png",
+      "frame": 88,
+      "relative": 29,
+      "videoFrame": 289,
+      "hash": "d923d5ec2a3060eadf3e397ffcb4faa3578041e1604737f465765d12349820ab"
+    },
+    {
+      "name": "saku-zenith-030.png",
+      "frame": 89,
+      "relative": 30,
+      "videoFrame": 290,
+      "hash": "bf9e1dc0dabae952c487d03eaec2277cbf3cb8c530a03459a59b4ba6f36cae92"
+    },
+    {
+      "name": "saku-zenith-033.png",
+      "frame": 92,
+      "relative": 33,
+      "videoFrame": 293,
+      "hash": "51ab564afcadc08ab8c68e9911a1f6024cae9bf2bb8d4455f5010e7c38ff528b"
+    },
+    {
+      "name": "saku-zenith-036.png",
+      "frame": 95,
+      "relative": 36,
+      "videoFrame": 296,
+      "hash": "8b6bbb464ccb0e9138c3b694b966713fbda4a29c7f48a110df1751b78d8bdb4d"
+    },
+    {
+      "name": "saku-zenith-039.png",
+      "frame": 98,
+      "relative": 39,
+      "videoFrame": 299,
+      "hash": "0a5daa49be93850b41d3bc65d16e9e57252912f5a2412187617cfa46995e5d9d"
+    },
+    {
+      "name": "saku-zenith-042.png",
+      "frame": 101,
+      "relative": 42,
+      "videoFrame": 302,
+      "hash": "95383fa6d37281bfa1ac2daa78e0c17e89f8cf745dd033ec2a348b46ef64f0f0"
+    },
+    {
+      "name": "saku-zenith-045.png",
+      "frame": 104,
+      "relative": 45,
+      "videoFrame": 305,
+      "hash": "b23fa46b247fa949c5d2c2a5035da37aa135e8758c13501689b5c28d3a6f8488"
+    },
+    {
+      "name": "saku-zenith-047.png",
+      "frame": 106,
+      "relative": 47,
+      "videoFrame": 307,
+      "hash": "b2f3c53db652e439d799e7bdf8781de333ac33024136966015155aab1efb7b92"
+    },
+    {
+      "name": "saku-zenith-048.png",
+      "frame": 107,
+      "relative": 48,
+      "videoFrame": 308,
+      "hash": "7c8e2dfe070ba8a388463a8826bc267a026e7d26921569c3e56cfbc5c359e92c"
+    },
+    {
+      "name": "saku-zenith-051.png",
+      "frame": 110,
+      "relative": 51,
+      "videoFrame": 311,
+      "hash": "e1012649390d6278f1594f4e876ee6f700a272ff3a44798560a901e30eca1291"
+    },
+    {
+      "name": "saku-zenith-054.png",
+      "frame": 113,
+      "relative": 54,
+      "videoFrame": 314,
+      "hash": "3a4d30c9c24d278e0de5d6d93ab6636dd1de1d2dc1433391fc7871ef769d8d43"
+    },
+    {
+      "name": "saku-zenith-057.png",
+      "frame": 116,
+      "relative": 57,
+      "videoFrame": 317,
+      "hash": "02b2e6726fff8ac73b9e495777baf66923b13b4b75ba3885a6fc52f963952c97"
+    },
+    {
+      "name": "saku-zenith-060.png",
+      "frame": 119,
+      "relative": 60,
+      "videoFrame": 320,
+      "hash": "7fb146fe1b80756d20dc8e54cd3f5fa226655610f5171429d61113335776c6cc"
+    },
+    {
+      "name": "saku-zenith-063.png",
+      "frame": 122,
+      "relative": 63,
+      "videoFrame": 323,
+      "hash": "3656c5691c168e583b0f242c38912a742e8cc9cbbb35d865a8ee181ca6c41dea"
+    },
+    {
+      "name": "saku-zenith-066.png",
+      "frame": 125,
+      "relative": 66,
+      "videoFrame": 326,
+      "hash": "4e19c3a71cf8a769fbeb48035ff785d2ff083bcff05980c2404330ea48d93246"
+    },
+    {
+      "name": "saku-zenith-069.png",
+      "frame": 128,
+      "relative": 69,
+      "videoFrame": 329,
+      "hash": "2e7419fef28f8e49ed335c6c171eaa54e58cb60b6539a61d2a5b3be3599a6446"
+    },
+    {
+      "name": "saku-zenith-072.png",
+      "frame": 131,
+      "relative": 72,
+      "videoFrame": 332,
+      "hash": "3f3195d62d975e5bd5d8a05b4094e80983aab8cec2441b7ae2a4de4c0b741fb8"
+    },
+    {
+      "name": "saku-zenith-075.png",
+      "frame": 134,
+      "relative": 75,
+      "videoFrame": 335,
+      "hash": "a7d378f1fc5affce6aa486360bd8fd1ae647bd26151762e8bc66774e11beef10"
+    },
+    {
+      "name": "saku-zenith-078.png",
+      "frame": 137,
+      "relative": 78,
+      "videoFrame": 338,
+      "hash": "9c66a940f3ea2367c823b63d7376d1c1068ce29aea3352d0b6beda403b7bb9cb"
+    },
+    {
+      "name": "saku-zenith-081.png",
+      "frame": 140,
+      "relative": 81,
+      "videoFrame": 341,
+      "hash": "2863fd901895d10ab34f5d6dcd7ad2a89815744ec73677e3db5bc613c0f54964"
+    },
+    {
+      "name": "saku-zenith-084.png",
+      "frame": 143,
+      "relative": 84,
+      "videoFrame": 344,
+      "hash": "a36927eb64a5b579a8e42e80af71d6529a99a6e987b1c614df188acdfa964f36"
+    },
+    {
+      "name": "saku-zenith-087.png",
+      "frame": 146,
+      "relative": 87,
+      "videoFrame": 347,
+      "hash": "ec2f67a6fa55684dbb0b01f9c21cdfe5284e3c99fc1f36589c041758d63a9cc8"
+    },
+    {
+      "name": "saku-zenith-090.png",
+      "frame": 149,
+      "relative": 90,
+      "videoFrame": 350,
+      "hash": "ea43c54bb89a2171035217fadf3bb6e4abf50e6ba1098b1a453a7184e41c95c2"
+    },
+    {
+      "name": "saku-zenith-093.png",
+      "frame": 152,
+      "relative": 93,
+      "videoFrame": 353,
+      "hash": "841e9acec205678c59f8d67b4a0f9d00bf3fabb803c402383bcd04b70c4a9dcf"
+    },
+    {
+      "name": "saku-zenith-096.png",
+      "frame": 155,
+      "relative": 96,
+      "videoFrame": 356,
+      "hash": "bc7c726d34601477f866695d41ae0c71b61624337614d4f366c76b41afc78a37"
+    },
+    {
+      "name": "saku-zenith-099.png",
+      "frame": 158,
+      "relative": 99,
+      "videoFrame": 359,
+      "hash": "cfeabf39ca98d7ea4258ab7170f09ccdaa9030df4b309926e262a49841ef0797"
+    },
+    {
+      "name": "saku-zenith-102.png",
+      "frame": 161,
+      "relative": 102,
+      "videoFrame": 362,
+      "hash": "ba3ec89af6fb02821c102479f5f274123bf40f6f80a28b573349f52dc834bb40"
+    },
+    {
+      "name": "saku-zenith-105.png",
+      "frame": 164,
+      "relative": 105,
+      "videoFrame": 365,
+      "hash": "99eafade0432d6d12e0b68441c430c81591fab664edd72139fea4f0a894d7cdd"
+    },
+    {
+      "name": "saku-zenith-108.png",
+      "frame": 167,
+      "relative": 108,
+      "videoFrame": 368,
+      "hash": "4e65cbece3abbbb97446d4c790aa5d6360b7bc8a6611346f3c99cdced19e206e"
+    },
+    {
+      "name": "saku-zenith-111.png",
+      "frame": 170,
+      "relative": 111,
+      "videoFrame": 371,
+      "hash": "61dbb7bd48609e5d3c9d60ed1503889b39ee39caeac5be230ad803f754b41036"
+    },
+    {
+      "name": "saku-zenith-114.png",
+      "frame": 173,
+      "relative": 114,
+      "videoFrame": 374,
+      "hash": "ca9f7dc24562e5d9e51dd4b6eb4713279eaf4c8176d37fd0d6076a57da0d0d97"
+    },
+    {
+      "name": "saku-zenith-117.png",
+      "frame": 176,
+      "relative": 117,
+      "videoFrame": 377,
+      "hash": "d259f6dc0e6fe80e651264b3ff0f14cad855fb2aaa5349f103aa4b87af11574b"
+    },
+    {
+      "name": "saku-zenith-120.png",
+      "frame": 179,
+      "relative": 120,
+      "videoFrame": 380,
+      "hash": "5a79a0e8dab6787bc4e255bd8528b5ad53242196c1388b91937b0825c4190bb9"
+    },
+    {
+      "name": "saku-zenith-122.png",
+      "frame": 181,
+      "relative": 122,
+      "videoFrame": 382,
+      "hash": "fe37873bdd01b7479a16d01b876171d2a5f65e15f83646718d47f0106b06c6ed"
+    },
+    {
+      "name": "saku-zenith-spent.png",
+      "frame": 193,
+      "hash": "fecd3e9b46077249f549885f8ee2734016d292d972648ab743c500cd9207a29b"
+    },
+    {
+      "name": "shion-pick.png",
+      "frame": 18,
+      "hash": "5c7f6d534942cd1c40267742c3723bd1b8b43aebad984f669901c2bc02d3f555"
+    },
+    {
+      "name": "shion-full.png",
+      "frame": 52,
+      "hash": "db8db0ba58866a6fbfee26491bce9ebc854fed107127c35769602693c2e67357"
+    },
+    {
+      "name": "shion-zenith-000.png",
+      "frame": 59,
+      "relative": 0,
+      "videoFrame": 389,
+      "hash": "bd0093a06fb500cebb4f42564d39efaa82195ce1d49b2a5640b752236d08734b"
+    },
+    {
+      "name": "shion-zenith-003.png",
+      "frame": 62,
+      "relative": 3,
+      "videoFrame": 392,
+      "hash": "b4cef420755b454a686aeab4e67cf111f307e8dfe736f74d32632bb7454e2561"
+    },
+    {
+      "name": "shion-zenith-006.png",
+      "frame": 65,
+      "relative": 6,
+      "videoFrame": 395,
+      "hash": "926bcfeb09cf35ec0b1d1c128178afffed72237aab5c9689a2b136f493f14262"
+    },
+    {
+      "name": "shion-zenith-009.png",
+      "frame": 68,
+      "relative": 9,
+      "videoFrame": 398,
+      "hash": "e8f34511ee21fb928a772bd97fe0aaf50edee52d64234585c1c9ab89fe041ba0"
+    },
+    {
+      "name": "shion-zenith-012.png",
+      "frame": 71,
+      "relative": 12,
+      "videoFrame": 401,
+      "hash": "c94e08891a993e1a7d0c876037b85f872e634fc857346a0a48a8a7af155c7f22"
+    },
+    {
+      "name": "shion-zenith-015.png",
+      "frame": 74,
+      "relative": 15,
+      "videoFrame": 404,
+      "hash": "e2386d8e079955ddce38ccf87d289cc4e25cddc84a1d86778905f3b9cf25a57b"
+    },
+    {
+      "name": "shion-zenith-018.png",
+      "frame": 77,
+      "relative": 18,
+      "videoFrame": 407,
+      "hash": "44275e89b493340aa1db9c351856e57f46dbe5f65d4b3bd91eb34d4a4fc1c2e5"
+    },
+    {
+      "name": "shion-zenith-021.png",
+      "frame": 80,
+      "relative": 21,
+      "videoFrame": 410,
+      "hash": "357b62747be3c3986ae0842940aafaacf4b311bc8604fada834117b9d6cd1cc0"
+    },
+    {
+      "name": "shion-zenith-023.png",
+      "frame": 82,
+      "relative": 23,
+      "videoFrame": 412,
+      "hash": "04976fde1f5357ae9834984c37d18c8a3689db632692cc7eace3032f73207be6"
+    },
+    {
+      "name": "shion-zenith-024.png",
+      "frame": 83,
+      "relative": 24,
+      "videoFrame": 413,
+      "hash": "7e0114f330eda9c8a0385676da195a746a0b9d929d65f1248e7b7c89a10f13a1"
+    },
+    {
+      "name": "shion-zenith-027.png",
+      "frame": 86,
+      "relative": 27,
+      "videoFrame": 416,
+      "hash": "8f1daa2c824d6a02a65ca0bbb985ec57798adbd89c570cd4fb98ab57ce762bb7"
+    },
+    {
+      "name": "shion-zenith-030.png",
+      "frame": 89,
+      "relative": 30,
+      "videoFrame": 419,
+      "hash": "5b3c2732971974ea64592485dffedcc3f7f1166d62c5e37af88ea365b5d899cb"
+    },
+    {
+      "name": "shion-zenith-031.png",
+      "frame": 90,
+      "relative": 31,
+      "videoFrame": 420,
+      "hash": "4a6689c306af54219e21117caa0556fd9fcd642cbc39cb2484bad8d3ba2fcc08"
+    },
+    {
+      "name": "shion-zenith-033.png",
+      "frame": 92,
+      "relative": 33,
+      "videoFrame": 422,
+      "hash": "fd6e7149458e791d4ce1523c97ae6fa1abf4bba88757935ea34e85b8c8cf9047"
+    },
+    {
+      "name": "shion-zenith-036.png",
+      "frame": 95,
+      "relative": 36,
+      "videoFrame": 425,
+      "hash": "84e19e4759c151e8c837f46c4a1a7780a3dba494484021aadd0614174d1be506"
+    },
+    {
+      "name": "shion-zenith-038.png",
+      "frame": 97,
+      "relative": 38,
+      "videoFrame": 427,
+      "hash": "3f599015d22a555066e45142b910d7b7123bff110ed9b6611bb0847ca09ad413"
+    },
+    {
+      "name": "shion-zenith-039.png",
+      "frame": 98,
+      "relative": 39,
+      "videoFrame": 428,
+      "hash": "80444a2ab5bf9605453a6a0a825535c42342d4297670a37c75d75f16ea7c935e"
+    },
+    {
+      "name": "shion-zenith-042.png",
+      "frame": 101,
+      "relative": 42,
+      "videoFrame": 431,
+      "hash": "673857fb7adb23daf749974c572941f0213f3cb7d31558ee80d0428783f252ab"
+    },
+    {
+      "name": "shion-zenith-045.png",
+      "frame": 104,
+      "relative": 45,
+      "videoFrame": 434,
+      "hash": "dcecdb7a1f5743090c5eae47a9a336c5a03cb0e05b48afb1b157036a09885b4a"
+    },
+    {
+      "name": "shion-zenith-048.png",
+      "frame": 107,
+      "relative": 48,
+      "videoFrame": 437,
+      "hash": "d3e51ed500185f68a14a62446c216ebc95f046c0c2fafbcbf6fd6d052be15096"
+    },
+    {
+      "name": "shion-zenith-051.png",
+      "frame": 110,
+      "relative": 51,
+      "videoFrame": 440,
+      "hash": "96f0ba68114c28f17db0bd6af6d4cb7bbeb79fe347db1face2eb2f026abbd5a0"
+    },
+    {
+      "name": "shion-zenith-054.png",
+      "frame": 113,
+      "relative": 54,
+      "videoFrame": 443,
+      "hash": "cb8499c53b4e23a46b240583501c9797a0d031db146410fa660e0a0894dfa0fb"
+    },
+    {
+      "name": "shion-zenith-057.png",
+      "frame": 116,
+      "relative": 57,
+      "videoFrame": 446,
+      "hash": "2d933f9ee771995d4dd552ad3ff17c2bd5d6792d7343c926d31cb2f32657fb66"
+    },
+    {
+      "name": "shion-zenith-060.png",
+      "frame": 119,
+      "relative": 60,
+      "videoFrame": 449,
+      "hash": "76ad324a594612d952a56516be1579a98f49a4d5dd1749958553e57d4c848f58"
+    },
+    {
+      "name": "shion-zenith-062.png",
+      "frame": 121,
+      "relative": 62,
+      "videoFrame": 451,
+      "hash": "d3f31a70aa683746fc93642cfa66635d9f1db1a8cb38a9bffa71ad26a97a0a4b"
+    },
+    {
+      "name": "shion-zenith-063.png",
+      "frame": 122,
+      "relative": 63,
+      "videoFrame": 452,
+      "hash": "5600a4b64869bf05c661331c2900d5f05d1292ca673c011758c270c8ead95097"
+    },
+    {
+      "name": "shion-zenith-066.png",
+      "frame": 125,
+      "relative": 66,
+      "videoFrame": 455,
+      "hash": "092ce38d21e5c8c84880246eb2a5b80168a648d3904aeaca2c771e3bc310bc9f"
+    },
+    {
+      "name": "shion-zenith-069.png",
+      "frame": 128,
+      "relative": 69,
+      "videoFrame": 458,
+      "hash": "33a72e9854701dd5e484600e15df77fe9b127e01d8498fad48ab1f79b92f7dad"
+    },
+    {
+      "name": "shion-zenith-072.png",
+      "frame": 131,
+      "relative": 72,
+      "videoFrame": 461,
+      "hash": "f0d702fc868aa392149c1d66739a90aa615019f55f761d7ab76bdfbce982ea64"
+    },
+    {
+      "name": "shion-zenith-075.png",
+      "frame": 134,
+      "relative": 75,
+      "videoFrame": 464,
+      "hash": "8a1728b049ef8793cd5136423a5516fbab0bfe3d93eb2632f6d73872e95433c2"
+    },
+    {
+      "name": "shion-zenith-078.png",
+      "frame": 137,
+      "relative": 78,
+      "videoFrame": 467,
+      "hash": "c7be8f0befbb1b7d31571c43e84f35bd20d90b1cdb7e53533e009f40da6ee8fb"
+    },
+    {
+      "name": "shion-zenith-081.png",
+      "frame": 140,
+      "relative": 81,
+      "videoFrame": 470,
+      "hash": "bea63bd9d69abddb4f09de8d7d2111b7b1f6a3b3f590f6c228033c254c6bede1"
+    },
+    {
+      "name": "shion-zenith-083.png",
+      "frame": 142,
+      "relative": 83,
+      "videoFrame": 472,
+      "hash": "a32d541eb3b89dc90a5b828bca67ce8f7d0a3533c1b7c1f6eba1b7a041f89c6a"
+    },
+    {
+      "name": "shion-zenith-084.png",
+      "frame": 143,
+      "relative": 84,
+      "videoFrame": 473,
+      "hash": "405d59580947f7952a0f971daabdd3c7b0b1a7d592ecbd5f7b4af59d1517010e"
+    },
+    {
+      "name": "shion-zenith-087.png",
+      "frame": 146,
+      "relative": 87,
+      "videoFrame": 476,
+      "hash": "b9e394f6d8938306106314d4f8022c3f8e9aeef58c62dae5ef2c3badcff89bdb"
+    },
+    {
+      "name": "shion-zenith-090.png",
+      "frame": 149,
+      "relative": 90,
+      "videoFrame": 479,
+      "hash": "0625cf1b24b4b6c22d86d620c6f5557a356f918cfa00e1876322d7dce5137b76"
+    },
+    {
+      "name": "shion-zenith-093.png",
+      "frame": 152,
+      "relative": 93,
+      "videoFrame": 482,
+      "hash": "619628f2ab7e31cf31cbae51c10eb0295789df0d371eba0d661d60130b0d6c20"
+    },
+    {
+      "name": "shion-zenith-096.png",
+      "frame": 155,
+      "relative": 96,
+      "videoFrame": 485,
+      "hash": "e56eefdb0d2fe287c1b17c672ac927803107dbb181e6392d820afd79e3ee77ca"
+    },
+    {
+      "name": "shion-zenith-099.png",
+      "frame": 158,
+      "relative": 99,
+      "videoFrame": 488,
+      "hash": "4d6813759ae58a4dbf4b9c236dcaf1a80c45e5d1a013a39b89a196c03afbbc21"
+    },
+    {
+      "name": "shion-zenith-102.png",
+      "frame": 161,
+      "relative": 102,
+      "videoFrame": 491,
+      "hash": "7e77af6f6f75ef0bf9cc34ed93e24818d80e7bb9fbec2eb089d3a8a5b08a5ec6"
+    },
+    {
+      "name": "shion-zenith-105.png",
+      "frame": 164,
+      "relative": 105,
+      "videoFrame": 494,
+      "hash": "4545d7756108ab4722bfbed9e3471aeef4eab998c4ca9b3aebf131eea16480b3"
+    },
+    {
+      "name": "shion-zenith-108.png",
+      "frame": 167,
+      "relative": 108,
+      "videoFrame": 497,
+      "hash": "4d9b1c89eb14a95746abcde7e8f4b2f0a58d24fff5c75cd44433be57a34bfef0"
+    },
+    {
+      "name": "shion-zenith-111.png",
+      "frame": 170,
+      "relative": 111,
+      "videoFrame": 500,
+      "hash": "a30b38b5cdfb0bed8032cb9195c011d68c2d92e0b65e914d8905bb21ccd0e7ca"
+    },
+    {
+      "name": "shion-zenith-114.png",
+      "frame": 173,
+      "relative": 114,
+      "videoFrame": 503,
+      "hash": "c64123104bc2aa7feb3de28f842d959cd4b976cb628ee025370cb1cf5d41b5a4"
+    },
+    {
+      "name": "shion-zenith-117.png",
+      "frame": 176,
+      "relative": 117,
+      "videoFrame": 506,
+      "hash": "b7be42fde901f5f469634739fbdf0f515b592626fac2780d2a96c47e032dc948"
+    },
+    {
+      "name": "shion-zenith-120.png",
+      "frame": 179,
+      "relative": 120,
+      "videoFrame": 509,
+      "hash": "b883aedb7daafdf1294be6297f22342dde7727e544710cdc753680a4d3f1a760"
+    },
+    {
+      "name": "shion-zenith-123.png",
+      "frame": 182,
+      "relative": 123,
+      "videoFrame": 512,
+      "hash": "bd79895d59de1eb7117a021633162b09df3a35e2d9be502e4927eb37ad3204b5"
+    },
+    {
+      "name": "shion-zenith-126.png",
+      "frame": 185,
+      "relative": 126,
+      "videoFrame": 515,
+      "hash": "bfc21f7fc1c727ec3549363480d2cbf10d1a6c470843837deee3fffea0b9937f"
+    },
+    {
+      "name": "shion-zenith-129.png",
+      "frame": 188,
+      "relative": 129,
+      "videoFrame": 518,
+      "hash": "c7cac518111a5e2b933d502ec53781c8562935253b10fdf0934b1ad82ceeeecd"
+    },
+    {
+      "name": "shion-zenith-130.png",
+      "frame": 189,
+      "relative": 130,
+      "videoFrame": 519,
+      "hash": "2849f2723a9f16e30b3f94c5d68889b4e47b546a3c07ef9807da3cc53965437c"
+    },
+    {
+      "name": "shion-zenith-spent.png",
+      "frame": 201,
+      "hash": "b7ccfb12dbf7cc3cad617a71f0bd348cf68d628e4513f0250a903639c073b532"
+    },
+    {
+      "name": "hina-pick.png",
+      "frame": 18,
+      "hash": "b85ca9e783f47e23114f1b94b708d1243c5e3e3a6a1a5c19ded740eabb6ee688"
+    },
+    {
+      "name": "hina-full.png",
+      "frame": 52,
+      "hash": "8d6f71f383065a0d945bd39c2fc88ee5c3b13439f4e4706fb8adeb563bdf0049"
+    },
+    {
+      "name": "hina-zenith-000.png",
+      "frame": 59,
+      "relative": 0,
+      "videoFrame": 526,
+      "hash": "89f88439fb458faa670b96ac89330e971041ee7de65ac04e40664f2812cd96fb"
+    },
+    {
+      "name": "hina-zenith-003.png",
+      "frame": 62,
+      "relative": 3,
+      "videoFrame": 529,
+      "hash": "f8fb029ef8409597ecc16438712cd7f43380c19ae31604a52fcdc26f5ded9739"
+    },
+    {
+      "name": "hina-zenith-006.png",
+      "frame": 65,
+      "relative": 6,
+      "videoFrame": 532,
+      "hash": "93196143887221ec265412fcb3f93939eaa622f3a9bdd8764ec2261044cc47d2"
+    },
+    {
+      "name": "hina-zenith-009.png",
+      "frame": 68,
+      "relative": 9,
+      "videoFrame": 535,
+      "hash": "a139c8950a46d1d12076139f119c0e661a23aae521a966819bfebfe0b39e15ca"
+    },
+    {
+      "name": "hina-zenith-012.png",
+      "frame": 71,
+      "relative": 12,
+      "videoFrame": 538,
+      "hash": "77e5b6a54a69a0cff7075f58de7bf442a8f2b33eefeafff2e364f45ed2d593c2"
+    },
+    {
+      "name": "hina-zenith-015.png",
+      "frame": 74,
+      "relative": 15,
+      "videoFrame": 541,
+      "hash": "973312faa5397e11e2e108a1178a19d1d247af90910eaf73fe9b8d68a3bbecf8"
+    },
+    {
+      "name": "hina-zenith-018.png",
+      "frame": 77,
+      "relative": 18,
+      "videoFrame": 544,
+      "hash": "e5076ca52a0128517a2ca264e5e15e165cc7f0dde9603a1a7fa62629fafa470a"
+    },
+    {
+      "name": "hina-zenith-021.png",
+      "frame": 80,
+      "relative": 21,
+      "videoFrame": 547,
+      "hash": "7d8ea668ca5499f51916edd2791fb9cbb2e754015eba62eec87aae7d9cd4d341"
+    },
+    {
+      "name": "hina-zenith-024.png",
+      "frame": 83,
+      "relative": 24,
+      "videoFrame": 550,
+      "hash": "dd8a033d810c1ee557e21913b053987e88916c67612ceeeb2f98979a0b7eb737"
+    },
+    {
+      "name": "hina-zenith-027.png",
+      "frame": 86,
+      "relative": 27,
+      "videoFrame": 553,
+      "hash": "aad2932e02735b7abda624069529cf2eee04fad470fd0c6bff334627fbf3152a"
+    },
+    {
+      "name": "hina-zenith-030.png",
+      "frame": 89,
+      "relative": 30,
+      "videoFrame": 556,
+      "hash": "ffca4e67dc58f61188b243e304e7e9f8e9c2ba1cc544968a45bfc57a8b6b7906"
+    },
+    {
+      "name": "hina-zenith-033.png",
+      "frame": 92,
+      "relative": 33,
+      "videoFrame": 559,
+      "hash": "6cbec256571f4971bbd40dd6d73715d2798252b2813436da54ed19b134d0a783"
+    },
+    {
+      "name": "hina-zenith-036.png",
+      "frame": 95,
+      "relative": 36,
+      "videoFrame": 562,
+      "hash": "9ddf2ac18b98fe4124f54b1ab8623d7c42f881946688409511557782ce47a861"
+    },
+    {
+      "name": "hina-zenith-039.png",
+      "frame": 98,
+      "relative": 39,
+      "videoFrame": 565,
+      "hash": "85a90e47696a34f1f06d2c150870b4968d6bcbd054418535034aaa721137fcb3"
+    },
+    {
+      "name": "hina-zenith-042.png",
+      "frame": 101,
+      "relative": 42,
+      "videoFrame": 568,
+      "hash": "9d3a14c9e6b3d591907f4e0440da915ccf8a8ee7553ee49a524ea59f272aae14"
+    },
+    {
+      "name": "hina-zenith-044.png",
+      "frame": 103,
+      "relative": 44,
+      "videoFrame": 570,
+      "hash": "baa5303d1fcfc12dffbaf996d9a3ca9aa7ff1519b92f6a5b284b5b93e1fae1e0"
+    },
+    {
+      "name": "hina-zenith-045.png",
+      "frame": 104,
+      "relative": 45,
+      "videoFrame": 571,
+      "hash": "cef9352f526be34cf2651de6bfaa37dee2d6b4ddc02207f441592ab0b867f0b3"
+    },
+    {
+      "name": "hina-zenith-048.png",
+      "frame": 107,
+      "relative": 48,
+      "videoFrame": 574,
+      "hash": "e58b1cc3696709ffd9e697e98a34f236f9392d802424e57ed227feb971049087"
+    },
+    {
+      "name": "hina-zenith-049.png",
+      "frame": 108,
+      "relative": 49,
+      "videoFrame": 575,
+      "hash": "2d578a35eb2449aef6bfd5e6fc753d148b54276e94d79804d6fcbecd0673a981"
+    },
+    {
+      "name": "hina-zenith-051.png",
+      "frame": 110,
+      "relative": 51,
+      "videoFrame": 577,
+      "hash": "9f08047c115ccc3107ebb4a4b4302f8159e2402c963c48acf03745e0d739baff"
+    },
+    {
+      "name": "hina-zenith-054.png",
+      "frame": 113,
+      "relative": 54,
+      "videoFrame": 580,
+      "hash": "ef79fabbac47a77474b02775dce435b17bfe52ad652879ebd4e88bf3e32e9a11"
+    },
+    {
+      "name": "hina-zenith-055.png",
+      "frame": 114,
+      "relative": 55,
+      "videoFrame": 581,
+      "hash": "b2bded929a1cb1d1abec2ad8f558b9b16b798b1b15f93496908240420e868a2d"
+    },
+    {
+      "name": "hina-zenith-057.png",
+      "frame": 116,
+      "relative": 57,
+      "videoFrame": 583,
+      "hash": "95183535a13999e995072c3b7d8213721b32accd7a01bf96443333e94b9e9ed7"
+    },
+    {
+      "name": "hina-zenith-060.png",
+      "frame": 119,
+      "relative": 60,
+      "videoFrame": 586,
+      "hash": "cf4b9f6c0e51ab8f930595621deb109c3aeb84aaa7ec7a54605b4647235cba24"
+    },
+    {
+      "name": "hina-zenith-063.png",
+      "frame": 122,
+      "relative": 63,
+      "videoFrame": 589,
+      "hash": "2d402c63a924824fc4fe9e08d66ae7220fa1aad116e0f814a8ef29c053ea9ddb"
+    },
+    {
+      "name": "hina-zenith-065.png",
+      "frame": 124,
+      "relative": 65,
+      "videoFrame": 591,
+      "hash": "aec9c0d066750cac2935597c83831c3cc1643658470f5f98586c2ef5bba62109"
+    },
+    {
+      "name": "hina-zenith-066.png",
+      "frame": 125,
+      "relative": 66,
+      "videoFrame": 592,
+      "hash": "6b08369248d6cf0dee5f1c9afc80e2b9cdb081b397f2209f1115f48062f1771a"
+    },
+    {
+      "name": "hina-zenith-069.png",
+      "frame": 128,
+      "relative": 69,
+      "videoFrame": 595,
+      "hash": "bd8f9c2fd76f3c17a629b7c47edc8027f0d39df70abc2cedf325a0464b519e8b"
+    },
+    {
+      "name": "hina-zenith-071.png",
+      "frame": 130,
+      "relative": 71,
+      "videoFrame": 597,
+      "hash": "12f0d0881efcee6f1c1ffd4dbc5a794bfbeeaf8bd69288b9d9cbbedd0493723d"
+    },
+    {
+      "name": "hina-zenith-072.png",
+      "frame": 131,
+      "relative": 72,
+      "videoFrame": 598,
+      "hash": "de9f22486b18573dd6a2a06d5b242b703fd5a4aae09e7ccd2555a6083a5bc2ad"
+    },
+    {
+      "name": "hina-zenith-074.png",
+      "frame": 133,
+      "relative": 74,
+      "videoFrame": 600,
+      "hash": "c14d39aae7a838c5adb276beb49dbcd8b48219971ed6b9839c7fa8c293116195"
+    },
+    {
+      "name": "hina-zenith-075.png",
+      "frame": 134,
+      "relative": 75,
+      "videoFrame": 601,
+      "hash": "b7e4028b4e8754389669237611df50ab0c61c2ec8b38603d61622731048ebf2c"
+    },
+    {
+      "name": "hina-zenith-076.png",
+      "frame": 135,
+      "relative": 76,
+      "videoFrame": 602,
+      "hash": "aa0bec9eaaebf53ed56d703d09b8f2f83e4f1e84f82d7f6ffe2fc298822a5ac0"
+    },
+    {
+      "name": "hina-zenith-078.png",
+      "frame": 137,
+      "relative": 78,
+      "videoFrame": 604,
+      "hash": "861bed8d810c660f06a2f262cd20c22d0a30e982fe3e60d07066d11d58bae80d"
+    },
+    {
+      "name": "hina-zenith-079.png",
+      "frame": 138,
+      "relative": 79,
+      "videoFrame": 605,
+      "hash": "fcae0cefd8223e9853ceb5ac9c05b9baae3e8152e4c800e90049f87ff4d389ae"
+    },
+    {
+      "name": "hina-zenith-081.png",
+      "frame": 140,
+      "relative": 81,
+      "videoFrame": 607,
+      "hash": "6dda87c5fb060b7de3e004a661323dc51871b0273c1bf8f7aaaa382ed652b6b4"
+    },
+    {
+      "name": "hina-zenith-084.png",
+      "frame": 143,
+      "relative": 84,
+      "videoFrame": 610,
+      "hash": "9ad34e691d328939e5369470b0718dd3fbd3487e6eaa5f6841c9b709be6fe480"
+    },
+    {
+      "name": "hina-zenith-087.png",
+      "frame": 146,
+      "relative": 87,
+      "videoFrame": 613,
+      "hash": "6648f63182146dee4918851e55bd8fb7aa28692edde0b27af85dac21af881aac"
+    },
+    {
+      "name": "hina-zenith-090.png",
+      "frame": 149,
+      "relative": 90,
+      "videoFrame": 616,
+      "hash": "29f8d14f983047fec8f0608e706e908c6823c5c3e7b1bee72bc0061e56bfeb71"
+    },
+    {
+      "name": "hina-zenith-093.png",
+      "frame": 152,
+      "relative": 93,
+      "videoFrame": 619,
+      "hash": "b525e3e38b9aeaa91446597554f24e74817694f1296a7fe7f614e45c00af6681"
+    },
+    {
+      "name": "hina-zenith-096.png",
+      "frame": 155,
+      "relative": 96,
+      "videoFrame": 622,
+      "hash": "87a845630e87b309f4d711fa91f8786823487b5ba26839cbd41b1e510d355adc"
+    },
+    {
+      "name": "hina-zenith-099.png",
+      "frame": 158,
+      "relative": 99,
+      "videoFrame": 625,
+      "hash": "bfaa5c20f4d51b69b96ddf332c15a2c71f3f3e944512c123f5278fa7742366f2"
+    },
+    {
+      "name": "hina-zenith-102.png",
+      "frame": 161,
+      "relative": 102,
+      "videoFrame": 628,
+      "hash": "ec0f314a42c8729b3cc0eff9a5ebbf5c48feb7ae09adb67750c63374c9db1d4d"
+    },
+    {
+      "name": "hina-zenith-105.png",
+      "frame": 164,
+      "relative": 105,
+      "videoFrame": 631,
+      "hash": "8bfeb48bca5067a35f0ec17bb2376214640680de0cd1963ac58ceb5a53ef6517"
+    },
+    {
+      "name": "hina-zenith-108.png",
+      "frame": 167,
+      "relative": 108,
+      "videoFrame": 634,
+      "hash": "522c999959a06d8634750230f16adb8ee1e87b519131f7de20008936ef4364e7"
+    },
+    {
+      "name": "hina-zenith-111.png",
+      "frame": 170,
+      "relative": 111,
+      "videoFrame": 637,
+      "hash": "c93dd0193b832a67e6fed5b3efe957fa14fc9bf99b379af8405b13a295ab8be5"
+    },
+    {
+      "name": "hina-zenith-114.png",
+      "frame": 173,
+      "relative": 114,
+      "videoFrame": 640,
+      "hash": "7ad381cce84e3baec6290c90df149b8952d84f9c1dfcc52cf0cf11464d4305ba"
+    },
+    {
+      "name": "hina-zenith-117.png",
+      "frame": 176,
+      "relative": 117,
+      "videoFrame": 643,
+      "hash": "e1b54e779fc39b1cba95327179512ddc067204d4933d7d89dc2a7224972a5870"
+    },
+    {
+      "name": "hina-zenith-120.png",
+      "frame": 179,
+      "relative": 120,
+      "videoFrame": 646,
+      "hash": "9547551c9bb6849a170c4f5ec88780c40f083ad5f69776f860101a17d09bafe7"
+    },
+    {
+      "name": "hina-zenith-123.png",
+      "frame": 182,
+      "relative": 123,
+      "videoFrame": 649,
+      "hash": "2de046db86ff137a158a201185d539d85adf60018d793bf0070f6020c85e8f55"
+    },
+    {
+      "name": "hina-zenith-126.png",
+      "frame": 185,
+      "relative": 126,
+      "videoFrame": 652,
+      "hash": "a65c4debbb203a5e3a15cd7581aa1694b9ae1415b9c23675f58148985131a7bc"
+    },
+    {
+      "name": "hina-zenith-129.png",
+      "frame": 188,
+      "relative": 129,
+      "videoFrame": 655,
+      "hash": "7ca9a750ddc502b92417765db8627cbb5526a67395104dcc17204974492324c7"
+    },
+    {
+      "name": "hina-zenith-132.png",
+      "frame": 191,
+      "relative": 132,
+      "videoFrame": 658,
+      "hash": "86e28ef40a426dbaef55780edfda1ad5478e4d183e35543761a5c5f0cedf1d9b"
+    },
+    {
+      "name": "hina-zenith-133.png",
+      "frame": 192,
+      "relative": 133,
+      "videoFrame": 659,
+      "hash": "a39702a590892c3a36b4556de366d01f5f4809e10a52448d62c38e0401e19fef"
+    },
+    {
+      "name": "hina-zenith-spent.png",
+      "frame": 204,
+      "hash": "b2fc76d6b364ee4712084bfef6dd6c6a4b042e57e370453b9fe2fb8699172ae1"
+    },
+    {
+      "name": "ryo-pick.png",
+      "frame": 18,
+      "hash": "745ca8cbc8ff18a47cddbb0f48a24cf1c116c9f80949fae2fd8fb00f8dae2f0b"
+    },
+    {
+      "name": "ryo-full.png",
+      "frame": 52,
+      "hash": "a37e95f8f0a36321e642d86db95961231374cce46fb94a5de5d4ae3c2b4873c3"
+    },
+    {
+      "name": "ryo-special-000.png",
+      "frame": 53,
+      "relative": 0,
+      "hash": "8ce605d162095947597a92aef69162241db41cfdec0f5d06adf517fdfa99e45c"
+    },
+    {
+      "name": "ryo-special-003.png",
+      "frame": 56,
+      "relative": 3,
+      "hash": "7240447c9bb2f2075a22ae3bbc354fba7c0b092fe0e48be01ded56488dd969fc"
+    },
+    {
+      "name": "ryo-special-006.png",
+      "frame": 59,
+      "relative": 6,
+      "hash": "7240447c9bb2f2075a22ae3bbc354fba7c0b092fe0e48be01ded56488dd969fc"
+    },
+    {
+      "name": "ryo-special-009.png",
+      "frame": 62,
+      "relative": 9,
+      "hash": "e107ae7b4beacf25fdedad7e00f2fc8d9a9606c710e3b98099a539217fcb0a6a"
+    },
+    {
+      "name": "ryo-special-012.png",
+      "frame": 65,
+      "relative": 12,
+      "hash": "9e4aa689ba770ce0113eaf18047cc5234e5766ccf9ad3377b95afd38f693da24"
+    },
+    {
+      "name": "ryo-special-015.png",
+      "frame": 68,
+      "relative": 15,
+      "hash": "72999d082cec52dded1c50f0cc7e137bf8d5315dd996694f1ebbb92a70013a2c"
+    },
+    {
+      "name": "ryo-special-018.png",
+      "frame": 71,
+      "relative": 18,
+      "hash": "f336ab9ebce950cab497e4e988658d688d39266f74529c518fba03c938350552"
+    },
+    {
+      "name": "ryo-special-019.png",
+      "frame": 72,
+      "relative": 19,
+      "hash": "80c3619975e80a65dfa86af0c9c485381d734868f851f662d963e6e53d154e87"
+    },
+    {
+      "name": "ryo-special-021.png",
+      "frame": 74,
+      "relative": 21,
+      "hash": "0b289f425dfa749074b900c3264307046bfb3fd6177b85fc970db94c60555eae"
+    },
+    {
+      "name": "ryo-special-022.png",
+      "frame": 75,
+      "relative": 22,
+      "hash": "26f3749a1abbfefa2ac527f8cbd3e14540286c21bc234fdcd70c79c5bee45a67"
+    },
+    {
+      "name": "ryo-special-024.png",
+      "frame": 77,
+      "relative": 24,
+      "hash": "c2865352df00288a036d4acdaac85cae2ef509d6e6be52c4d0e89ee05ebe360a"
+    },
+    {
+      "name": "ryo-special-027.png",
+      "frame": 80,
+      "relative": 27,
+      "hash": "09fb7e7f85877bf363c69fa46249db78d802d25010469ad1164fc9563faa307e"
+    },
+    {
+      "name": "ryo-special-030.png",
+      "frame": 83,
+      "relative": 30,
+      "hash": "519bcc85211ac7c5425501124e8724af58bc522f2548c287dc162cceefd7ac1c"
+    },
+    {
+      "name": "ryo-special-032.png",
+      "frame": 85,
+      "relative": 32,
+      "hash": "f10bb5707d015e95332f4a082ce3d6f4f2e911c15432a2d180081ce4413be869"
+    },
+    {
+      "name": "ryo-special-033.png",
+      "frame": 86,
+      "relative": 33,
+      "hash": "3d352640016d578e66b5d03a3aad9926033ef7c82c52bd88244b0252f71dad2e"
+    },
+    {
+      "name": "ryo-special-036.png",
+      "frame": 89,
+      "relative": 36,
+      "hash": "f8bf20186e222f9a41e1362310ca828418e59e655727a7dffb7f08c10163f9e2"
+    },
+    {
+      "name": "ryo-special-037.png",
+      "frame": 90,
+      "relative": 37,
+      "hash": "0c903703b97dcda3a09d588ccc9555e2739fac4e52686bb60b02e3f8641ec2a2"
+    },
+    {
+      "name": "ryo-special-039.png",
+      "frame": 92,
+      "relative": 39,
+      "hash": "e103e6a67cb545a59d0bc405213dfadc51198121e8c404d945ff7096969b1bb1"
+    },
+    {
+      "name": "ryo-special-041.png",
+      "frame": 94,
+      "relative": 41,
+      "hash": "3549025bcdd1fe7f4a9156bc6cffa34c96c15d945a8d1f8aa76c14c6eb0fb7a6"
+    },
+    {
+      "name": "ryo-special-042.png",
+      "frame": 95,
+      "relative": 42,
+      "hash": "152823a02bb7e2d4aac9f1515c2bed821896d1b937dd5037e1cd897055200bec"
+    },
+    {
+      "name": "ryo-special-045.png",
+      "frame": 98,
+      "relative": 45,
+      "hash": "24b8a96c43ce505a962ca306ebc96e2ab6fee359f136e938bf273d117b33b9c0"
+    },
+    {
+      "name": "ryo-special-046.png",
+      "frame": 99,
+      "relative": 46,
+      "hash": "1fb21c02cd828d758d3c8690b601d20ef498535c06283c6cbe29c3cb4d5cc338"
+    },
+    {
+      "name": "ryo-special-048.png",
+      "frame": 101,
+      "relative": 48,
+      "hash": "ed4843ada4d6843bdcf144713769c4359b8a20cb2afa831ae9f6055cfe3b8b1b"
+    },
+    {
+      "name": "ryo-special-051.png",
+      "frame": 104,
+      "relative": 51,
+      "hash": "f32defcae6e3f0bbd17897a5045261f991118bf4b8250b8d7ab3188745566992"
+    },
+    {
+      "name": "ryo-special-054.png",
+      "frame": 107,
+      "relative": 54,
+      "hash": "7071b0c303f7d79356c8913ba9b618a90b30652acabb55d061dc0bc397acf7c4"
+    },
+    {
+      "name": "ryo-special-057.png",
+      "frame": 110,
+      "relative": 57,
+      "hash": "bd448e27bd8815e6ad953324cc93c7c5e6bea743d1d7e89c66e9df9fd01ff5ed"
+    },
+    {
+      "name": "ryo-special-060.png",
+      "frame": 113,
+      "relative": 60,
+      "hash": "e963e215c8828010c4ab2c0cd859b7402a70d35f2b3ce8ff008b068b45a20699"
+    },
+    {
+      "name": "ryo-special-063.png",
+      "frame": 116,
+      "relative": 63,
+      "hash": "a7a2dc9447a8046951f3d3d54b5e8b995a2be60e82a1a3d8354d5ee1170b55c5"
+    },
+    {
+      "name": "ryo-special-066.png",
+      "frame": 119,
+      "relative": 66,
+      "hash": "09c90c082b1d5ae57dd16e9a914bd7348e5d580e522fcfd15524b1edbbe76c83"
+    },
+    {
+      "name": "ryo-special-069.png",
+      "frame": 122,
+      "relative": 69,
+      "hash": "bfc8f3edf022fe9aeafa9b8608429fe33f899a5c0fda08cdcc6466931fa04092"
+    },
+    {
+      "name": "ryo-special-072.png",
+      "frame": 125,
+      "relative": 72,
+      "hash": "8f6bc8e239103b665cf0243c8a419fdf018676b5846773ff7831a48485d4a09b"
+    },
+    {
+      "name": "ryo-special-075.png",
+      "frame": 128,
+      "relative": 75,
+      "hash": "878b938ad36a17d0fb63eaf8421b43d7fa1c3367ef35efde4dfcafbb008f95fe"
+    },
+    {
+      "name": "ryo-special-078.png",
+      "frame": 131,
+      "relative": 78,
+      "hash": "a1dd2fefa6434caf8a42a4274360f0e0dc78d041912e1f773ab235a33bbe3b10"
+    },
+    {
+      "name": "ryo-special-081.png",
+      "frame": 134,
+      "relative": 81,
+      "hash": "f203e419b45d3a686d562c128787977e26c2f5dfde79944d7c9688282ea08051"
+    },
+    {
+      "name": "ryo-special-084.png",
+      "frame": 137,
+      "relative": 84,
+      "hash": "926d5f0cf00fdd9c4778193468c24875d3777552a1f5379315dfa339b8af48c2"
+    },
+    {
+      "name": "ryo-special-087.png",
+      "frame": 140,
+      "relative": 87,
+      "hash": "6607cf929b091072d5b12fb34430963f2e917fc82393bfe346b5b45745089178"
+    },
+    {
+      "name": "ryo-special-090.png",
+      "frame": 143,
+      "relative": 90,
+      "hash": "ca297df521c3bb987a3d910b79f678ed214e07421d9442ced9fe95a8be5e6fce"
+    },
+    {
+      "name": "ryo-special-093.png",
+      "frame": 146,
+      "relative": 93,
+      "hash": "d7e7f42bd2f10da1697bafa4f3f9cfa472dd0a3f27e4423446028d8cfb5b818a"
+    },
+    {
+      "name": "ryo-special-096.png",
+      "frame": 149,
+      "relative": 96,
+      "hash": "10f375d30c0fc32558531e8b6f91926ff7fcf983376df22339c8332f06ca3d9c"
+    },
+    {
+      "name": "ryo-special-098.png",
+      "frame": 151,
+      "relative": 98,
+      "hash": "103fc2b4104087860834a3bd43cabd4c2f3dbe47a4740b6766098fed80ac1d13"
+    },
+    {
+      "name": "ryo-special-spent.png",
+      "frame": 163,
+      "hash": "3b71ef7e60414c323233232759acdc7f2e7928c4cb7188898b64c0db958773f4"
+    },
+    {
+      "name": "rei-pick.png",
+      "frame": 18,
+      "hash": "d2ad971ccb367bdc1c2489704d44f47cdd036eb2a835933a222c83dbeb519112"
+    },
+    {
+      "name": "rei-full.png",
+      "frame": 52,
+      "hash": "402a6d31fb18a52bf2ed50b5f518754845d75d558b8fceb270f4487a488b3e32"
+    },
+    {
+      "name": "rei-special-000.png",
+      "frame": 53,
+      "relative": 0,
+      "hash": "79dfa284ceb95c0966c97a99c80e4f4807f77654d7954f95b2e898e9d0b94c4f"
+    },
+    {
+      "name": "rei-special-003.png",
+      "frame": 56,
+      "relative": 3,
+      "hash": "b779a11daa5c98fa0fc234b95390c33a510ce4b9fafca837dda66e589c548d9c"
+    },
+    {
+      "name": "rei-special-006.png",
+      "frame": 59,
+      "relative": 6,
+      "hash": "b779a11daa5c98fa0fc234b95390c33a510ce4b9fafca837dda66e589c548d9c"
+    },
+    {
+      "name": "rei-special-009.png",
+      "frame": 62,
+      "relative": 9,
+      "hash": "0299249ec4672e42d179671b6ccf5e2838ed82582fb658d5fcfe8813334bd46c"
+    },
+    {
+      "name": "rei-special-012.png",
+      "frame": 65,
+      "relative": 12,
+      "hash": "3cc08c45cbdcfaf76f9ac2bc739dd1195301b947a6d9461f7628b5bcd97b3a76"
+    },
+    {
+      "name": "rei-special-013.png",
+      "frame": 66,
+      "relative": 13,
+      "hash": "242a061638d54d737fc865d5759e7fce611ee39606ab52f07079db638719d013"
+    },
+    {
+      "name": "rei-special-015.png",
+      "frame": 68,
+      "relative": 15,
+      "hash": "0a8aabd4ff951f20a2db4c5d3109c9f5c323377ca6d4a370908d598286123f87"
+    },
+    {
+      "name": "rei-special-017.png",
+      "frame": 70,
+      "relative": 17,
+      "hash": "6eefd42276fa6722e4e1360c0a0736d4db2f1a539171cd945cba0eab820c6bca"
+    },
+    {
+      "name": "rei-special-018.png",
+      "frame": 71,
+      "relative": 18,
+      "hash": "36fc1609eefbd08ef8608d423da22526002efad3a206a9212a661f7b90ec48b5"
+    },
+    {
+      "name": "rei-special-021.png",
+      "frame": 74,
+      "relative": 21,
+      "hash": "2d7323294431da19eec75598acf51a7b44e296571de53f84be047cd7c78dee0e"
+    },
+    {
+      "name": "rei-special-023.png",
+      "frame": 76,
+      "relative": 23,
+      "hash": "be0ef0399884030ebc87b74900e874250becb850e88c9054d42b6737d84276c8"
+    },
+    {
+      "name": "rei-special-024.png",
+      "frame": 77,
+      "relative": 24,
+      "hash": "035a93cff591f46a231f4f292a832f9575ab486d6654cab79b0cfea9cba8fefc"
+    },
+    {
+      "name": "rei-special-027.png",
+      "frame": 80,
+      "relative": 27,
+      "hash": "fdd347527bbfcd9dea09c3912ab1aca0d93e3cc204fb50651dd45392ba96e18c"
+    },
+    {
+      "name": "rei-special-030.png",
+      "frame": 83,
+      "relative": 30,
+      "hash": "c1b6caaaaade57ce64f95b06403f0aa33920c5ddcce983616623202e4fb58e49"
+    },
+    {
+      "name": "rei-special-033.png",
+      "frame": 86,
+      "relative": 33,
+      "hash": "b20acd3d7e0ae31c95a8b7191f48c3f37be33f91e5cc4a6bf49a1bcc3545ed08"
+    },
+    {
+      "name": "rei-special-036.png",
+      "frame": 89,
+      "relative": 36,
+      "hash": "bcbe4252af459b24855b68b60b2ed2f05d70bd6b1bea94db6653f62c7c00a9ab"
+    },
+    {
+      "name": "rei-special-039.png",
+      "frame": 92,
+      "relative": 39,
+      "hash": "0b2406518cdb9cbd1edf7136362d2cbaf9baaed64da6cd232feb958e72308daf"
+    },
+    {
+      "name": "rei-special-042.png",
+      "frame": 95,
+      "relative": 42,
+      "hash": "9ba955a73422db73b96f61bf6331349a887eb1d84d2d238ae6ac006e44544323"
+    },
+    {
+      "name": "rei-special-045.png",
+      "frame": 98,
+      "relative": 45,
+      "hash": "4507cd610883b2afbfdd172860f3c01dfa6697e619708c7ad267801bca9c55ff"
+    },
+    {
+      "name": "rei-special-048.png",
+      "frame": 101,
+      "relative": 48,
+      "hash": "0b966786b89e111fee88b03d2db85e9bba78b6377889253092c8b9e9c5bb690f"
+    },
+    {
+      "name": "rei-special-051.png",
+      "frame": 104,
+      "relative": 51,
+      "hash": "e24313219583745b652ccf3997f812269ddea266c1828f9ba19ea458da9bad47"
+    },
+    {
+      "name": "rei-special-054.png",
+      "frame": 107,
+      "relative": 54,
+      "hash": "add15fca880f26128302f342f9d5e8aa4ec8577f65aaaaafe995a77007c21fcf"
+    },
+    {
+      "name": "rei-special-057.png",
+      "frame": 110,
+      "relative": 57,
+      "hash": "d724f536c5d5d42f9811757fb3875380dd76a3d098f75982c1228768d31ec5cf"
+    },
+    {
+      "name": "rei-special-060.png",
+      "frame": 113,
+      "relative": 60,
+      "hash": "c67563d1411438c77b22936b448ec4d98594ba5fdd32103c9afa974f9a735113"
+    },
+    {
+      "name": "rei-special-063.png",
+      "frame": 116,
+      "relative": 63,
+      "hash": "aa38461265ded7fd4510a802facfbe065795b4d6a3f63fdd5641e8acd4a39ff7"
+    },
+    {
+      "name": "rei-special-066.png",
+      "frame": 119,
+      "relative": 66,
+      "hash": "c1bd2c1444ce7c63aa76bcfd5064f5c14f2fd1c1acfbc6fe1030d16077cba08c"
+    },
+    {
+      "name": "rei-special-069.png",
+      "frame": 122,
+      "relative": 69,
+      "hash": "45b1cb67182a1238b9eae728368d4b327899fdcb9c27fea44ccca5849707ebd9"
+    },
+    {
+      "name": "rei-special-072.png",
+      "frame": 125,
+      "relative": 72,
+      "hash": "edda07b0c211b4be5fef8d99bf24da343666e52a1be5615b7d39e5c9b5302f6e"
+    },
+    {
+      "name": "rei-special-075.png",
+      "frame": 128,
+      "relative": 75,
+      "hash": "2dc30308a5f9678ce6469a7ce04b3322da25399b8b543f902ba83c71f3bc92b7"
+    },
+    {
+      "name": "rei-special-078.png",
+      "frame": 131,
+      "relative": 78,
+      "hash": "2f3d39cb6abceea298cd20477e6007561802c7bb2eb6319977f05d48a1b6f7f2"
+    },
+    {
+      "name": "rei-special-081.png",
+      "frame": 134,
+      "relative": 81,
+      "hash": "23d6ffc50cb8909e1dbb8b6a9610b404a81774526c872b16a3a78b7c0403853a"
+    },
+    {
+      "name": "rei-special-084.png",
+      "frame": 137,
+      "relative": 84,
+      "hash": "701660ff1dd1d6cfc4c5effb5f54ca2e72082c322b2e693ae21292a09ad3d762"
+    },
+    {
+      "name": "rei-special-087.png",
+      "frame": 140,
+      "relative": 87,
+      "hash": "f8588688c489bab05441fdc0350f64a3ae6afab1e3d1de68a46d70a567c0c146"
+    },
+    {
+      "name": "rei-special-090.png",
+      "frame": 143,
+      "relative": 90,
+      "hash": "ab04356c399be2264300abb4c86644a34f37f18a0dd9aab8ce5bff572562398a"
+    },
+    {
+      "name": "rei-special-093.png",
+      "frame": 146,
+      "relative": 93,
+      "hash": "b8241fd411446da5fe157e472694be2518ab1e15e0327dc37b7933e90d7f2288"
+    },
+    {
+      "name": "rei-special-096.png",
+      "frame": 149,
+      "relative": 96,
+      "hash": "e22fc9be0692c95c1cbb766862cb14d23caba4f9d9a9b313963fddf6fd83ac1e"
+    },
+    {
+      "name": "rei-special-098.png",
+      "frame": 151,
+      "relative": 98,
+      "hash": "6218c11cfbee447281ed1230ac9e4276ea53ceb630ce905b0a84f742f403e113"
+    },
+    {
+      "name": "rei-special-spent.png",
+      "frame": 163,
+      "hash": "0a4bc33f0aaadbc154259232877357b9af94e6ceef5c7af33340b03a38138533"
+    },
+    {
+      "name": "saku-pick.png",
+      "frame": 18,
+      "hash": "2af9f55e93a915edb198ab60727a736a308f972b176d9c3fb07a28ac68c8f619"
+    },
+    {
+      "name": "saku-full.png",
+      "frame": 52,
+      "hash": "35fc95cb95a49d69331b0ae6149d0476a279264a79684fdf3709e82b7df7b624"
+    },
+    {
+      "name": "saku-special-000.png",
+      "frame": 53,
+      "relative": 0,
+      "hash": "6bc10f8f8339c4e4a554a57968547c80470bdf90f19166c9e280aff71b404ff3"
+    },
+    {
+      "name": "saku-special-003.png",
+      "frame": 56,
+      "relative": 3,
+      "hash": "0fd4e8100cb0ac753114babcda5d29824c690f5da363a2d73f0c577afdf33e37"
+    },
+    {
+      "name": "saku-special-006.png",
+      "frame": 59,
+      "relative": 6,
+      "hash": "0fd4e8100cb0ac753114babcda5d29824c690f5da363a2d73f0c577afdf33e37"
+    },
+    {
+      "name": "saku-special-009.png",
+      "frame": 62,
+      "relative": 9,
+      "hash": "6e8d0d62f50dcdbb5a7a2a7088f7165f5f8fdbbdd809eda277ac9b815df36eda"
+    },
+    {
+      "name": "saku-special-012.png",
+      "frame": 65,
+      "relative": 12,
+      "hash": "3bc85094a33a54e71b7b3ff718840894d915d62711ee619def350d029d2715e6"
+    },
+    {
+      "name": "saku-special-014.png",
+      "frame": 67,
+      "relative": 14,
+      "hash": "7b68cb9465dca57f94c34c01c57a76c35d9f1f035e0baf6626da6aa7f12ea2ff"
+    },
+    {
+      "name": "saku-special-015.png",
+      "frame": 68,
+      "relative": 15,
+      "hash": "ebb9fe41fe1c6222ad17897cdc2723b7d6343ca740ec7df15e47718863a4c9f7"
+    },
+    {
+      "name": "saku-special-018.png",
+      "frame": 71,
+      "relative": 18,
+      "hash": "159bc2ceef0950e5dc50bf95abe5e757cd35408406358fd961810f9a4f889ac1"
+    },
+    {
+      "name": "saku-special-020.png",
+      "frame": 73,
+      "relative": 20,
+      "hash": "88d03a175988538120b6c48b1d1f32a0c2c27222b90a56fae1a9713d2e6ef0de"
+    },
+    {
+      "name": "saku-special-021.png",
+      "frame": 74,
+      "relative": 21,
+      "hash": "b8d2aa1054517d7987e4522e72224947993ccc59a6a770ff506d9b69eb0306f1"
+    },
+    {
+      "name": "saku-special-024.png",
+      "frame": 77,
+      "relative": 24,
+      "hash": "a91b72aeb5284ce1bc7b08a88604e7ea301a598096f47e10d77083de071ebd9a"
+    },
+    {
+      "name": "saku-special-025.png",
+      "frame": 78,
+      "relative": 25,
+      "hash": "de9918f5fa637c00490a3ba80237943ea9a33c2d6dbbc59f3c5aa4a001e536dd"
+    },
+    {
+      "name": "saku-special-027.png",
+      "frame": 80,
+      "relative": 27,
+      "hash": "dfb653c9ccd6ba13dde93ba7708cca7786f1983cf1acc2b73a108d4234a851d2"
+    },
+    {
+      "name": "saku-special-030.png",
+      "frame": 83,
+      "relative": 30,
+      "hash": "014c1fa6a9ee72d74259df2bd26025b17cb43629fa249ddc6973739e2ec65907"
+    },
+    {
+      "name": "saku-special-033.png",
+      "frame": 86,
+      "relative": 33,
+      "hash": "66f58e17c6135fd5fc87a494c417e88597a0ff20c6689dfc3db11a8032d10037"
+    },
+    {
+      "name": "saku-special-036.png",
+      "frame": 89,
+      "relative": 36,
+      "hash": "00ad46d8e89923deee5aa2bbc33262e0fb5c90c59b9fc3978f61b86c5aa55549"
+    },
+    {
+      "name": "saku-special-039.png",
+      "frame": 92,
+      "relative": 39,
+      "hash": "1b2406e8223f4177810af1d1046962a50a7dfa20504c0f1c8b706854c8f11910"
+    },
+    {
+      "name": "saku-special-042.png",
+      "frame": 95,
+      "relative": 42,
+      "hash": "0a254bad3099ca24ad8f404a932c82e575decbf49da460fb3da55a35051f4520"
+    },
+    {
+      "name": "saku-special-045.png",
+      "frame": 98,
+      "relative": 45,
+      "hash": "cd0bbf32ba79169446b0b77c8ff2d8a33a7cc2a063334d6d4551a472e0427fd5"
+    },
+    {
+      "name": "saku-special-048.png",
+      "frame": 101,
+      "relative": 48,
+      "hash": "863aec2cc421803685dc9476fd3c711c78151c0caadc7e534299e97215bd772c"
+    },
+    {
+      "name": "saku-special-051.png",
+      "frame": 104,
+      "relative": 51,
+      "hash": "cb09c8aa0648648fdadba0c5120235e1d3c9d291e867e3af83272e474cd535d5"
+    },
+    {
+      "name": "saku-special-054.png",
+      "frame": 107,
+      "relative": 54,
+      "hash": "df3ef06d4bfe8827affae2139ba0331b6cfc003366a339804b37a7c713aaa797"
+    },
+    {
+      "name": "saku-special-057.png",
+      "frame": 110,
+      "relative": 57,
+      "hash": "7981439046aba293e25471088158d42f804893fdf148f3d82fb20b42a528f2a2"
+    },
+    {
+      "name": "saku-special-060.png",
+      "frame": 113,
+      "relative": 60,
+      "hash": "bd57b7c0de5c2f9981f96d44f5d054c9b36c10721b49da185d74d8ede37ef756"
+    },
+    {
+      "name": "saku-special-063.png",
+      "frame": 116,
+      "relative": 63,
+      "hash": "19ed79c686e0378ad23862e4db283ff44857fe878633275c496ac2646787e67f"
+    },
+    {
+      "name": "saku-special-066.png",
+      "frame": 119,
+      "relative": 66,
+      "hash": "d11031cb5188698c02f6fd99c6ace99e202cde67d296e5f59e1658c18d97a8b7"
+    },
+    {
+      "name": "saku-special-069.png",
+      "frame": 122,
+      "relative": 69,
+      "hash": "ae4d19c997b0e1665205e44f1f34a3768bbb0d3e427caa5d09054e1f5f468459"
+    },
+    {
+      "name": "saku-special-072.png",
+      "frame": 125,
+      "relative": 72,
+      "hash": "be04827550b005e21ddf38e2aea029fe79b8518efab4cb995303ed588db393e1"
+    },
+    {
+      "name": "saku-special-075.png",
+      "frame": 128,
+      "relative": 75,
+      "hash": "fddce46f742364964e04bb3839231c2c75cc243de3e07bc66f1a66d75157cec4"
+    },
+    {
+      "name": "saku-special-078.png",
+      "frame": 131,
+      "relative": 78,
+      "hash": "bc2669362a703b27c6618894fb4dbb833a36a45087e7df0b798322be93fb4d50"
+    },
+    {
+      "name": "saku-special-081.png",
+      "frame": 134,
+      "relative": 81,
+      "hash": "9cbbffda04ed30ac83b7ea20f9841e2737419362a9e5dec51fc9e94473d72be3"
+    },
+    {
+      "name": "saku-special-084.png",
+      "frame": 137,
+      "relative": 84,
+      "hash": "33957590ad1a7435ec7826bb38d61a16796fd2641fa6a6967791578493446158"
+    },
+    {
+      "name": "saku-special-087.png",
+      "frame": 140,
+      "relative": 87,
+      "hash": "6726fba9a4cad38caac7f10d59386183575affa04bb4e399a695653f73bd0432"
+    },
+    {
+      "name": "saku-special-090.png",
+      "frame": 143,
+      "relative": 90,
+      "hash": "714109b4392541a312fe2d3fa9fa16b09884c97f44ce643a6da769b7e09dad0b"
+    },
+    {
+      "name": "saku-special-093.png",
+      "frame": 146,
+      "relative": 93,
+      "hash": "c9460408ec0284a4926fbde478933ff67f4793ed81bf478ae3384f171d30ccd7"
+    },
+    {
+      "name": "saku-special-096.png",
+      "frame": 149,
+      "relative": 96,
+      "hash": "3321acc82b14e39e271c56342f729164eadf11245eada646602aad9e32418ce7"
+    },
+    {
+      "name": "saku-special-098.png",
+      "frame": 151,
+      "relative": 98,
+      "hash": "7252794feec2f873a1dd4b222941da8b7a9865097a9a238d20160e871628ef91"
+    },
+    {
+      "name": "saku-special-spent.png",
+      "frame": 163,
+      "hash": "e0520fb7b72c06803c317a66583909eeaf87584f6ccf3a2c470af1de6eea743f"
+    },
+    {
+      "name": "shion-pick.png",
+      "frame": 18,
+      "hash": "5c7f6d534942cd1c40267742c3723bd1b8b43aebad984f669901c2bc02d3f555"
+    },
+    {
+      "name": "shion-full.png",
+      "frame": 52,
+      "hash": "db8db0ba58866a6fbfee26491bce9ebc854fed107127c35769602693c2e67357"
+    },
+    {
+      "name": "shion-special-000.png",
+      "frame": 53,
+      "relative": 0,
+      "hash": "8fa0e2aa39854c80bea6e107d30b59c662554bd56081569827697aea21ed4398"
+    },
+    {
+      "name": "shion-special-003.png",
+      "frame": 56,
+      "relative": 3,
+      "hash": "f6771790839bc9f7080ec36162020c51a9ffab810f43e293f252b84701b0f197"
+    },
+    {
+      "name": "shion-special-006.png",
+      "frame": 59,
+      "relative": 6,
+      "hash": "f6771790839bc9f7080ec36162020c51a9ffab810f43e293f252b84701b0f197"
+    },
+    {
+      "name": "shion-special-009.png",
+      "frame": 62,
+      "relative": 9,
+      "hash": "c5ad0274de4c61495679f3012f11c170d9061f19fa3c31bd69d8d697de214c72"
+    },
+    {
+      "name": "shion-special-010.png",
+      "frame": 63,
+      "relative": 10,
+      "hash": "3a1dae28f19ea4c93af3c97f8fe030e7abf6f790bd26b930469d2f8ce83b44de"
+    },
+    {
+      "name": "shion-special-012.png",
+      "frame": 65,
+      "relative": 12,
+      "hash": "03dd143d296df3a3208de7e3c40c9b6e462f827d01d7d1c2ed9accfa6f6b7265"
+    },
+    {
+      "name": "shion-special-015.png",
+      "frame": 68,
+      "relative": 15,
+      "hash": "bbe72338c1faf8fd63a4e7da32b93f631d66d4673fae27e8fa2a6207ac8fca5b"
+    },
+    {
+      "name": "shion-special-018.png",
+      "frame": 71,
+      "relative": 18,
+      "hash": "9437015ae0131809edc8218c4673c4faf27104725f850f356b328a4eeeafdecf"
+    },
+    {
+      "name": "shion-special-020.png",
+      "frame": 73,
+      "relative": 20,
+      "hash": "00c67a3f33e5991d23bc6a9ac5d2d46bd117116b206cd20153829ea58ae67642"
+    },
+    {
+      "name": "shion-special-021.png",
+      "frame": 74,
+      "relative": 21,
+      "hash": "cba4d7a3b9ee1f303f701cba3d032c1bf46f94124f68cf1cfb8b51b87a12fe04"
+    },
+    {
+      "name": "shion-special-024.png",
+      "frame": 77,
+      "relative": 24,
+      "hash": "b7b1acd99c1aca07daf625c564fa166c12c4f2c3a4bd94683afd8ec2ceb70f49"
+    },
+    {
+      "name": "shion-special-027.png",
+      "frame": 80,
+      "relative": 27,
+      "hash": "a5e39f09e004a44c6c932f9d0db28c6276e7e3858bb56bcd9687de9fcc81080d"
+    },
+    {
+      "name": "shion-special-030.png",
+      "frame": 83,
+      "relative": 30,
+      "hash": "272e9f67df6c667d9606316e4830a934edc12dca9536578b8b2ac4fe4528093a"
+    },
+    {
+      "name": "shion-special-033.png",
+      "frame": 86,
+      "relative": 33,
+      "hash": "1469eabfa81c19eb886c3b4b4afff4fcc6bc9db21af280d4f0f041fed9d503f0"
+    },
+    {
+      "name": "shion-special-036.png",
+      "frame": 89,
+      "relative": 36,
+      "hash": "e6491aadd561f469661ef68d41cf70ad2974adc4ffecc9c658a80e8f0e43bb28"
+    },
+    {
+      "name": "shion-special-039.png",
+      "frame": 92,
+      "relative": 39,
+      "hash": "5471d55ef0f7d3176276a040a4b1af42b09fdce73f343eb9b1e59a97fdd4d99f"
+    },
+    {
+      "name": "shion-special-042.png",
+      "frame": 95,
+      "relative": 42,
+      "hash": "58ff51939a0b769f8fd8727760b51b6873280df76e45d69ffc130c6c5186a3d3"
+    },
+    {
+      "name": "shion-special-045.png",
+      "frame": 98,
+      "relative": 45,
+      "hash": "dae50098abb7f9412503f39cc52b5940fbf7c416f1934a532ef6f52a5002d9e8"
+    },
+    {
+      "name": "shion-special-048.png",
+      "frame": 101,
+      "relative": 48,
+      "hash": "aae4761d9c674441baf599b4985872e131d6cb03a9ee52c8e48a0c21aede9106"
+    },
+    {
+      "name": "shion-special-051.png",
+      "frame": 104,
+      "relative": 51,
+      "hash": "5eb0bc84629ebea901e6b34f4c05065bdb10a3c261f3f9508def0924cc683bfe"
+    },
+    {
+      "name": "shion-special-054.png",
+      "frame": 107,
+      "relative": 54,
+      "hash": "b8ee1b313846e050f8d1f617eb61c0e6694879bc808cc4fc0d76f2546336ed8d"
+    },
+    {
+      "name": "shion-special-057.png",
+      "frame": 110,
+      "relative": 57,
+      "hash": "85b7b6d9cc066ca5dfd06fa47c7202ad547fe57cfdbebf4f7bd042fcc5171762"
+    },
+    {
+      "name": "shion-special-060.png",
+      "frame": 113,
+      "relative": 60,
+      "hash": "5665f3197ee234bef1b2bb37dc43813392aab0e4b3df03f017f14308b3241889"
+    },
+    {
+      "name": "shion-special-063.png",
+      "frame": 116,
+      "relative": 63,
+      "hash": "8ab02dca9f0adabd0b227e026fb10c198c67df8345f2f9c3977af0994f9bd4cb"
+    },
+    {
+      "name": "shion-special-066.png",
+      "frame": 119,
+      "relative": 66,
+      "hash": "c022a1d640c9380512ab53b97612051e1e85680d63926188f44fda452b334d55"
+    },
+    {
+      "name": "shion-special-069.png",
+      "frame": 122,
+      "relative": 69,
+      "hash": "32c29562a9835e9377137f8e574e6550de5a1fbe24529b4f193d11b2bf0e047e"
+    },
+    {
+      "name": "shion-special-072.png",
+      "frame": 125,
+      "relative": 72,
+      "hash": "f6330cb39de03a4d96ee5f365363ca0e52edf14239069ab032dfd66938e1719c"
+    },
+    {
+      "name": "shion-special-075.png",
+      "frame": 128,
+      "relative": 75,
+      "hash": "443e65a3c06ef277a8dc3b7832561ce64b5e8f14da08a5cffe08ea340eeca5b0"
+    },
+    {
+      "name": "shion-special-078.png",
+      "frame": 131,
+      "relative": 78,
+      "hash": "6cf0e165295f7574eaddcd133df63bfb2af5073b84397ebf4499cb4ebf1fe2db"
+    },
+    {
+      "name": "shion-special-081.png",
+      "frame": 134,
+      "relative": 81,
+      "hash": "9c7599af72d80088ac7faebdeae9e780ad361d7c979f118087294d36ab45bd9d"
+    },
+    {
+      "name": "shion-special-084.png",
+      "frame": 137,
+      "relative": 84,
+      "hash": "1dbc04dea0f0de257f59a64905c7a6ae273d921a1c1fcae7aac1ecee9c7aae32"
+    },
+    {
+      "name": "shion-special-087.png",
+      "frame": 140,
+      "relative": 87,
+      "hash": "0aed18b0ef55ac893b21a0b8c2d1a322d7a7d7500a50a6b6bdf5255279c97209"
+    },
+    {
+      "name": "shion-special-090.png",
+      "frame": 143,
+      "relative": 90,
+      "hash": "d7d35ded94117a02a4e71ffd925c4cc7dfbc0c918f4b6b1488e65a051fce2ec1"
+    },
+    {
+      "name": "shion-special-093.png",
+      "frame": 146,
+      "relative": 93,
+      "hash": "f3643a3379440f1b98512c086a9c9965191e562017490e8f577fd8791c60fab5"
+    },
+    {
+      "name": "shion-special-096.png",
+      "frame": 149,
+      "relative": 96,
+      "hash": "143dd835aff0801fb52076536114df943ad55dabd2080a796ae2c6a68c2d4dcc"
+    },
+    {
+      "name": "shion-special-098.png",
+      "frame": 151,
+      "relative": 98,
+      "hash": "96c130b34054c7622b883caed7499462d15797f979d43f3215ea0e114617043c"
+    },
+    {
+      "name": "shion-special-spent.png",
+      "frame": 163,
+      "hash": "9248bb0506e5d87c7880c5555c8b33e8a2f63ed83a88bbd74c74690abacab722"
+    },
+    {
+      "name": "hina-pick.png",
+      "frame": 18,
+      "hash": "b85ca9e783f47e23114f1b94b708d1243c5e3e3a6a1a5c19ded740eabb6ee688"
+    },
+    {
+      "name": "hina-full.png",
+      "frame": 52,
+      "hash": "8d6f71f383065a0d945bd39c2fc88ee5c3b13439f4e4706fb8adeb563bdf0049"
+    },
+    {
+      "name": "hina-special-000.png",
+      "frame": 53,
+      "relative": 0,
+      "hash": "ba6d9291d534453d06d3ca6cb74d660fb3c1880d3f3d64d4f3f1971abffac129"
+    },
+    {
+      "name": "hina-special-003.png",
+      "frame": 56,
+      "relative": 3,
+      "hash": "9e325e9d10ae002f14afa581e7ea6e2e0958a25e7f0cc9d8fb1594f004a0dd2c"
+    },
+    {
+      "name": "hina-special-006.png",
+      "frame": 59,
+      "relative": 6,
+      "hash": "9e325e9d10ae002f14afa581e7ea6e2e0958a25e7f0cc9d8fb1594f004a0dd2c"
+    },
+    {
+      "name": "hina-special-009.png",
+      "frame": 62,
+      "relative": 9,
+      "hash": "eba7abed6624c3f39f76538ea91d019e173153c6901e39bfb95c348fc345d65e"
+    },
+    {
+      "name": "hina-special-012.png",
+      "frame": 65,
+      "relative": 12,
+      "hash": "abe1f65a637b78b77b7a4b11155a87a4989c50c9adf424b437057c107b211c9c"
+    },
+    {
+      "name": "hina-special-013.png",
+      "frame": 66,
+      "relative": 13,
+      "hash": "4ca2b4502f262a09a60cc1ce2d978401181ab62846bf5886ae7acd9f1d3e3e05"
+    },
+    {
+      "name": "hina-special-015.png",
+      "frame": 68,
+      "relative": 15,
+      "hash": "dc1f6676e4ca76146caf356bca049f33af48cd53f2b3feb7553f750bd53dac23"
+    },
+    {
+      "name": "hina-special-018.png",
+      "frame": 71,
+      "relative": 18,
+      "hash": "e72b542bddac1f498d3f6b42b343bc135de46634fc8fb783bc782025c96da30a"
+    },
+    {
+      "name": "hina-special-021.png",
+      "frame": 74,
+      "relative": 21,
+      "hash": "89b3d5423a31b6d9ab70ae4d8e12525d84e63975be4f0b64eb2e968ce99cab72"
+    },
+    {
+      "name": "hina-special-024.png",
+      "frame": 77,
+      "relative": 24,
+      "hash": "9ea0f9eb6abb7fc0960d53a433f4fa070f99d607b3e98ec706ed33b6a79d4b83"
+    },
+    {
+      "name": "hina-special-025.png",
+      "frame": 78,
+      "relative": 25,
+      "hash": "cbdb9203e962a8b4a0c1321c45cb6f8d168388dcd862efb007605e6a197d99a3"
+    },
+    {
+      "name": "hina-special-027.png",
+      "frame": 80,
+      "relative": 27,
+      "hash": "12cffad79f97267e3a4ad2b58ceab9db765f31800574440e1a55dacb0dde6a58"
+    },
+    {
+      "name": "hina-special-028.png",
+      "frame": 81,
+      "relative": 28,
+      "hash": "af2fd3e6894c26d1cd5611770f3621a4fe29d7889701ba0b4ba7aff48d7c21bb"
+    },
+    {
+      "name": "hina-special-030.png",
+      "frame": 83,
+      "relative": 30,
+      "hash": "f860d4e90a43bd2ec4037aab8262eb51da31b9dd854181e36a82f77192acfec1"
+    },
+    {
+      "name": "hina-special-033.png",
+      "frame": 86,
+      "relative": 33,
+      "hash": "79cf9c6e54c8f59e91c76d40d509ef6e1ed9db1f518e15902f8cd50ccab18782"
+    },
+    {
+      "name": "hina-special-036.png",
+      "frame": 89,
+      "relative": 36,
+      "hash": "db44991672c1bd673b6df413c64ea557c7fb1c6048d63c68896c193d52439aa0"
+    },
+    {
+      "name": "hina-special-037.png",
+      "frame": 90,
+      "relative": 37,
+      "hash": "d6a203d3841cb6b0492cb4cd671029b7352b106a3c4ec88846d0e8d50a40198e"
+    },
+    {
+      "name": "hina-special-039.png",
+      "frame": 92,
+      "relative": 39,
+      "hash": "12ee0b87fe31d25fe8ee5ebc7dab54d8ca9255906bc336d07eb7ce60c25ff34c"
+    },
+    {
+      "name": "hina-special-042.png",
+      "frame": 95,
+      "relative": 42,
+      "hash": "eac4ba089dd717c90ed55695b5117941b0436c19203b0fd7e58a50b1f9a3b583"
+    },
+    {
+      "name": "hina-special-045.png",
+      "frame": 98,
+      "relative": 45,
+      "hash": "9c7afc391df6d2b3e42e425b38105f6c6980bc67c126ec629806dc97357e7d08"
+    },
+    {
+      "name": "hina-special-046.png",
+      "frame": 99,
+      "relative": 46,
+      "hash": "cd2025344f2003b35e416793be276be1bb7b0bc17c82df3048e619e676489eac"
+    },
+    {
+      "name": "hina-special-048.png",
+      "frame": 101,
+      "relative": 48,
+      "hash": "fa4056eebc7b0ee9f21af8066c1a57406f78c45135874fee37aac8d9f2c021c4"
+    },
+    {
+      "name": "hina-special-051.png",
+      "frame": 104,
+      "relative": 51,
+      "hash": "fe44342aed268ed10ea37e216fc80c32e64dcdb6649bbc485171b545afc5980f"
+    },
+    {
+      "name": "hina-special-054.png",
+      "frame": 107,
+      "relative": 54,
+      "hash": "0fb611c1955fded41b138cbcfc98a3870ba978011dd7ae9ef7fba60c67ea48cf"
+    },
+    {
+      "name": "hina-special-057.png",
+      "frame": 110,
+      "relative": 57,
+      "hash": "4b82a0d25c7a416b0dc897b3d7292ce5c3b7449d10a1277233cba4ae1b40345b"
+    },
+    {
+      "name": "hina-special-060.png",
+      "frame": 113,
+      "relative": 60,
+      "hash": "2daa633c909e920c6e5eaf44469c7a73579d1a5829115aec093fed91046efb8b"
+    },
+    {
+      "name": "hina-special-063.png",
+      "frame": 116,
+      "relative": 63,
+      "hash": "8bc172c9c723c67aa268d6bbc3c8b2a2065962135c494200c00a03a3aae4e3a7"
+    },
+    {
+      "name": "hina-special-066.png",
+      "frame": 119,
+      "relative": 66,
+      "hash": "8dfd1d148b436ad75ae4b515aa349d6036ae7bea3e3a6c140a11abe291bd68d3"
+    },
+    {
+      "name": "hina-special-069.png",
+      "frame": 122,
+      "relative": 69,
+      "hash": "20b90668103b6bfa6745cb94289214d26d8c103f4c5bb776f01102c5fd3e8fc7"
+    },
+    {
+      "name": "hina-special-072.png",
+      "frame": 125,
+      "relative": 72,
+      "hash": "b3d52ed07a2d898853ff24fb0947de2b5f0b5763be60ce64262e6d5756243048"
+    },
+    {
+      "name": "hina-special-075.png",
+      "frame": 128,
+      "relative": 75,
+      "hash": "4f5f0dba34ac60556485a72b8e9ad6f70aec35de20343ccddf1621a32a97e536"
+    },
+    {
+      "name": "hina-special-078.png",
+      "frame": 131,
+      "relative": 78,
+      "hash": "0123b4a00e397d2878c12fdb6364c2e9ca6ba651bfebbd26c6db462201f9a4f4"
+    },
+    {
+      "name": "hina-special-081.png",
+      "frame": 134,
+      "relative": 81,
+      "hash": "2abd26637af4a97082d5b5abb296f8da4845b262611085107a0958ce637442e9"
+    },
+    {
+      "name": "hina-special-084.png",
+      "frame": 137,
+      "relative": 84,
+      "hash": "e00bac1da7320a7f57a27c5cc3af959a3dc4728ccc3ba92a89b710e28c068a81"
+    },
+    {
+      "name": "hina-special-087.png",
+      "frame": 140,
+      "relative": 87,
+      "hash": "47e327e20bfbe83b448832b02a78436b8b5e8a41a51150648ac5ee94bfdd95fb"
+    },
+    {
+      "name": "hina-special-090.png",
+      "frame": 143,
+      "relative": 90,
+      "hash": "296cfa676e71edbc7a9e842980604ffd24ffe7266972edcdc60c242c8e5a187c"
+    },
+    {
+      "name": "hina-special-093.png",
+      "frame": 146,
+      "relative": 93,
+      "hash": "e0bbd06677c8959df9e22b3d988795d6d394e22790c00fa572f59870312d93ea"
+    },
+    {
+      "name": "hina-special-096.png",
+      "frame": 149,
+      "relative": 96,
+      "hash": "81084ed252c2bb9a248f50ba0b37bf8ccfe28e1da277626fec007672f9d6e377"
+    },
+    {
+      "name": "hina-special-098.png",
+      "frame": 151,
+      "relative": 98,
+      "hash": "7744d8fae9e69c51a9a32afdffc9616ae0dffcc9c7c84316421c2e55d092a7ee"
+    },
+    {
+      "name": "hina-special-spent.png",
+      "frame": 163,
+      "hash": "dc18efa3775a3c1099f915480acbb4203b1169a45adfe26fb208a9ab21bf9424"
+    },
+    {
+      "name": "ryo-settings-on.png",
+      "frame": 12,
+      "hash": "1c26a4674c428f7ead49e04d564dd6210972c5c6e364c15acc6cd3d3ec60c84a"
+    },
+    {
+      "name": "ryo-settings-off.png",
+      "frame": 18,
+      "hash": "26b006ea65f5123372ae8e1a6bf195fb371988292e3b9a5146eb57c9bdfceceb"
+    },
+    {
+      "name": "ryo-muted-pick.png",
+      "frame": 18,
+      "hash": "745ca8cbc8ff18a47cddbb0f48a24cf1c116c9f80949fae2fd8fb00f8dae2f0b"
+    },
+    {
+      "name": "ryo-muted-full.png",
+      "frame": 52,
+      "hash": "a37e95f8f0a36321e642d86db95961231374cce46fb94a5de5d4ae3c2b4873c3"
+    },
+    {
+      "name": "ryo-muted-zenith-000.png",
+      "frame": 59,
+      "relative": 0,
+      "hash": "f77f1ef5a577a19b4219e0a2df0621b38309f165e152ee888487ed15f905637c"
+    },
+    {
+      "name": "ryo-muted-zenith-003.png",
+      "frame": 62,
+      "relative": 3,
+      "hash": "439df72668423fcc7134eacca686cd413a3a064efe98d92a6208e67f08b28a1f"
+    },
+    {
+      "name": "ryo-muted-zenith-006.png",
+      "frame": 65,
+      "relative": 6,
+      "hash": "3b81b3f5a56c404f24096f0b7d3ece29d015828d43174298fbbd774fd01985cf"
+    },
+    {
+      "name": "ryo-muted-zenith-009.png",
+      "frame": 68,
+      "relative": 9,
+      "hash": "b3a42f28e49d2a13cce91a943b742063502d4b15a3ac2c9f7d54f9b9b227687b"
+    },
+    {
+      "name": "ryo-muted-zenith-012.png",
+      "frame": 71,
+      "relative": 12,
+      "hash": "02f39fb5a8fa819f6a94f7c6bb0c3c7538fa9297c61ba951a70825802340a545"
+    },
+    {
+      "name": "ryo-muted-zenith-015.png",
+      "frame": 74,
+      "relative": 15,
+      "hash": "568b628b23d1a9c5227b565a300ad2d6e4c4a2866b3bc7ab41270e7da03d6e52"
+    },
+    {
+      "name": "ryo-muted-zenith-018.png",
+      "frame": 77,
+      "relative": 18,
+      "hash": "ecb71273061b24e70c65637422d76d020c03381ac23a75a7f95d6bf2ba3dcb83"
+    },
+    {
+      "name": "ryo-muted-zenith-021.png",
+      "frame": 80,
+      "relative": 21,
+      "hash": "51ee23a34ccbff51b80b7cfdbfed886a51b91734cc9074887de82f33c645b221"
+    },
+    {
+      "name": "ryo-muted-zenith-024.png",
+      "frame": 83,
+      "relative": 24,
+      "hash": "fe4e973a600b12676c94ef93c613a2b23481a87a9a4e865b5f0aae666d53ab19"
+    },
+    {
+      "name": "ryo-muted-zenith-027.png",
+      "frame": 86,
+      "relative": 27,
+      "hash": "1f41bc6db448c74402e9eed8516d2d1e42a9d7d3fe3a48f3d28c0584dbb3de0c"
+    },
+    {
+      "name": "ryo-muted-zenith-030.png",
+      "frame": 89,
+      "relative": 30,
+      "hash": "94b478fa9336371849eb0d34d926a589477dbf82604789a25ba66746359a24f0"
+    },
+    {
+      "name": "ryo-muted-zenith-033.png",
+      "frame": 92,
+      "relative": 33,
+      "hash": "b872216d6dd290f6df85d257de0d750f14b5c1c80f3451b86d170bfca74ea506"
+    },
+    {
+      "name": "ryo-muted-zenith-036.png",
+      "frame": 95,
+      "relative": 36,
+      "hash": "a5c1be18f1d9796ecba3495071a34b3eec8517469d8997a2e7d9a4bff1c70781"
+    },
+    {
+      "name": "ryo-muted-zenith-039.png",
+      "frame": 98,
+      "relative": 39,
+      "hash": "f7ee877ee01124bfb59589bda1992b1a70c5511506675268f1217db240885a1f"
+    },
+    {
+      "name": "ryo-muted-zenith-042.png",
+      "frame": 101,
+      "relative": 42,
+      "hash": "a86e85b6de62012bf90aca9013777b88eed295f568d60a19275340f89ccb5482"
+    },
+    {
+      "name": "ryo-muted-zenith-045.png",
+      "frame": 104,
+      "relative": 45,
+      "hash": "cb066e44f5f3a5cb27ae7ae7fe239245dcf92005e266bcecacb37a052150421d"
+    },
+    {
+      "name": "ryo-muted-zenith-048.png",
+      "frame": 107,
+      "relative": 48,
+      "hash": "c7057615b4a797ce68cec48c152b534c497b4b157ac3ab1414d0ceba1bf515d4"
+    },
+    {
+      "name": "ryo-muted-zenith-051.png",
+      "frame": 110,
+      "relative": 51,
+      "hash": "9e4012e2058e65fe08fe65fba3b29e57a013595193eddf5512083afe99be2382"
+    },
+    {
+      "name": "ryo-muted-zenith-054.png",
+      "frame": 113,
+      "relative": 54,
+      "hash": "6e279058060c9c99f174046c5dcf02ca1d053d2478c52612dc1b9c151ffe5738"
+    },
+    {
+      "name": "ryo-muted-zenith-057.png",
+      "frame": 116,
+      "relative": 57,
+      "hash": "54c010d964adad9de6154fa06eda0bf1ef78caac5674a38b4fecbdc78c16d7c7"
+    },
+    {
+      "name": "ryo-muted-zenith-060.png",
+      "frame": 119,
+      "relative": 60,
+      "hash": "9b9558334899a5e6892e8bb339613fe3a53d3225268dddbbaed386a0fc4e3feb"
+    },
+    {
+      "name": "ryo-muted-zenith-063.png",
+      "frame": 122,
+      "relative": 63,
+      "hash": "956ef310977406de9ba642007a7cc57f6e3e7869b9fa6a3f8471f69cd00edfe6"
+    },
+    {
+      "name": "ryo-muted-zenith-066.png",
+      "frame": 125,
+      "relative": 66,
+      "hash": "5753f04e516a2713d32e821288210385ab7c86148ecbebf162088f5972f870fb"
+    },
+    {
+      "name": "ryo-muted-zenith-069.png",
+      "frame": 128,
+      "relative": 69,
+      "hash": "2dc279825eece30ca24d8340d09782b0e773e1a2d1544767fad12108db386991"
+    },
+    {
+      "name": "ryo-muted-zenith-072.png",
+      "frame": 131,
+      "relative": 72,
+      "hash": "94cacb7caffdf4b731dd345c1fcde170fa8b890d1d6f91b2e904e0f546649058"
+    },
+    {
+      "name": "ryo-muted-zenith-075.png",
+      "frame": 134,
+      "relative": 75,
+      "hash": "72be956454991c127734cfb1bf2175843318dd72e36c5d7c45008b6dec3e30ff"
+    },
+    {
+      "name": "ryo-muted-zenith-078.png",
+      "frame": 137,
+      "relative": 78,
+      "hash": "74190f6e5cb3b6aa6441f3b1a4fbd1f231ac8e873e43d7b79d056b8b6e16cd98"
+    },
+    {
+      "name": "ryo-muted-zenith-081.png",
+      "frame": 140,
+      "relative": 81,
+      "hash": "9adfb348828e5b76dfebe24268bdf74fd0ae6f977f272bf02d3ee27e2512aa9f"
+    },
+    {
+      "name": "ryo-muted-zenith-084.png",
+      "frame": 143,
+      "relative": 84,
+      "hash": "2bfc464b688036cff8336f85747b2b577bb9a3d278beaf0cd03752ffcdb5f8f0"
+    },
+    {
+      "name": "ryo-muted-zenith-087.png",
+      "frame": 146,
+      "relative": 87,
+      "hash": "201dc2d59b27902ceccc1a8c03eb0f7fe766182c73a4224df84da4a6795727a2"
+    },
+    {
+      "name": "ryo-muted-zenith-090.png",
+      "frame": 149,
+      "relative": 90,
+      "hash": "6e7bb5af73e45e2eafcd57004ad0a3f792b52e4e333340a1a76f38f4afb724ca"
+    },
+    {
+      "name": "ryo-muted-zenith-093.png",
+      "frame": 152,
+      "relative": 93,
+      "hash": "6814551b8bd3b654e213c12f63d4611c515f57b9934d9f30ee8cde163c57801f"
+    },
+    {
+      "name": "ryo-muted-zenith-096.png",
+      "frame": 155,
+      "relative": 96,
+      "hash": "5cb1a9211bf328357ea9895567dbeb67b421aba0f781633042f68cf82e5271f1"
+    },
+    {
+      "name": "ryo-muted-zenith-099.png",
+      "frame": 158,
+      "relative": 99,
+      "hash": "ebeb01704640cbefcb870daee92d767c26c67d1c91805a44179bb17e4a18088d"
+    },
+    {
+      "name": "ryo-muted-zenith-102.png",
+      "frame": 161,
+      "relative": 102,
+      "hash": "6d5edd1f8fd632cfd4af967667dece9ceca9188c58e6a0fd1a1691010e886eb8"
+    },
+    {
+      "name": "ryo-muted-zenith-105.png",
+      "frame": 164,
+      "relative": 105,
+      "hash": "f5af717d85bdea565a83e02d7ab32427d8be56b10cee3c28943e8d3a57f80acd"
+    },
+    {
+      "name": "ryo-muted-zenith-108.png",
+      "frame": 167,
+      "relative": 108,
+      "hash": "de0b7890fd2a27508766e96f65c2c3f9846664ed0eaea406f2ea91b159c9b6a1"
+    },
+    {
+      "name": "ryo-muted-zenith-111.png",
+      "frame": 170,
+      "relative": 111,
+      "hash": "1f1c5df3406c70b979acda10f8575ef5bde069ec5aaa573284d49aeabe10c6f2"
+    },
+    {
+      "name": "ryo-muted-zenith-114.png",
+      "frame": 173,
+      "relative": 114,
+      "hash": "cbf4c40cf83bdee849ff084da87a435ade92e963c59a9ae8cbde857f4513e09b"
+    },
+    {
+      "name": "ryo-muted-zenith-117.png",
+      "frame": 176,
+      "relative": 117,
+      "hash": "662036005be4fb7e5c9caeea8fb118478fe60d1e89a20ea734f3d8dd1e6013b3"
+    },
+    {
+      "name": "ryo-muted-zenith-spent.png",
+      "frame": 188,
+      "hash": "f03b5426e82c1d7666183028ebdc136f0d2be94052461be587f867c88c7758eb"
+    }
+  ],
+  "frames": 660,
+  "music": "district1.mp3",
+  "offset": 1134,
+  "muted": {
+    "hero": "ryo",
+    "name": "zenith",
+    "input": "touch",
+    "duration": 118,
+    "before": [
+      54,
+      54,
+      54
+    ],
+    "spent": [
+      0,
+      0,
+      0
+    ],
+    "events": [
+      {
+        "frame": 0,
+        "ms": 0,
+        "op": "effect",
+        "name": "guard.wav",
+        "handle": 62,
+        "pitch": 38200,
+        "gain": 38200
+      },
+      {
+        "frame": 26,
+        "ms": 866,
+        "op": "effect",
+        "name": "overcharge.wav",
+        "handle": 63,
+        "pitch": 65536,
+        "gain": 40000
+      },
+      {
+        "frame": 45,
+        "ms": 1500,
+        "op": "effect",
+        "name": "snap.wav",
+        "handle": 64,
+        "pitch": 67500,
+        "gain": 40400
+      },
+      {
+        "frame": 47,
+        "ms": 1566,
+        "op": "effect",
+        "name": "apex.wav",
+        "handle": 65,
+        "pitch": 65536,
+        "gain": 28100
+      },
+      {
+        "frame": 58,
+        "ms": 1933,
+        "op": "effect",
+        "name": "rush.wav",
+        "handle": 66,
+        "pitch": 47800,
+        "gain": 31000
+      },
+      {
+        "frame": 61,
+        "ms": 2033,
+        "op": "effect",
+        "name": "knockout.wav",
+        "handle": 67,
+        "pitch": 65536,
+        "gain": 53500
+      },
+      {
+        "frame": 63,
+        "ms": 2100,
+        "op": "effect",
+        "name": "piston.wav",
+        "handle": 68,
+        "pitch": 65536,
+        "gain": 29700
+      },
+      {
+        "frame": 72,
+        "ms": 2400,
+        "op": "effect",
+        "name": "rubble.wav",
+        "handle": 69,
+        "pitch": 59200,
+        "gain": 25000
+      }
+    ],
+    "hits": [
+      {
+        "frame": 63,
+        "score": 5060
+      }
+    ],
+    "predicted": [
+      63
+    ]
+  },
+  "size": 8622621
+}
