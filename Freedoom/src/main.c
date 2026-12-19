@@ -154,9 +154,16 @@ static int begin_game(void)
     aster_stat_t stat = {.size = sizeof(stat), .version = 1};
     const char private_path[] = "/data/freedoom1.wad";
     const char shared_path[] = "/sd/freedoom1.wad";
+    static char installed_path[] = "/assets/freedoom1.wad";
+    args[2] = "/data/freedoom1.wad";
     int rc = aster_fs_stat(private_path, sizeof(private_path) - 1, &stat, sizeof(stat));
     if (rc == ASTER_ENOENT)
         rc = aster_fs_stat(shared_path, sizeof(shared_path) - 1, &stat, sizeof(stat));
+    /* Keep local overrides. The Store installs the IWAD with this app's assets. */
+    if (rc == ASTER_ENOENT) {
+        args[2] = installed_path;
+        rc = aster_fs_stat(installed_path, sizeof(installed_path) - 1, &stat, sizeof(stat));
+    }
     if (rc < 0 || (stat.mode & ASTER_STAT_DIR) || stat.filesize < 12) {
         aster_errfmt("FREEDOOM_WAD unavailable rc=%d\n", rc);
         return rc < 0 ? rc : ASTER_ECORRUPT;

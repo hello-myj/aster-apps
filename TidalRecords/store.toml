@@ -1,0 +1,9 @@
+schema = 1
+id = "aster.tidalrecords"
+
+[[variants]]
+target = "riscv"
+package = "dist/market/riscv/aster.tidalrecords.ast"
+resources = "dist/market/riscv/resources"
+boards = ["osptek-p4-st7102", "fakepod-s31"]
+screens = [[480, 480], [460, 460]]

@@ -1,0 +1,9 @@
+schema = 1
+id = "aster.chromarush"
+
+[[variants]]
+target = "riscv"
+package = "dist/market/riscv/aster.chromarush.ast"
+resources = "dist/market/riscv/resources"
+boards = ["osptek-p4-st7102"]
+screens = [[480, 480]]

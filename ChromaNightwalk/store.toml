@@ -1,0 +1,9 @@
+schema = 1
+id = "aster.chromanightwalk"
+
+[[variants]]
+target = "riscv"
+package = "dist/market/riscv/aster.chromanightwalk.ast"
+resources = "dist/market/riscv/resources"
+boards = ["osptek-p4-st7102"]
+screens = [[480, 480]]

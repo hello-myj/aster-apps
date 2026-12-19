@@ -26,7 +26,9 @@ aster verify dist/riscv/aster.freedoom.ast
 aster deploy dist/riscv/aster.freedoom.ast --target riscv --port PORT --run
 ```
 
-将官方 Phase 1 的 `freedoom1.wad` 放在 SD 卡根目录，或应用私有的 `/aster/apps/aster.freedoom/data` 目录。测试所用为 0.13.0，SHA-256 `7323bcc168c5a45ff10749b339960e98314740a734c30d4b9f3337001f9e703d`。
+商城安装会一并下载关卡和音乐。手动安装时，将官方 Phase 1 的 `freedoom1.wad` 放在 SD 卡根目录，或应用私有的 `/aster/apps/aster.freedoom/data` 目录。游戏依次查找私有目录、SD 卡根目录和商城资源目录。测试所用为 0.13.0，SHA-256 `7323bcc168c5a45ff10749b339960e98314740a734c30d4b9f3337001f9e703d`。
+
+制作商城包时，把上游发行版中的 `freedoom1.wad`、`COPYING.txt`、`CREDITS.txt` 和 `CREDITS-MUSIC.txt` 放到 `artifacts/free-data/`，准备好引擎和下文的配乐后，在工程目录运行 `python ../tools/build-store-variants.py Freedoom`。
 
 将 `PORT` 换成开发板串口。安装包包含程序、桌面图标和汉化字形。配乐可用 `python tools/render_music.py --soundfont /path/to/TimGM6mb.sf2` 通过 FluidSynth 和 FFmpeg 转换官方 WAD 中的 41 首 MIDI。Windows 可使用 WSL 内的工具。将生成的 MP3 放在 SD 卡根目录的 `freedoom-music/`。
 

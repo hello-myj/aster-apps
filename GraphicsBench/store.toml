@@ -1,0 +1,8 @@
+schema = 1
+id = "aster.graphicsbench"
+
+[[variants]]
+target = "riscv"
+package = "dist/market/riscv/aster.graphicsbench.ast"
+boards = ["osptek-p4-st7102"]
+screens = [[480, 480]]

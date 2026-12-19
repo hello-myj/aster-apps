@@ -4,7 +4,7 @@
 
 ## 局域网开局
 
-1. 在电脑上进入本目录，首次运行 `npm --prefix server ci` 安装服务依赖。服务需要 Node.js 22+ 和构建生成的 `server/layouts.json`。
+1. 电脑安装 Node.js 22 或更高版本，进入本目录，首次运行 `npm --prefix server ci` 安装依赖。仓库已附带三轮比赛的 [布局数据](server/layouts.json)，用商城版客户端联机无需在电脑上安装 Aster SDK。
 2. 执行 `node server/index.cjs`。服务默认监听 TCP `17881`，终端会打印可填写的 IPv4 地址。
 3. 设备与电脑连接同一局域网，在游戏主菜单点 **Multiplayer**。在 **Server** 一栏填电脑的局域网 IPv4 地址。同一台电脑上的两个模拟器可直接使用默认值 `127.0.0.1`。
 4. 一名玩家点 **Create Room**，其他玩家点 **Join Room** 并输入四位房间码。两至四人到齐后，房主点 **Start Match**。

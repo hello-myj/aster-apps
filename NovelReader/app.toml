@@ -8,6 +8,7 @@ abi_min = "4.6"
 aot = true
 optimize = "Os"
 category = "tool"
+icon = "assets/icon.bin"
 stack = 32768
 initial_memory = 524288
 max_memory = 4194304

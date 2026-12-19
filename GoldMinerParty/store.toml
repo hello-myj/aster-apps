@@ -1,0 +1,16 @@
+schema = 1
+id = "aster.goldminer.party"
+
+[[variants]]
+target = "riscv"
+package = "dist/market/riscv/aster.goldminer.party.ast"
+resources = "dist/market/riscv/resources"
+boards = ["osptek-p4-st7102"]
+screens = [[480, 480]]
+
+[[variants]]
+target = "xtensa"
+package = "dist/market/xtensa/aster.goldminer.party.ast"
+resources = "dist/market/xtensa/resources"
+boards = ["aster.esp32s3.lckfb"]
+screens = [[320, 240]]

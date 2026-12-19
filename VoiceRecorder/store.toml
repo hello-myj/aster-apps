@@ -1,0 +1,8 @@
+schema = 1
+id = "aster.recorder"
+
+[[variants]]
+target = "riscv"
+package = "dist/market/riscv/aster.recorder.ast"
+boards = ["osptek-p4-st7102", "fakepod-s31"]
+screens = [[480, 480], [460, 460]]
