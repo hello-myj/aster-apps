@@ -10,6 +10,11 @@ const { loadPackage } = require('../../../aster-sim/src/package');
 const { MemoryFS } = require('../../../aster-sim/src/memory-fs');
 const file = path.resolve(process.argv[2] || 'AppStore/build/sim/riscv/dist/riscv/aster.store.ast');
 const pkg = loadPackage(file);
+// Optional previous package: exercise its actual WASM against the new,
+// unmodified AST (including hardware target and app manifest).
+const previous = process.argv[3] ? loadPackage(path.resolve(process.argv[3])) : null;
+const target = previous ? pkg.manifest.target_id : 'wasm';
+let board = 'aster.simulator';
 const channel = 'https://aster-releases.obs.cn-south-1.myhuaweicloud.com/aster-source.json';
 const release = 'https://store-tests.invalid/r1';
 const key = 'e'.repeat(64);
@@ -34,9 +39,9 @@ const server = http.createServer((req, res) => {
     send({ schema: 1, board: 'aster.simulator', target: 'wasm', total: 0, next: -1, items: [] });
   } else if (route === '/channel') {
     send({schema: 1, kind: 'aster-static-source', base_url: release});
-  } else if (route === '/r1/setup-aster.simulator-wasm.json') {
-    send({schema: 2, board: mode === 'wrong-board' ? 'unknown' : 'aster.simulator',
-      target: 'wasm', files: 11, abi_min: 0x40300, features: 3, width, height, release: key});
+  } else if (route === `/r1/setup-${board}-${target}.json`) {
+    send({schema: 2, board: mode === 'wrong-board' ? 'unknown' : board,
+      target, files: 11, abi_min: 0x40300, features: 3, width, height, release: key});
   } else if (route === '/r1/setup-' + key + '-10.json') {
     send({schema: 1, kind: 'store', index: 10, path: 'store/package.ast', bytes: blob.length,
       sha256: sha, url: 'blob-' + sha});
@@ -67,19 +72,29 @@ async function until(h, ready) {
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   base = 'http://127.0.0.1:' + server.address().port;
-  for (mode of ['upgrade', 'portrait', 'current', 'older', 'wrong-board', 'wrong-id', 'bad-sha', 'cancel']) {
-    width = mode === 'portrait' ? 240 : 480;
-    height = mode === 'portrait' ? 320 : 480;
+  const modes = ['upgrade', 'portrait', 'current', 'older', 'wrong-board', 'wrong-id', 'bad-sha', 'cancel'];
+  if (previous) {
+    assert.equal(previous.manifest.target_id, target);
+    assert(['riscv', 'xtensa'].includes(target));
+    modes.splice(0, modes.length, ...(target === 'xtensa' ? ['portrait'] : ['upgrade', 'hifi']));
+  }
+  for (mode of modes) {
+    width = mode === 'portrait' ? 240 : mode === 'hifi' ? 460 : 480;
+    height = mode === 'portrait' ? 320 : width;
+    if (previous) board = mode === 'portrait' ? 'aster.esp32s3.lckfb'
+      : mode === 'hifi' ? 'fakepod-s31' : 'osptek-p4-st7102';
     ranges = [];
-    const current = pkg.manifest.version;
+    const current = (previous || pkg).manifest.version;
     const [a,b,c] = current.split('.').map(Number);
-    const newer = [a,b,c+1].join('.');
-    blob = packageFor(mode === 'older' ? '0.0.1' : mode === 'current' ? current : newer,
+    const newer = previous ? pkg.manifest.version : [a,b,c+1].join('.');
+    blob = previous ? fs.readFileSync(file)
+           : packageFor(mode === 'older' ? '0.0.1' : mode === 'current' ? current : newer,
                       mode === 'wrong-id' ? 'other.game' : 'aster.store');
     sha = digest(blob);
-    const running = {...pkg, manifest:{...pkg.manifest, orientation:width < height ? 'portrait' : 'landscape'}};
+    const running = previous || {...pkg, manifest:{...pkg.manifest, orientation:width < height ? 'portrait' : 'landscape'}};
     const catalog = [running];
-    const h = new Host(running, {width, height, network:true, noAudio:true, catalog, memoryStorage:new MemoryFS()});
+    const deviceProfile = previous ? {board, platform:'desktop', arch:target === 'xtensa' ? 1 : 3} : undefined;
+    const h = new Host(running, {width, height, network:true, noAudio:true, catalog, deviceProfile, memoryStorage:new MemoryFS()});
     // Only redirect transport in the test. Guest sees the production HTTPS
     // channel even though its normal catalog is configured to another URL.
     const original = h.http.text.bind(h.http);
@@ -94,6 +109,7 @@ async function until(h, ready) {
     try {
       h.start();
       await until(h, () => logged(/STORE page/));
+      assert.equal(ranges.length, 0);
       tap(h, 32, height - 30);
       tap(h, width - 45, 14);
       await until(h, () => logged(/STORE (self-update|update check:)/));
@@ -103,7 +119,7 @@ async function until(h, ready) {
         assert.equal(ranges.length, 1);
         assert.deepEqual(ranges[0], [0, 4095]);
         assert(logged(new RegExp('available=' + (['older','current'].includes(mode) ? 0 : 1))));
-        if (['upgrade','portrait','bad-sha'].includes(mode)) {
+        if (['upgrade','portrait','hifi','bad-sha'].includes(mode)) {
           tap(h, width - 50, height - 30);
           await until(h, () => h.pendingInstall || logged(/STORE FAIL/));
           if (mode === 'bad-sha') assert(logged(/STORE FAIL/));
@@ -112,6 +128,10 @@ async function until(h, ready) {
             h.stop();
             h.completeInstall();
             assert.equal(catalog[0].manifest.version, newer);
+            if (previous) {
+              assert.deepEqual(catalog[0].wasm, pkg.wasm);
+              console.log(`PASS Store upgrade ${board} ${target}: ${current} -> ${newer}`);
+            }
           }
         } else {
           tap(h, 40, height - 30);
@@ -121,5 +141,5 @@ async function until(h, ready) {
       }
     } finally { h.stop(); }
   }
-  console.log('PASS Store self-update: normal/portrait, newer/equal/older, identity, board, SHA-256 and cancellation');
+  if (!previous) console.log('PASS Store self-update: normal/portrait, newer/equal/older, identity, board, SHA-256 and cancellation');
 })().catch(e => { console.error(e); process.exitCode = 1; }).finally(() => server.close());

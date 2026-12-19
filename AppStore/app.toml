@@ -2,7 +2,7 @@
 id = "aster.store"
 name = "Aster 商城"
 description = "把新发现装进口袋。"
-version = "0.3.4"
+version = "0.3.5"
 orientation = "landscape"
 icon = "assets/icon.bin"
 abi = "4.3.0"

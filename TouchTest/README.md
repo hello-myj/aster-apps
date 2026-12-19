@@ -1,6 +1,6 @@
 # 多指触控测试
 
-2026-11-22 的[公网商城快照](https://github.com/hello-myj/aster-releases/blob/main/docs/obs-distribution.md)中，三块板均为 1.0.1，触点数量以各板输入驱动上报值为准。
+1.0.2 更新桌面图标和简介，三款设备沿用 1.0.1 的程序代码。触点数量以各板输入驱动上报值为准。商城包可通过[兼容打包脚本](../tools/refresh-store-metadata.py)复现。
 
 实机商城适用设备为鱼鹰 P4C5、立创实战派和 FAKE POD NANO PRO。构建、资源路径和发布步骤见 [商城应用构建](../docs/market-apps.zh-CN.md)。无需独立资源文件。
 

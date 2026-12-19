@@ -1,8 +1,8 @@
 # 仙剑奇侠传 · Aster PAL
 
-公开商城当前分别提供鱼鹰 P4C5 的 0.13.0 和立创实战派的 0.12.3。选择安装包时也要使用其配套的 `resources` 与 `audio`；商城会一起安装。下面的原生文本绘制参数对应鱼鹰版。[各板发布记录](https://github.com/hello-myj/aster-releases/blob/main/docs/obs-distribution.md)
+商城简介更新分别使用鱼鹰 P4C5 的 0.13.1 和立创实战派的 0.12.4。鱼鹰保留 0.13.0 的原生文字层，立创保留 0.12.3 的引擎和内存配置。选择安装包时请使用配套的 `resources` 与 `audio`，商城会一起安装。下面的原生文本绘制参数对应鱼鹰版。[各板发布记录](https://github.com/hello-myj/aster-releases/blob/main/docs/obs-distribution.md)
 
-由旧 pal 0.11.x 工程迁入当前 APPS，应用 ID 为 `aster.pal`，版本 0.13.0，ABI 4.3。保留真实 PAL 引擎、完整 DOS 数据、简体文本；P4 使用独立的原生 UI 字体，lckfb 保留 Fusion Pixel 12px 字体。
+由旧 pal 0.11.x 工程迁入当前 APPS，应用 ID 为 `aster.pal`，ABI 4.3。保留真实 PAL 引擎、完整 DOS 数据、简体文本。P4 使用独立的原生 UI 字体，lckfb 保留 Fusion Pixel 12px 字体。
 
 - P4 / ST7102：480×480、RISC-V AOT；上方场景以最近邻像素风缩放到 480×300，文字用独立 18px 字形在目标像素网格绘制，菜单面板单独绘制，下方独立操作区。
 - lckfb / ESP32-S3：横屏 320×240、Xtensa AOT；320×200 游戏区及半透明按键。
@@ -18,6 +18,8 @@ P4 初始线性内存 5 MiB、上限 6 MiB、SDK 堆预算 768 KiB。0.13.0 的�
 用户已确认 lckfb 0.12.3 不再闪烁、操作正常。0.12.4 的 P4 原尺寸居中布局已停止采用。0.13.0 恢复场景放大，并分离原生文字与菜单：不把低分辨率文字先画到底图再放大；绘制记录跟随 SDL 备份、恢复和菜单像素缓冲，重绘时裁剪对应覆盖区域。字体离线生成，运行时无通用分配器或字体栅格化。
 
 ## 构建
+
+此次商城仅更新简介。要复现这两份安装包，在应用仓库根目录运行 `python tools/refresh-store-metadata.py --snapshot <obs-20261203-system-fonts 快照目录>`。该脚本校验已发布安装包的 SHA-256 并保留 WASM、AOT 和资源。下方源码编译流程使用当前源码版本，请勿用它代替立创 0.12.4 兼容包。
 
 依赖当前仓库旁的 `aster-sdk`、WASI Clang、匹配 CPU 的 WAMRC、Node.js 和 Binaryen 123。SDK 可通过 `ASTER_SDK` 指定，工具链遵循 SDK 的 `ASTER_WASI_SDK`、`ASTER_WAMRC`，Node 通过 `ASTER_NODE` 指定。在 `port` 执行 npm install 或 pnpm install，依赖由 package.json / pnpm-lock.yaml 管理。
 

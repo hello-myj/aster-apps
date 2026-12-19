@@ -38,7 +38,7 @@ static aster_gfx_cmd_t commands[128];
 static uint8_t arena[4096];
 static char server[192] = STORE_URL, edit[192], target[16], query[256], url[1024], headers[160];
 static char static_base[192];
-static int extended_catalog;
+static char catalog_prefix[sizeof("extended-")];
 static uint32_t admission_started;
 static store_rate download_rate;
 static char custom_server[192];
@@ -390,7 +390,7 @@ static void refresh(void)
     catalog_ready = catalog_tail = 0;
     view = LIST;
     static_base[0] = 0;
-    extended_catalog = 0;
+    catalog_prefix[0] = 0;
     size_t n = strlen(server);
     wanted = n >= 5 && equals(server + n - 5, ".json") ? SOURCE : CATALOG;
     message("正在获取兼容应用", 0);
@@ -522,6 +522,38 @@ static int read_update_metadata(int kind)
     return 0;
 }
 
+static int matches_device(uint32_t abi, uint32_t flags)
+{
+    return (device.abi_version >> 16) == (abi >> 16) && device.abi_version >= abi &&
+           (device.feature_flags & flags) == flags;
+}
+
+/* The source orders compatible views by preference. Only the first base page
+ * may select one. Keep the prefix when paging in either direction. */
+static int select_catalog(void)
+{
+    uint32_t abi, flags;
+    int views = json_key(&doc, 0, "catalog_views");
+    if (views >= 0 && doc.tokens[views].type == '[') {
+        int at = views + 1;
+        for (int i = 0; i < doc.tokens[views].count; i++, at = doc.tokens[at].next) {
+            uint32_t id;
+            if (!number(at, "id", &id) && id >= 1 && id <= 999 &&
+                !number(at, "abi", &abi) && !number(at, "features", &flags) &&
+                matches_device(abi, flags)) {
+                aster_snprintf(catalog_prefix, sizeof(catalog_prefix), "v%u-", id);
+                return 1;
+            }
+        }
+    }
+    if (!number(0, "extended_abi", &abi) && !number(0, "extended_features", &flags) &&
+        matches_device(abi, flags)) {
+        copystr(catalog_prefix, "extended-");
+        return 1;
+    }
+    return 0;
+}
+
 static int read_catalog(void)
 {
     if (static_base[0]) {
@@ -529,11 +561,7 @@ static int read_catalog(void)
         if (text(0, "board", board, sizeof(board)) < 0 || !equals(board, device.board) ||
             text(0, "target", backend, sizeof(backend)) < 0 || !equals(backend, target))
             return -1;
-        uint32_t abi, flags;
-        if (!extended_catalog && catalog_page == 0 && !number(0, "extended_abi", &abi) &&
-            !number(0, "extended_features", &flags) && (device.abi_version >> 16) == (abi >> 16) &&
-            device.abi_version >= abi && (device.feature_flags & flags) == flags) {
-            extended_catalog = 1;
+        if (!catalog_prefix[0] && catalog_page == 0 && select_catalog()) {
             wanted = CATALOG;
             return 0;
         }
@@ -693,7 +721,10 @@ static int supported_requirements(int needs)
                                   "websocket",
                                   "audio-effects",
                                   "audio-effects-memory",
-                                  [ASTER_FEATURE_MEDIA_PLAYER] = "media-player"};
+                                  [ASTER_FEATURE_MEDIA_PLAYER] = "media-player",
+                                  /* Keep building with SDKs that predate ABI 4.7. */
+                                  [24] = "graphics-accel",
+                                  [25] = "cli"};
     if (needs < 0 || doc.tokens[needs].type != '[')
         return -1;
     int at = needs + 1;
@@ -912,7 +943,7 @@ static int start_request(void)
     else if (active == CATALOG) {
         if (static_base[0])
             aster_snprintf(url, sizeof(url), "%s/catalog-%s%s-%s-%d.json", static_base,
-                           extended_catalog ? "extended-" : "", device.board, target, catalog_page);
+                           catalog_prefix, device.board, target, catalog_page);
         else
             aster_snprintf(url, sizeof(url), "%s/v1/catalog?%s&page=%d", server, query,
                            catalog_page);

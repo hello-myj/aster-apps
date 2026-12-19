@@ -18,7 +18,20 @@ const resource = Buffer.alloc(65536, 37),
   payloads = [program, resource],
   release = '1'.repeat(64);
 const digest = data => crypto.createHash('sha256').update(data).digest('hex');
-let base, mode, hits, extendedHits;
+let base, mode, hits, extendedHits, tiers;
+const views = [
+  { id: 0, abi: 0x040300, features: 0 },
+  { id: 1000, abi: 0x040300, features: 0 },
+  { id: 47, abi: 0x040700, features: (1 << 15) | (1 << 20) | (1 << 23) },
+  { id: 46, abi: 0x040600, features: (1 << 5) | (1 << 23) }
+];
+const tierCases = {
+  'good-47': [0x040700, [5, 23], '47'],
+  'good-46': [0x040600, [5, 23], '46'],
+  'good-45': [0x040500, [5, 23], 'extended'],
+  'good-missing-features': [0x040700, [], 'base'],
+  'good-missing-capture': [0x040600, [23], 'extended'],
+};
 const metadata = () => ({
   id: app.manifest.id,
   version: app.manifest.version,
@@ -26,7 +39,10 @@ const metadata = () => ({
   boards: [mode === 'wrong-board' ? 'wrong' : 'aster.simulator'],
   target: 'wasm',
   abi_min: [4, 1, 0],
-  requires: mode === 'good-media' ? ['display', 'touch', 'media-player'] : ['display', 'touch'],
+  requires: mode === 'good-media' ? ['display', 'touch', 'media-player']
+    : mode === 'good-47' ? ['display', 'touch', 'network', 'websocket']
+    : mode === 'good-46' ? ['display', 'touch', 'audio-in']
+    : ['display', 'touch'],
   screens: [[480, 480]]
 });
 const server = http.createServer((req, res) => {
@@ -39,7 +55,9 @@ const server = http.createServer((req, res) => {
     return;
   }
   const extended = url.pathname.endsWith('/catalog-extended-aster.simulator-wasm-0.json');
-  if (extended || url.pathname.endsWith('/catalog-aster.simulator-wasm-0.json')) {
+  const tier = url.pathname.match(/\/catalog-v(\d+)-aster\.simulator-wasm-0\.json$/);
+  if (tier || extended || url.pathname.endsWith('/catalog-aster.simulator-wasm-0.json')) {
+    tiers.push(tier ? tier[1] : extended ? 'extended' : 'base');
     if (extended) extendedHits++;
     res.end(
       JSON.stringify({
@@ -49,6 +67,8 @@ const server = http.createServer((req, res) => {
         ...(!extended && ['good-media', 'good-no-media'].includes(mode)
           ? { extended_abi: 0x040100, extended_features: 1 << 23 }
           : {}),
+        // Repeat these on the selected page to guard against redirect loops.
+        ...(tierCases[mode] ? {catalog_views: views, extended_abi: 0x040500, extended_features: 1 << 23} : {}),
         total: mode === 'good-media' && !extended ? 0 : 1,
         next: -1,
         items: mode === 'good-media' && !extended ? [] : [
@@ -116,8 +136,10 @@ const tap = (h, x, y) => {
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   base = `http://127.0.0.1:${server.address().port}`;
-  for (mode of ['good', 'good-legacy-url', 'good-busy', 'good-media', 'good-no-media', 'wrong-board', 'corrupt']) {
+  for (mode of ['good', 'good-legacy-url', 'good-busy', 'good-media', 'good-no-media',
+                ...Object.keys(tierCases), 'wrong-board', 'corrupt']) {
     hits = extendedHits = 0;
+    tiers = [];
     const catalog = [pkg],
       memoryStorage = new MemoryFS();
     const h = new Host(pkg, {
@@ -129,6 +151,20 @@ const tap = (h, x, y) => {
       memoryStorage
     });
     if (mode === 'good-media') h.features.add(23);
+    if (tierCases[mode]) {
+      const [abi, features] = tierCases[mode];
+      for (const bit of features) h.features.add(bit);
+      const imports = h.imports.bind(h);
+      h.imports = () => {
+        const env = imports(), info = env.aster_system_get_info;
+        env.aster_system_get_info = (p, n) => {
+          const result = info(p, n);
+          if (!result) h.u32(p + 8, abi);
+          return result;
+        };
+        return env;
+      };
+    }
     if (mode === 'good-busy') {
       const open = h.netabi.open.bind(h.netabi);
       let attempts = 0;
@@ -156,7 +192,10 @@ const tap = (h, x, y) => {
       }
       if (mode.startsWith('good')) {
         assert(h.pendingInstall, JSON.stringify(h.logs));
-        assert.equal(extendedHits, mode === 'good-media' ? 1 : 0);
+        if (tierCases[mode]) {
+          const name = tierCases[mode][2];
+          assert.deepEqual(tiers, name === 'base' ? ['base'] : ['base', name], mode);
+        } else assert.equal(extendedHits, mode === 'good-media' ? 1 : 0);
         assert.equal(hits, 2);
         h.stop();
         h.completeInstall();
@@ -177,7 +216,7 @@ const tap = (h, x, y) => {
     }
   }
   console.log(
-    'PASS static source: pinned release, opaque ETag, package/resource install, incompatible hardware and corrupt payload rejected'
+    'PASS static source: ABI/feature views and legacy fallback, pinned release, package/resource install and corruption checks'
   );
 })()
   .catch(e => {

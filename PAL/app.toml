@@ -2,7 +2,7 @@
 id = "aster.pal"
 name = "仙剑奇侠传"
 description = "剑入江湖，情留人间。"
-version = "0.13.0"
+version = "0.13.1"
 abi = "4.3.0"
 abi_min = "4.3"
 orientation = "landscape"

@@ -23,10 +23,15 @@ def main():
     p.add_argument('--app', action='append', default=[])
     p.add_argument('--catalog', type=Path, help='Complete public catalog JSON configuration')
     p.add_argument('--skip-build', action='store_true')
+    p.add_argument('--store-dist', type=Path, help='Use prebuilt compatible Store packages with --skip-build')
+    p.add_argument('--resource-version', default='1.1.0')
     a = p.parse_args()
     a.sdk = a.sdk.resolve()
     a.firmware = a.firmware.resolve()
     a.output = a.output.resolve()
+    if a.store_dist and not a.skip_build:
+        p.error('--store-dist requires --skip-build')
+    store_dist = a.store_dist or ROOT / 'AppStore/dist'
     selected = a.app or ['TouchTest']
     if a.catalog:
         if a.app:
@@ -76,10 +81,10 @@ def main():
         setup_server.publish(
             work / 'setup',
             a.firmware / 'resources/fonts',
-            ROOT / f'AppStore/dist/{target}/aster.store.ast',
+            store_dist / target / 'aster.store.ast',
             board,
             target,
-            '1.1.0',
+            a.resource_version,
             channel,
             [screen],
         )
