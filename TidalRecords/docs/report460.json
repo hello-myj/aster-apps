@@ -1,0 +1,100 @@
+{
+  "width": 460,
+  "frames": 1671,
+  "actions": 576,
+  "music": 9,
+  "fx": 630,
+  "peakBytes": 2097152,
+  "rows": [
+    {
+      "level": 1,
+      "moves": 2,
+      "stars": 3
+    },
+    {
+      "level": 2,
+      "moves": 3,
+      "stars": 3
+    },
+    {
+      "level": 3,
+      "moves": 3,
+      "stars": 3
+    },
+    {
+      "level": 4,
+      "moves": 3,
+      "stars": 3
+    },
+    {
+      "level": 5,
+      "moves": 2,
+      "stars": 3
+    },
+    {
+      "level": 6,
+      "moves": 4,
+      "stars": 3
+    },
+    {
+      "level": 7,
+      "moves": 2,
+      "stars": 3
+    },
+    {
+      "level": 8,
+      "moves": 6,
+      "stars": 3
+    },
+    {
+      "level": 9,
+      "moves": 4,
+      "stars": 3
+    },
+    {
+      "level": 10,
+      "moves": 3,
+      "stars": 3
+    },
+    {
+      "level": 11,
+      "moves": 5,
+      "stars": 3
+    },
+    {
+      "level": 12,
+      "moves": 5,
+      "stars": 3
+    },
+    {
+      "level": 13,
+      "moves": 4,
+      "stars": 3
+    },
+    {
+      "level": 14,
+      "moves": 8,
+      "stars": 3
+    },
+    {
+      "level": 15,
+      "moves": 7,
+      "stars": 3
+    },
+    {
+      "level": 16,
+      "moves": 6,
+      "stars": 3
+    },
+    {
+      "level": 17,
+      "moves": 6,
+      "stars": 3
+    },
+    {
+      "level": 18,
+      "moves": 9,
+      "stars": 3
+    }
+  ]
+}

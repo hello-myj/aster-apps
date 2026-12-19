@@ -101,3 +101,7 @@ DoomGeneric 按上游 GPL 条款编译。使用的 Freedoom Phase 1 0.13.0 IWAD 
 ## ChromaRush / 極彩夜行·破色
 
 城市图集、配乐和音效沿用《極彩夜行》的素材，战斗原图和构建步骤见[项目说明](ChromaRush/README.md)。Fusion Pixel Font 12px 字形子集随包附带 [SIL OFL 1.1 许可](ChromaRush/res/OFL.txt)。
+
+## TidalRecords / 潮汐唱片社
+
+游戏使用 Noto Sans SC 字形子集，随包附带 [SIL OFL 1.1 许可](TidalRecords/res/OFL.txt)。插画、编曲和音效的制作过程见[制作笔记](TidalRecords/docs/制作笔记.md)。

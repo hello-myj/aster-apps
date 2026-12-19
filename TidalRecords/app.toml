@@ -1,0 +1,27 @@
+[app]
+id = "aster.tidalrecords"
+name = "潮汐唱片社"
+description = "和小猫阿沫一起采集海岛声音，解锁绘本唱片，用一根手指作曲。"
+version = "1.0.0"
+abi_min = "4.5"
+aot = true
+optimize = "O3"
+orientation = "portrait"
+category = "game"
+stack = 49152
+initial_memory = 2097152
+max_memory = 3145728
+heap = 589824
+requires = ["display", "touch", "filesystem", "audio-out", "audio-effects"]
+permissions = ["fs"]
+supported_boards = ["fakepod-s31", "osptek-p4-st7102", "aster.simulator"]
+icon = "res/icon.bin"
+assets = [
+  "res/glyphs.bin", "res/OFL.txt", "res/pages.bin", "res/sprites.bin",
+  "res/0.mp3","res/1.mp3","res/2.mp3","res/3.mp3","res/4.mp3","res/5.mp3","res/6.mp3","res/7.mp3","res/8.mp3",
+  "res/fx0.wav","res/fx1.wav","res/fx2.wav","res/fx3.wav"
+]
+[sdk]
+target = "riscv"
+[build]
+cflags = ["-mbulk-memory","-Werror"]

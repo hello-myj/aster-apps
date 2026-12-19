@@ -1,0 +1,5 @@
+# Preserve the bundled license verbatim, including its original whitespace.
+res/OFL.txt -text -whitespace
+sim.cmd text eol=crlf
+*.cjs text eol=lf
+tools/player.html text eol=lf
