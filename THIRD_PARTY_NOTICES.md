@@ -97,3 +97,7 @@ DoomGeneric 按上游 GPL 条款编译。使用的 Freedoom Phase 1 0.13.0 IWAD 
 ## ChromaNightwalk / 極彩夜行
 
 游戏使用 Fusion Pixel Font 12px 中文点阵字形子集，随包附带 [SIL OFL 1.1 许可](ChromaNightwalk/res/OFL.txt)。工程保留[插画提示词](ChromaNightwalk/art/source/ai_requests.json)和[音乐、音效制作说明](ChromaNightwalk/audio/README.md)。
+
+## ChromaRush / 極彩夜行·破色
+
+城市图集、配乐和音效沿用《極彩夜行》的素材，战斗原图和构建步骤见[项目说明](ChromaRush/README.md)。Fusion Pixel Font 12px 字形子集随包附带 [SIL OFL 1.1 许可](ChromaRush/res/OFL.txt)。

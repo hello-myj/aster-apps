@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "step_ms": 34,
+  "seed": 107,
+  "frames": 107,
+  "events": [
+    {
+      "type": "touch",
+      "action": 1,
+      "x": 240,
+      "y": 350,
+      "frame": 7
+    },
+    {
+      "type": "touch",
+      "action": 3,
+      "x": 240,
+      "y": 350,
+      "frame": 8
+    },
+    {
+      "type": "touch",
+      "action": 1,
+      "x": 320,
+      "y": 423,
+      "frame": 16
+    },
+    {
+      "type": "touch",
+      "action": 3,
+      "x": 320,
+      "y": 423,
+      "frame": 17
+    },
+    {
+      "type": "touch",
+      "action": 1,
+      "x": 220,
+      "y": 429,
+      "frame": 25
+    },
+    {
+      "type": "touch",
+      "action": 3,
+      "x": 220,
+      "y": 429,
+      "frame": 26
+    },
+    {
+      "type": "touch",
+      "action": 1,
+      "x": 300,
+      "y": 245,
+      "frame": 34
+    },
+    {
+      "type": "touch",
+      "action": 3,
+      "x": 300,
+      "y": 245,
+      "frame": 35
+    },
+    {
+      "type": "touch",
+      "action": 1,
+      "x": 150,
+      "y": 279,
+      "frame": 43
+    },
+    {
+      "type": "touch",
+      "action": 2,
+      "x": 150,
+      "y": 191,
+      "frame": 46
+    },
+    {
+      "type": "touch",
+      "action": 2,
+      "x": 240,
+      "y": 191,
+      "frame": 49
+    },
+    {
+      "type": "touch",
+      "action": 3,
+      "x": 240,
+      "y": 191,
+      "frame": 51
+    }
+  ]
+}
