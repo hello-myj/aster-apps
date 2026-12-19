@@ -4,6 +4,7 @@ Aster 应用项目集合：一个应用对应一个独立文件夹，项目代�
 
 ## 应用与支持设备
 
+- [極彩夜行](ChromaNightwalk/README.md) 是鱼鹰 P4C5 上的俯视角动作游戏。切换三色武器击碎色盾，在夜行途中收集芯片、选择路线并挑战城区首领。
 - [3D 基准测试](GraphicsBench/README.md) 使用 ABI 4.7 的可选图形加速，分别报告光栅绘制和实际场景帧率。可在同一设备上切换加速与软件路径。
 - [自由毁灭 · Freedoom](Freedoom/README.md) 用 DoomGeneric 在鱼鹰 P4C5 上动态加载完整 Phase 1 单人战役，包含四章共 36 关，支持简体中文、触屏和 SD 卡存档。
 - [录音机](VoiceRecorder/README.md) 使用 ABI 4.6 连续麦克风接口，将 WAV 写入 SD 卡并支持回听。

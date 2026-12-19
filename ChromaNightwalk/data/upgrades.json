@@ -1,0 +1,25 @@
+{
+  "comment": "Permanent base upgrades bought with pigment. stat uses the same names as chips.json; per = value added per level; cost = price of level 1; step = price increase per level.",
+  "upgrades": [
+    { "key": "vital",    "name": "体魄",       "desc": "生命上限 +5",            "stat": "hp_flat",        "per": 5,   "max": 10, "cost": 40,  "step": 25 },
+    { "key": "power",    "name": "火力",       "desc": "伤害 +3%",               "stat": "dmg_pct",        "per": 3,   "max": 10, "cost": 50,  "step": 30 },
+    { "key": "swift",    "name": "迅捷",       "desc": "移动速度 +2%",           "stat": "move_pct",       "per": 2,   "max": 5,  "cost": 60,  "step": 40 },
+    { "key": "dash",     "name": "冲刺",       "desc": "冲刺冷却 -4%",           "stat": "dash_cd_pct",    "per": -4,  "max": 5,  "cost": 60,  "step": 40 },
+    { "key": "bottle",   "name": "色料瓶",     "desc": "色料获取 +5%",           "stat": "pigment_pct",    "per": 5,   "max": 10, "cost": 45,  "step": 25 },
+    { "key": "haggle",   "name": "议价",       "desc": "商店价格 -3%",           "stat": "discount_pct",   "per": 3,   "max": 5,  "cost": 70,  "step": 45 },
+    { "key": "reroll",   "name": "重掷",       "desc": "重掷次数 +1",            "stat": "reroll",         "per": 1,   "max": 3,  "cost": 90,  "step": 90 },
+    { "key": "aid",      "name": "急救包",     "desc": "开局携带回复道具 +1",    "stat": "start_heal",     "per": 1,   "max": 3,  "cost": 80,  "step": 70 },
+    { "key": "revive",   "name": "备用色谱",   "desc": "每次夜行复活 +1",        "stat": "revive",         "per": 1,   "max": 1,  "cost": 600, "step": 0 },
+    { "key": "cooldown", "name": "冷凝",       "desc": "技能冷却 -4%",           "stat": "skill_cd_pct",   "per": -4,  "max": 5,  "cost": 70,  "step": 45 },
+    { "key": "crit",     "name": "眼力",       "desc": "暴击率 +2%",             "stat": "crit_pct",       "per": 2,   "max": 5,  "cost": 80,  "step": 50 },
+    { "key": "impact",   "name": "破盾",       "desc": "破盾伤害 +5%",           "stat": "break_pct",      "per": 5,   "max": 5,  "cost": 80,  "step": 50 },
+    { "key": "magnet",   "name": "磁吸",       "desc": "拾取范围 +10%",          "stat": "pickup_pct",     "per": 10,  "max": 5,  "cost": 40,  "step": 25 },
+    { "key": "purse",    "name": "起始色料",   "desc": "开局色料 +20",           "stat": "start_pigment",  "per": 20,  "max": 5,  "cost": 50,  "step": 30 },
+    { "key": "slot",     "name": "芯片槽",     "desc": "可装备芯片 +1",          "stat": "chip_slot",      "per": 1,   "max": 2,  "cost": 400, "step": 500 },
+    { "key": "luck",     "name": "幸运",       "desc": "高稀有度掉落更容易",     "stat": "luck",           "per": 1,   "max": 3,  "cost": 120, "step": 100 },
+    { "key": "ward",     "name": "护色膜",     "desc": "每间房开场护盾 +3",      "stat": "ward",           "per": 3,   "max": 5,  "cost": 70,  "step": 45 },
+    { "key": "mend",     "name": "续航",       "desc": "每清空一间房回复 1 生命", "stat": "clear_heal",     "per": 1,   "max": 5,  "cost": 70,  "step": 45 },
+    { "key": "sharp",    "name": "调色精通",   "desc": "初始武器等级 +1",        "stat": "weapon_level",   "per": 1,   "max": 1,  "cost": 800, "step": 0 },
+    { "key": "combo",    "name": "连击",       "desc": "连击色料加成 +2%",       "stat": "combo_pct",      "per": 2,   "max": 5,  "cost": 60,  "step": 40 }
+  ]
+}

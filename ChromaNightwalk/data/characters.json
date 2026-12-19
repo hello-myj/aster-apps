@@ -1,0 +1,29 @@
+{
+  "comment": "Playable cast. Sprites: player_<key>_idle0/idle1/atk (48x48). Portraits: portrait_<key>. mods use the same stat names as chips.json. starters are three weapon keys, one per hue. unlock: free | district:<n> | clear | any.",
+  "characters": [
+    { "key": "rei",  "code": "REI",  "name": "苍崎 零",   "hue": "cyan",    "hp": 90,  "speed": 150, "skill": "afterimage", "skill_name": "瞬步", "skill_cd": 6000,
+      "skill_desc": "冲刺后留下青色残影，残影随后爆炸。", "passive": "疾走：移动速度 +8%", "mods": { "move_pct": 8 },
+      "starters": ["needle", "sakura_burst", "gold_bee"], "unlock": "free",
+      "bio": "前白律色彩技师，带走了最后一管青色样本。" },
+    { "key": "ryo",  "code": "RYO",  "name": "绯樱 燎",   "hue": "magenta", "hp": 120, "speed": 138, "skill": "spin",       "skill_name": "绯旋", "skill_cd": 8000,
+      "skill_desc": "大范围回旋斩，期间霸体。", "passive": "厚涂：生命上限 +20", "mods": { "hp_flat": 20 },
+      "starters": ["fang", "needle", "sand_rain"], "unlock": "free",
+      "bio": "调色间的武力担当，寡言，刀比话多。" },
+    { "key": "hina", "code": "HINA", "name": "黄泉 比奈", "hue": "yellow",  "hp": 85,  "speed": 140, "skill": "turrets",    "skill_name": "蜂巢", "skill_cd": 14000,
+      "skill_desc": "部署两台自动炮台，持续十秒。", "passive": "工蜂：技能冷却 -15%", "mods": { "skill_cd_pct": -15 },
+      "starters": ["gold_bee", "needle", "sakura_burst"], "unlock": "free",
+      "bio": "改装无人机的天才少女，话痨。" },
+    { "key": "saku", "code": "SAKU", "name": "橙 朔夜",   "hue": "orange",  "hp": 100, "speed": 152, "skill": "hook",       "skill_name": "钩锁", "skill_cd": 7000,
+      "skill_desc": "钩向最近的敌人并砸出范围冲击。", "passive": "惯性：冲刺距离 +20%", "mods": { "dash_dist_pct": 20 },
+      "starters": ["yellow_bolt", "fang", "tide_fan"], "unlock": "district:1",
+      "bio": "环状线上的飞索快递员，欠调色间人情。" },
+    { "key": "sui",  "code": "SUI",  "name": "绿川 翠",   "hue": "green",   "hp": 95,  "speed": 142, "skill": "mist",       "skill_name": "毒雾", "skill_cd": 12000,
+      "skill_desc": "留下腐蚀领域，持续伤害范围内的敌人。", "passive": "底漆：伤害 +6%", "mods": { "dmg_pct": 6 },
+      "starters": ["sand_rain", "crimson_lotus", "needle"], "unlock": "district:2",
+      "bio": "白盐区长大的化学家，把毒药当颜料用。" },
+    { "key": "shion","code": "SHION","name": "紫苑",      "hue": "purple",  "hp": 80,  "speed": 150, "skill": "phase",      "skill_name": "相位", "skill_cd": 15000,
+      "skill_desc": "短暂无敌并反射弹幕。", "passive": "折光：10% 的攻击视为克制色", "mods": { "prism_pct": 10 },
+      "starters": ["azure_lance", "night_nova", "swarm"], "unlock": "clear",
+      "bio": "没有人见过她的脸，包括她自己。" }
+  ]
+}

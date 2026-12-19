@@ -1,0 +1,12 @@
+# Local production notes, trial renders and generation service logs.
+/docs/tasks/
+/docs/DEV_GUIDE.md
+/art/source/ai/manifest.json
+/art/source/requests_*.json
+/audio/source/
+/tools/gen_ai_art.py
+/tools/_*.py
+
+# Regenerated glyph inventory and local play sessions.
+/res/font.manifest.json
+*.sav
