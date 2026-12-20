@@ -90,7 +90,7 @@
 - 双击 [dist/Play.html](dist/Play.html) 用 Edge 或 Chrome 离线运行。键盘和触控都支持。若出现文件预览，请在浏览器中打开该文件。
 - 双击 [sim.cmd](sim.cmd) 从新版 Aster Desktop 启动 480×480 系统模拟，首选本地 4e3835f 版本。需要 PySide6 和 Node 22+。详见[模拟器环境](docs/desktop-47.md)。
 - [旧版灰港实战](dist/GrayHarbor.mp4) 来自模拟器输出的画面，声音按实际游戏事件离线混合。录制为自动回放，约 29 秒。
-- [P4C5 安装包](dist/riscv/osptek-p4/aster.chromaimpact.ast) 同时包含便携 WASM 和 RV32 AOT。素材随包安装。应用 ID 为 `aster.chromaimpact`，不会覆盖 ChromaNightwalk 或 ChromaRush。
+- [P4C5 安装包](dist/riscv/osptek-p4/aster.chromaimpact.ast) 同时包含便携 WASM 和 RV32 AOT。素材随包安装。应用 ID 为 `aster.chromaimpact`。
 
 | 动作 | 键盘 | 触屏 |
 |---|---|---|
@@ -146,7 +146,7 @@ python -u tools/p4.py --port COM11
 
 ## 素材和来源
 
-- 原版 ChromaNightwalk 提供 9 首配乐、菜单与结算音效、城市和叙事插画。用 `node tools/art.cjs` 从同级 ChromaNightwalk/res/illus 重新编译城市图集、图标。索引画面在场景切换时展开。
+- [城市、剧情和人物插画](art/city)共 27 张，配乐和音效位于 `res/audio`。在本工程目录执行 `node tools/art.cjs`，从这些插画和 `art/cast.png` 重新生成城市图集与图标。索引画面在场景切换时展开。
 - 内置 image_gen 生成的动作图集原图见 [零](art/rei.png)、[街头对手](art/rivals.png) 和 [首领原图](art/cast.png)。[动作提示词](art/FIGHTERS.md) 和 [首领提示词](art/PROMPT.md) 记录生成内容。`node tools/fights.cjs` 为每帧设置脚底锚点、剔除透明间隙并编译 RGB565 像素行。
 - [战斗音效说明](docs/sound.md) 记录四路近身效果的合成和混音。`python tools/sound.py` 可重新合成。
 - [扩充美术与提示词](art/EXPANSION.md) 记录六幅新内景、两名新主角的分解动作、四类敌人和六名居民。用 `node tools/fights.cjs`、`node tools/districts.cjs`、`node tools/boss.cjs` 生成游戏数据。[首领制作说明](docs/boss.md) 记录了六名首领的动作帧和特殊效果。
@@ -255,7 +255,7 @@ USB 读卡器写入 22,691,184 字节用时 7.7 秒，文件 SHA-256 与本地�
 
 ### 1.0.1 旧版实机记录
 
-鱼鹰 P4C5，板型 `osptek-p4-st7102`，ABI 4.7，串口 COM11。1.0.1 的 10,967,480 字节安装包经设备 CRC 校验通过，安装了 21 个资源文件。应用从自身目录加载 RISC-V AOT，演练后仍为运行状态。原版 `aster.chromanightwalk` 独立保留。
+鱼鹰 P4C5，板型 `osptek-p4-st7102`，ABI 4.7，串口 COM11。1.0.1 的 10,967,480 字节安装包经设备 CRC 校验通过，安装了 21 个资源文件。应用从自身目录加载 RISC-V AOT，演练后仍为运行状态。
 
 | 板端自动演练 | 采样时长 | 成功提交 | 失败 | 每帧绘制均值范围 | 每帧提交均值范围 |
 |---|---:|---:|---:|---:|---:|

@@ -94,13 +94,9 @@ PAL 的 P4 原生 UI 字体由固定版本 Aster 18px cpfont 子集生成，基�
 
 DoomGeneric 按上游 GPL 条款编译。使用的 Freedoom Phase 1 0.13.0 IWAD 和桌面图标遵循上游 BSD 条款。中文界面使用 Fusion Pixel Font 的 OFL-1.1 字形子集。配乐使用上游 MIDI 与另行提供的 SoundFont 生成。保留各资源对应的版权与许可，见 [Freedoom 来源说明](Freedoom/README.md#第三方来源) 和 [图标许可](Freedoom/assets/COPYING-FREEDOOM.txt)。
 
-## ChromaNightwalk / 極彩夜行
+## ChromaImpact / 極彩夜行·重击
 
-游戏使用 Fusion Pixel Font 12px 中文点阵字形子集，随包附带 [SIL OFL 1.1 许可](ChromaNightwalk/res/OFL.txt)。工程保留[插画提示词](ChromaNightwalk/art/source/ai_requests.json)和[音乐、音效制作说明](ChromaNightwalk/audio/README.md)。
-
-## ChromaRush / 極彩夜行·破色
-
-城市图集、配乐和音效沿用《極彩夜行》的素材，战斗原图和构建步骤见[项目说明](ChromaRush/README.md)。Fusion Pixel Font 12px 字形子集随包附带 [SIL OFL 1.1 许可](ChromaRush/res/OFL.txt)。
+游戏使用 Fusion Pixel Font 12px 中文点阵字形子集。保留随包的 [SIL OFL 1.1 许可](ChromaImpact/res/OFL.txt) 和[声音素材说明](ChromaImpact/res/efforts.txt)。[城市及人物插画](ChromaImpact/art/city)与游戏源码一起维护。
 
 ## TidalRecords / 潮汐唱片社
 

@@ -1,3 +1,0 @@
-*.sh text eol=lf
-*.pak binary
-res/OFL.txt text eol=crlf

@@ -19,7 +19,7 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = ("NovelReader", "VoiceRecorder", "TidalRecords", "GraphicsBench",
-            "ChromaNightwalk", "ChromaRush", "ChromaImpact", "Freedoom", "GoldMinerParty")
+            "ChromaImpact", "Freedoom", "GoldMinerParty")
 
 
 def freedoom_data(project):

@@ -1,6 +1,6 @@
 # 重击 / 动作原画
 
-内置 image_gen 生成的透明图集。每帧由引擎按动作阶段选取。零的造型来自 ChromaNightwalk 的 portrait_rei.png。
+内置 image_gen 生成的透明图集。每帧由引擎按动作阶段选取。零的造型参照[零的肖像](city/portrait_rei.png)。
 
 ## rei.png
 

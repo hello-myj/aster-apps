@@ -1,4 +1,4 @@
-// Compile the original game's print art into indexed, seekable pages.
+// Compile the game's print art into indexed, seekable pages.
 // Pixel expansion, including the cold grey palette, happens once per scene.
 const {PNG}=require('../../../aster-sim/node_modules/pngjs')
 const {readFileSync:read,writeFileSync:write}=require('node:fs')
@@ -9,7 +9,7 @@ const pages=['title','bg_hub','bg_district1','bg_district2','bg_district3','bg_d
   'bg_district5','bg_boss','bg_ending',...Array.from({length:12},(_,i)=>'cg_'+String(i+1).padStart(2,'0')),
   ...['rei','ryo','hina','saku','sui','shion'].map(n=>'portrait_'+n)]
 write('res/city.bin',Buffer.concat(pages.map((k,i)=>{
-  const {data,width,height}=PNG.sync.read(read('../ChromaNightwalk/res/illus/'+k+'.png'))
+  const {data,width,height}=PNG.sync.read(read('art/city/'+k+'.png'))
   const count=width*height
   if(count!==(i<9?230400:i<21?153600:76800))throw Error(k)
   const page=Buffer.alloc(384+count), pal=new Map()

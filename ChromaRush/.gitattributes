@@ -1,3 +1,0 @@
-# Keep the packaged font notice byte-identical on all platforms.
-res/OFL.txt text eol=crlf
-*.cjs text eol=lf
