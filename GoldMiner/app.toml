@@ -2,9 +2,9 @@
 id = "aster.goldminer"
 name = "黄金矿工"
 description = "摇钩拾金，重温旧日午后的闪光。"
-version = "0.2.0"
-abi = "4.2.0"
-abi_min = "4.1"
+version = "0.2.1"
+abi = "4.7.0"
+abi_min = "4.7"
 aot = true
 optimize = "Os"
 orientation = "landscape"

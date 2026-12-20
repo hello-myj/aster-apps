@@ -17,7 +17,7 @@ Aster 应用项目集合：一个应用对应一个独立文件夹，项目代�
 
 商城按设备上报的板型、AOT 架构、ABI、能力和屏幕筛选版本。鱼鹰光电 P4C5 与 FAKE POD NANO PRO 同为 RISC-V，商城仍使用各自的板型 ID。
 
-- [Aster 音乐](HiFiPlayer/README.md) 支持鱼鹰光电 P4C5 和 FAKE POD NANO PRO 的方屏、本地音乐和三种全屏动态歌词。鱼鹰在歌词页双击切换，FAKE POD 支持摇一摇和蓝牙音频。需要固件 ABI 4.5 和 `media-player` 服务。
+- [Aster 音乐](HiFiPlayer/README.md) 支持鱼鹰光电 P4C5 和 FAKE POD NANO PRO 的方屏、本地音乐和三种全屏动态歌词。鱼鹰在歌词页双击切换，FAKE POD 支持摇一摇和蓝牙音频。需要固件 ABI 4.7 和 `media-player` 服务。
 - [楚河·中国象棋](Xiangqi/README.md)、[黄金矿工](GoldMiner/README.md) 和 [仙剑奇侠传](PAL/README.md) 提供鱼鹰 P4C5 和立创 ESP32-S3 实战派两个架构的商城包。
 - [OutRun](OutRun/README.md) 和 [Pixel Wheels](PixelWheels/README.md) 同时支持这两块板。OutRun 在立创板可用倾斜转向，Pixel Wheels 使用屏幕按键。
 - [OpenOMF](OpenOMF/README.md) 和 [OpenTyrian](OpenTyrian/README.md) 的实机商城版本面向鱼鹰 P4C5，分别针对方屏设计格斗和射击操作区。
@@ -25,9 +25,9 @@ Aster 应用项目集合：一个应用对应一个独立文件夹，项目代�
 
 ## 构建、安装与分发
 
-商城程序由首次开机安装，0.3.4 起可在「设置 → 商城更新」检查 OBS 上适合本板的版本。各游戏和播放器独立更新，同一项目的两款板也可能处于不同版本，例如鱼鹰上的仙剑为 0.13.1、立创上的仙剑为 0.12.4。
+商城首次开机时安装。固件升级至 4.7.0 后，已有商城 0.3.4 或 0.3.5 的设备可在「设置 → 商城更新」安装 0.3.6。
 
-商城 0.3.5 会按固件 ABI 和能力选择目录。建议用固件 4.7.0 配套新版 RISC-V 应用。旧固件保留兼容目录。若固件不支持商城自身更新，可用串口安装对应架构的兼容商城包。
+正式目录统一要求固件 ABI 4.7，使用 SDK 4.7.0 的 RISC-V 和 Xtensa 编译器。请先更新固件。板型、屏幕和硬件能力仍按应用独立检查。
 
 每个应用目录有独立的 `app.toml`；`store.toml` 记录上架变体、资源目录及适用设备。应用需要的素材转换工具和第三方资源在各工程 README 中说明。已安装 SDK 的开发者可从本仓库根目录执行：
 

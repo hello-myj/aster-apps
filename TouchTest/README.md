@@ -1,6 +1,6 @@
 # 多指触控测试
 
-1.0.2 更新桌面图标和简介，三款设备沿用 1.0.1 的程序代码。触点数量以各板输入驱动上报值为准。商城包可通过[兼容打包脚本](../tools/refresh-store-metadata.py)复现。
+1.0.3 使用 SDK 4.7.0 构建 RISC-V 和 Xtensa 安装包。
 
 实机商城适用设备为鱼鹰 P4C5、立创实战派和 FAKE POD NANO PRO。构建、资源路径和发布步骤见 [商城应用构建](../docs/market-apps.zh-CN.md)。无需独立资源文件。
 

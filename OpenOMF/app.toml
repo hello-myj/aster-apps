@@ -2,10 +2,10 @@
 id = "aster.openomf"
 name = "OpenOMF"
 description = "钢铁交锋，重返旧日擂台。"
-version = "0.3.1"
+version = "0.3.2"
 icon = "assets/icon.bin"
-abi = "4.2.0"
-abi_min = "4.2"
+abi = "4.7.0"
+abi_min = "4.7"
 aot = true
 optimize = "Os"
 orientation = "landscape"

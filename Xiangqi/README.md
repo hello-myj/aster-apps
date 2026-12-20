@@ -14,7 +14,7 @@
 
 ## 构建
 
-商城 0.2.2 使用 [Linux x64 SDK 4.5.0](https://github.com/hello-myj/aster-sdk/releases/tag/sdk-v4.5.0) 构建两个目标，保证 RV32 安装包可以在 4.5 和 4.7 固件上加载。复现此版本时请使用该开发包内置的编译器。SDK 4.7 默认生成的按需内存 RV32 AOT 需要配套固件。
+商城 0.2.3 使用 SDK 4.7.0 构建两个目标，沿用 0.2.2 的难度设置和搜索策略。
 
 ```powershell
 aster build . --target riscv --aot

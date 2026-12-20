@@ -2,9 +2,9 @@
 id = "aster.goldminer.party"
 name = "黄金矿工 · 多人版"
 description = "经典关卡与单人闯关，加上 2–4 人局域网抢矿。"
-version = "0.1.1"
-abi = "4.2.0"
-abi_min = "4.1"
+version = "0.1.2"
+abi = "4.7.0"
+abi_min = "4.7"
 aot = true
 optimize = "Os"
 orientation = "landscape"

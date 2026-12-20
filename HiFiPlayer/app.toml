@@ -2,9 +2,9 @@
 id = "aster.hifi"
 name = "Aster 音乐"
 description = "让歌词随旋律起舞。"
-version = "0.4.29"
-abi = "4.5.0"
-abi_min = "4.5"
+version = "0.4.30"
+abi = "4.7.0"
+abi_min = "4.7"
 aot = true
 optimize = "Os"
 orientation = "portrait"

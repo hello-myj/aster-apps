@@ -23,14 +23,15 @@ def main():
     p.add_argument('--app', action='append', default=[])
     p.add_argument('--catalog', type=Path, help='Complete public catalog JSON configuration')
     p.add_argument('--skip-build', action='store_true')
-    p.add_argument('--store-dist', type=Path, help='Use prebuilt compatible Store packages with --skip-build')
-    p.add_argument('--resource-version', default='1.1.0')
+    p.add_argument('--store-dist', type=Path, help='Use prebuilt Store packages with --skip-build')
+    p.add_argument('--package-root', type=Path, help='Separate build outputs by project; keep resources in each project')
+    p.add_argument('--resource-version', default='1.3.0')
     a = p.parse_args()
     a.sdk = a.sdk.resolve()
     a.firmware = a.firmware.resolve()
     a.output = a.output.resolve()
-    if a.store_dist and not a.skip_build:
-        p.error('--store-dist requires --skip-build')
+    if (a.store_dist or a.package_root) and not a.skip_build:
+        p.error('Prebuilt package paths require --skip-build')
     store_dist = a.store_dist or ROOT / 'AppStore/dist'
     selected = a.app or ['TouchTest']
     if a.catalog:
@@ -117,9 +118,12 @@ def main():
                     env=os.environ | {'ASTER_WORKSPACE': str(app)},
                     check=True,
                 )
-            package = (app / v['package']).resolve(strict=True)
+            binary_root = (a.package_root / project).resolve(strict=True) if a.package_root else app
+            if a.package_root and not binary_root.is_relative_to(a.package_root.resolve()):
+                raise ValueError('Build path leaves package root')
+            package = (binary_root / v['package']).resolve(strict=True)
             resources = (app / v['resources']).resolve(strict=True) if v.get('resources') else None
-            if not package.is_relative_to(app) or (resources and not resources.is_relative_to(app)):
+            if not package.is_relative_to(binary_root) or (resources and not resources.is_relative_to(app)):
                 raise ValueError('Variant paths must stay inside the APP project')
             metadata = ast_metadata(package)
             if metadata['id'] != config['id'] or metadata['target'] != target:

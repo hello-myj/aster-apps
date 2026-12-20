@@ -2,9 +2,9 @@
 id = "aster.xiangqi"
 name = "楚河 · 中国象棋"
 description = "楚河汉界，落子有声。一局中国棋，一段闲时光。"
-version = "0.2.2"
-abi = "4.3.0"
-abi_min = "4.3"
+version = "0.2.3"
+abi = "4.7.0"
+abi_min = "4.7"
 aot = true
 optimize = "O3"
 orientation = "portrait"

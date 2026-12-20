@@ -2,9 +2,9 @@
 id = "aster.opentyrian"
 name = "OpenTyrian"
 description = "穿过星海与弹雨，重返像素银河。"
-version = "0.2.3"
-abi = "4.2.0"
-abi_min = "4.2"
+version = "0.2.4"
+abi = "4.7.0"
+abi_min = "4.7"
 aot = false
 optimize = "Os"
 orientation = "landscape"
