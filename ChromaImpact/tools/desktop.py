@@ -1,4 +1,4 @@
-"""Launch the ABI 4.7 Aster Desktop and forward game keys to its WASM worker."""
+"""Launch the ABI 5 Aster Desktop and forward game keys to its WASM worker."""
 from pathlib import Path
 import os
 import sys
@@ -13,10 +13,10 @@ for sim in roots:
     schema = sim/'src/sdk-compat.json'
     if schema.exists():
         abi = json.loads(schema.read_text(encoding='utf-8'))['abi']
-        if tuple(map(int, abi.split('.')[:2])) >= (4, 7):
+        if abi.split('.')[0] == '5':
             break
 else:
-    raise SystemExit('Set ASTER_SIM_ROOT to Aster Desktop ABI 4.7 or newer.')
+    raise SystemExit('Set ASTER_SIM_ROOT to Aster Desktop ABI 5.x.')
 sys.path.insert(0, str(sim/'desktop'))
 os.environ.setdefault('ASTER_DESKTOP_RGB565','1')
 import main as desktop

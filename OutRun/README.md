@@ -1,4 +1,4 @@
-# OutRun 重制版 → Aster 4.1，0.5.1
+# OutRun 重制版 · Aster ABI 5.0
 
 2026-11-22 的[公网商城快照](https://github.com/hello-myj/aster-releases/blob/main/docs/obs-distribution.md)中，鱼鹰光电 P4C5 和立创实战派均为 0.5.1；鱼鹰使用触摸方向盘，立创使用 IMU 转向及左右半屏刹车、油门。
 

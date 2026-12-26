@@ -1,0 +1,50 @@
+# NES
+
+[原生、WASM AOT 和混合模式的 P4C5 同源实测](tools/p4_lab/README.md) · [后续模拟器工作负载评估](../tools/gba-eval/README.md)
+
+Aster P4C5 上的单人 NES 模拟器，应用 ID 为 `aster.nes`。界面使用 480 × 480 触摸屏，游戏画面以 256 × 240 原始分辨率显示。程序、像素图和内置 ORBIT 自检卡均由本工程生成，运行自检不需要外部 ROM。
+
+## 操作
+
+- 点击首页 **RUN TEST**。ORBIT 卡带会画出行星、山脉和移动飞船。方向键改变飞船位置，A 触发脉冲声，B 触发噪声。画面底部的 `A B S T U D L R` 分别显示 A、B、Select、Start、上、下、左、右。支持多点触摸和斜向输入。
+- 把自己有权使用的 iNES 文件放到 SD 卡根目录的 `nes/` 文件夹，再点 **MY ROMS**。应用只读访问 `/sd/nes/`，按目录顺序显示前 60 个非隐藏的 `.nes` 文件，每页 5 个。文件名区分大小写的原始字节会保留，扩展名不区分大小写。文件名上限为 119 字节，不递归进入子目录。
+- 左上 **HOME** 返回首页并结束当前卡带。右上 **MUTE** 静音，**SOUND** 尝试打开声音。系统占用音频设备时仍可运行。首页 **EXIT** 退出。
+- 支持原始键盘事件的环境可以用方向键、Z、X、空格、回车操作。Esc 返回首页，再按一次退出。
+
+## 兼容范围
+
+| 部件 | 当前能力和边界 |
+| --- | --- |
+| 卡带 | iNES 1.0 Mapper 0，PRG 16 或 32 KiB，CHR ROM 8 KiB 或 CHR RAM。支持 trainer、水平、垂直和四屏镜像。8 KiB PRG RAM 只保存在当前会话。文件最大 41,488 字节。其他 mapper、NES 2.0 和压缩包暂不支持。 |
+| CPU | 151 条官方 6502 操作码，二进制 ADC/SBC，栈、中断、跨页周期和 OAM DMA。遇到未实现操作码时暂停卡带并记录 PC 和操作码。没有逐总线周期模拟读改写、副作用和中断竞争。 |
+| PPU | 以 NTSC 的 262 条扫描线调度。支持背景属性、卷轴、精灵 8×8 和 8×16、翻转、优先级、首精灵碰撞与每行 8 个精灵限制。逐行合成，行内时序、彩色强调、精确溢出和奇偶帧差异尚未模拟。对光栅时序敏感的程序可能显示异常。 |
+| APU | 两路脉冲、三角波、噪声，基本包络和长度计数。按扫描线近似时钟，线性混音，每帧 400 个 24 kHz 单声道 S16LE 样本。未实现 DMC、脉冲扫频和精确模拟滤波。 |
+| 播放 | 目标每秒 60 帧，事件驱动，每次最多模拟一帧。慢设备会变慢，音频可能欠载。PCM 短写时先重试剩余样本，连续 30 次忙则关闭声音。暂停、退出和返回首页会关闭音频。 |
+
+## 构建
+
+使用 ABI 5.0 SDK、已配置的 WASI SDK 和 RISC-V wamrc。在应用仓库根目录设置 `ASTER_SDK` 指向 SDK 根目录。以下示例为 PowerShell。
+
+```powershell
+$env:ASTER_WORKSPACE = Join-Path (Get-Location) 'build/nes'
+python "$env:ASTER_SDK/tools/build.py" NES --target riscv --aot
+python NES/tools/bench.py
+```
+
+交互版为 `build/nes/dist/riscv/aster.nes.ast`。它声明 `fs`、`sd` 以读取自有卡带，另声明 `pcm` 以输出实时声音，不写卡。图标已包含在工程中，可用 `python NES/tools/icon.py` 重新生成。
+
+独立基准版为 `build/nes/bench/dist/riscv/aster.nes.ast`，与交互版共用应用 ID，安装时会替换同 ID 的版本。它只要求显示能力。基准从复位起无输入运行 240 帧，逐帧生成 PCM 并提交 256 × 240 RGB565 画面，不打开音频设备。计时从初始化完成起到末帧提交后为止，不包含最终哈希计算。每 60 帧输出性能日志，末帧验证后自动退出。`core_ms` 是核心累计时间，`present_ms` 是显示提交累计时间，`elapsed_ms` 还包括帧事件间隔。通过条件为末帧 FNV-1a 哈希 `e708183b`。哈希按行顺序，每个 RGB565 像素先取低字节再取高字节。
+
+## 离线验证
+
+以下命令假定已按上节完成两次打包，且 C11 编译器和 Node.js 在 PATH 内。
+
+```powershell
+clang -std=c11 -O2 -Wall -Wextra -Werror NES/tests/core.c NES/src/demo.c -o build/nes/core.exe
+./build/nes/core.exe
+node NES/tests/wasm.cjs
+```
+
+- 主机测试检查头部与映射、操作码表、ADC/SBC 全输入组合、跨页、栈和中断、PPU 寄存器和图层、手柄、音频以及 ORBIT 画面。默认 240 帧，可传入自定义帧数。主机输出的 FPS 只覆盖模拟核心。
+- WASM 测试在 Node.js 中实例化两份编译产物，用内存中的 ABI 服务检查实际模块的绘制、按键、PCM 重试、只读目录、异常文件、暂停恢复和退出。它不模拟硬件时延。可选环境变量 `NES_CAPTURE=1` 会在构建目录输出 480 × 480 RGB565 原始画面。
+- 独立集成时只编译 `src/nes.c` 和 `src/demo.c`，包含 `src/nes.h`。建议静态或堆分配 `nes_t`。用 `nes_demo(rom)` 生成 `NES_DEMO_SIZE` 字节的自检卡，或传入自备数据。调用 `nes_load(&machine, rom, bytes)` 后可释放输入缓冲，每次 `nes_frame(&machine, buttons)` 成功后读取 `machine.pixels` 和 `machine.samples`。

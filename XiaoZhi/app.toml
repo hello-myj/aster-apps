@@ -1,0 +1,27 @@
+[app]
+id = "aster.xiaozhi"
+name = "小智 AI"
+description = "点按说话，收听小智的回答。需自行配置已授权的服务。"
+version = "0.1.0"
+abi = "5.0.0"
+abi_min = "5.0"
+category = "tool"
+icon = "assets/icon.bin"
+orientation = "portrait"
+supported_boards = ["osptek-p4-st7102"]
+requires = ["display", "touch", "filesystem", "network", "websocket", "tls", "audio-in", "audio-out"]
+permissions = ["fs", "net", "pcm", "mic"]
+stack = 131072
+initial_memory = 524288
+max_memory = 1572864
+heap = 65536
+optimize = "Os"
+aot = true
+assets = ["OPUS-LICENSE.txt"]
+
+[build]
+includes = ["../build/xiaozhi/opus-1.5.2/include"]
+ldflags = ["../build/xiaozhi/libopus.a"]
+
+[sdk]
+target = "riscv"

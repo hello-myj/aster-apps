@@ -126,11 +126,9 @@ def prepare_libc():
                 m = next(m for m in t if m.isfile() and m.name.endswith('.a'))
                 (out / 'libclang_builtins.a').write_bytes(t.extractfile(m).read())
     shutil.copyfile(out / 'wasi/lib/wasm32-wasi/libc.a', out / 'libasterc.a')
-    ar = (
-        Path(os.environ['ASTER_WASI_SDK']) / 'bin/llvm-ar'
-        if os.environ.get('ASTER_WASI_SDK') and os.name != 'nt'
-        else SDK / 'toolchain/wasi-sdk-24.0-x86_64-windows/bin/llvm-ar.exe'
-    )
+    sys.path.insert(0, str(SDK / 'tools'))
+    from build import find_clang
+    ar = find_clang().with_name('llvm-ar.exe' if os.name == 'nt' else 'llvm-ar')
     subprocess.run([str(ar), 'd', str(out / 'libasterc.a'), '__wasilibc_real.o'], check=True)
 
 

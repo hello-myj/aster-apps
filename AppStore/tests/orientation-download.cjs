@@ -57,7 +57,7 @@ const server = http.createServer((req, res) => {
         release,
         target,
         boards: [board],
-        abi_min: [4, 3, 0],
+        abi_min: [5, 0, 0],
         requires: [],
         screens,
         total: 2,

@@ -26,6 +26,8 @@ function packageFor(version, id = 'aster.store') {
   const offset = bytes.readUInt32LE(12), length = bytes.readUInt32LE(16);
   const manifest = JSON.parse(bytes.subarray(offset, offset + length));
   Object.assign(manifest, { id, target_id: 'wasm', version });
+  if (mode === 'wrong-min') manifest.abi.min = '4.7';
+  if (mode === 'wrong-target') manifest.abi.target = '4.7.0';
   const json = Buffer.from(JSON.stringify(manifest));
   assert(json.length <= length);
   bytes.fill(32, offset, offset + length);
@@ -41,7 +43,8 @@ const server = http.createServer((req, res) => {
     send({schema: 1, kind: 'aster-static-source', base_url: release});
   } else if (route === `/r1/setup-${board}-${target}.json`) {
     send({schema: 2, board: mode === 'wrong-board' ? 'unknown' : board,
-      target, files: 11, abi_min: 0x40300, features: 3, width, height, release: key});
+      target, files: 11, abi_min: mode === 'wrong-plan' ? 0x040700 : 0x050000,
+      features: 3, width, height, release: key});
   } else if (route === '/r1/setup-' + key + '-10.json') {
     send({schema: 1, kind: 'store', index: 10, path: 'store/package.ast', bytes: blob.length,
       sha256: sha, url: 'blob-' + sha});
@@ -72,7 +75,8 @@ async function until(h, ready) {
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   base = 'http://127.0.0.1:' + server.address().port;
-  const modes = ['upgrade', 'portrait', 'current', 'older', 'wrong-board', 'wrong-id', 'bad-sha', 'cancel'];
+  const modes = ['upgrade', 'portrait', 'current', 'older', 'wrong-board', 'wrong-id',
+                 'wrong-plan', 'wrong-min', 'wrong-target', 'bad-sha', 'cancel'];
   if (previous) {
     assert.equal(previous.manifest.target_id, target);
     assert(['riscv', 'xtensa'].includes(target));
@@ -115,6 +119,8 @@ async function until(h, ready) {
       await until(h, () => logged(/STORE (self-update|update check:)/));
       if (mode.startsWith('wrong')) {
         assert(logged(/update check:/));
+        assert.equal(ranges.length, ['wrong-board', 'wrong-plan'].includes(mode) ? 0 : 1);
+        assert(!h.pendingInstall);
       } else {
         assert.equal(ranges.length, 1);
         assert.deepEqual(ranges[0], [0, 4095]);

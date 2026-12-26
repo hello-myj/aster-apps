@@ -454,15 +454,14 @@ static int read_update_version(void)
     uint32_t offset = little32(body + 12), length = little32(body + 16);
     if (header < 64 || offset < header || offset > body_len || !length || length > body_len - offset)
         return -1;
-    char id[64], arch[24], minimum[24], current_abi[24];
+    char id[64], arch[24], minimum[24], built[24];
     int order;
-    aster_snprintf(current_abi, sizeof(current_abi), "%u.%u.%u", device.abi_version >> 16,
-                   device.abi_version >> 8 & 255, device.abi_version & 255);
     if (json_parse(&doc, body + offset, length) ||
         text(0, "id", id, sizeof(id)) < 0 || !equals(id, "aster.store") ||
         text(0, "target_id", arch, sizeof(arch)) < 0 || !equals(arch, target) ||
         text(json_key(&doc, 0, "abi"), "min", minimum, sizeof(minimum)) < 0 ||
-        store_version_compare(minimum, current_abi, &order) || order > 0 ||
+        text(json_key(&doc, 0, "abi"), "target", built, sizeof(built)) < 0 ||
+        !store_abi_supported(minimum, built, device.abi_version) ||
         supported_requirements(json_key(&doc, 0, "requires")) ||
         text(0, "version", remote_version, sizeof(remote_version)) < 0 ||
         store_version_compare(remote_version, local_version, &order))
@@ -610,6 +609,9 @@ static int read_catalog(void)
                                   : equals(perm, "net")    ? "联网"
                                   : equals(perm, "appmgr") ? "应用管理"
                                   : equals(perm, "sd")     ? "SD 卡访问"
+                                  : equals(perm, "pcm")    ? "音频播放"
+                                  : equals(perm, "mic")    ? "麦克风"
+                                  : equals(perm, "camera") ? "摄像头"
                                                            : perm;
             if (n + strlen(display) + 3 >= sizeof(e->permissions))
                 return -1;
@@ -667,7 +669,7 @@ static int verify_metadata(int object, const entry *e)
         !array_contains(json_key(&doc, object, "boards"), device.board))
         return -1;
     int a = json_key(&doc, object, "abi_min");
-    if (a < 0 || doc.tokens[a].count != 3)
+    if (a < 0 || doc.tokens[a].type != '[' || doc.tokens[a].count != 3)
         return -1;
     uint32_t v[3];
     for (int i = 0; i < 3; i++)
@@ -722,9 +724,8 @@ static int supported_requirements(int needs)
                                   "audio-effects",
                                   "audio-effects-memory",
                                   [ASTER_FEATURE_MEDIA_PLAYER] = "media-player",
-                                  /* Keep building with SDKs that predate ABI 4.7. */
-                                  [24] = "graphics-accel",
-                                  [25] = "cli"};
+                                  [ASTER_FEATURE_GRAPHICS_ACCEL] = "graphics-accel",
+                                  [ASTER_FEATURE_CLI] = "cli"};
     if (needs < 0 || doc.tokens[needs].type != '[')
         return -1;
     int at = needs + 1;
@@ -2151,6 +2152,8 @@ ASTER_APP_EXPORT int aster_app_init(void)
     int r = aster_system_get_info(&device, sizeof(device));
     if (r)
         return r;
+    if ((device.abi_version >> 16) != ASTER_ABI_MAJOR)
+        return ASTER_EABI;
     copystr(target, equals(device.platform, "simulator")   ? "wasm"
                     : device.cpu_arch == ASTER_ARCH_RISCV  ? "riscv"
                     : device.cpu_arch == ASTER_ARCH_XTENSA ? "xtensa"

@@ -15,11 +15,11 @@ from localize_menu import localize_menu
 
 PROJECT = Path(__file__).resolve().parents[1]
 WORKSPACE = PROJECT.parents[1]
-SDK = WORKSPACE / "aster-sdk"
+SDK = Path(os.environ.get("ASTER_SDK", WORKSPACE / "aster-sdk")).resolve()
 ENGINE_URL = "https://github.com/ozkl/doomgeneric.git"
 ENGINE_REV = "e257a09527062bfb986b6e5e0780839b6cbd5b71"
 DEFAULT_SOURCE = Path(tempfile.gettempdir()) / "aster-doomgeneric-upstream"
-DEFAULT_SYSROOT = WORKSPACE / "aster-apps/OpenOMF/artifacts/engine-deps/wasi"
+DEFAULT_SYSROOT = PROJECT.parent / "OpenOMF/artifacts/engine-deps/wasi"
 OUTPUT = PROJECT / "artifacts/engine"
 SAVE_LIMIT = 512 * 1024
 

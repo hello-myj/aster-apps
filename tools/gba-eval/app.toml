@@ -1,0 +1,16 @@
+[app]
+id = "test.aster.gbaeval"
+name = "Synthetic GBA Eval"
+version = "1.0.0"
+category = "tool"
+abi = "5.0.0"
+abi_min = "5.0"
+aot = true
+optimize = "O2"
+initial_memory = 327680
+max_memory = 327680
+permissions = []
+
+[build]
+cflags = ["-mbulk-memory"]
+defines = ["EVAL_LIGHT=0"]

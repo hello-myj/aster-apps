@@ -40,7 +40,7 @@
 
 ## 构建与资源
 
-工程与资源位于 `APPS/OpenTyrian`，公共按键绘制头文件位于 `APPS/common/p4_gamepad.h`。SDK 单独安装在相邻的 `aster-sdk`；需要支持 ABI 4.2 内存音效的 SDK/模拟器。Windows 构建需要 Python 3.11+；图标转换需要 Pillow。音频预生成需要 WSL Ubuntu、gcc、SDL2 开发头文件和 ffmpeg。
+工程与资源位于 `APPS/OpenTyrian`，公共按键绘制头文件位于 `APPS/common/p4_gamepad.h`。SDK 单独安装在相邻的 `aster-sdk`；需要支持 ABI 5.0 和内存音效的 SDK/模拟器。Windows 构建需要 Python 3.11+；图标转换需要 Pillow。音频预生成需要 WSL Ubuntu、gcc、SDL2 开发头文件和 ffmpeg。
 
 首次准备：
 
@@ -56,7 +56,7 @@ python tools/build.py
 
 WSL 示例路径需随本机项目位置调整。`prepare.py` 对工具链依赖和官方 Tyrian 2.1 数据验证固定 SHA256，保留数据原许可；`prepare_audio.py` 调用原 LDS/OPL 合成器生成全部 41 首音乐，并解码原版音效和两套语音。
 
-`build.py` 先通过 SDK 编译 C，再用 Binaryen 将协程控制和内部 C 栈访问转换为普通 WASM，最后用 SDK 正常打包、校验。中间模块包含编译期导入，会被 SDK 校验拒绝，这是中间阶段；最终包必须重新通过原有校验，导入仅有公开 Aster API。本项目没有改动 SDK、模拟器或固件。
+`tools/build.py` 先调用 SDK 的 `build_wasm` 编译 C。Binaryen 完成协程转换并消除临时的 `tyrian.stack_get` 和 `tyrian.stack_set` 导入后，SDK 检查最终 WASM，再生成安装包并验包。构建 P4C5 AOT 请运行 `python tools/build.py --target riscv --aot`。可用 `ASTER_SDK` 指定 SDK 源码目录，用 `BINARYEN_BIN` 指定包含 `wasm-dis`、`wasm-as` 和 `wasm-opt` 的目录。P4C5 需要支持可中断私有内存的 Aster RV32 编译器。
 
 当前商城的 P4 包为 `dist/riscv/aster.opentyrian.ast`，包含 RISC-V AOT；模拟器包单独生成到 `build/sim/dist/riscv`。发布资源在 `dist/resources`，安装后由固件放入 `/assets`，存档和配置保留在 `/data`。资源约 34 MiB，仅复制 AST 包无法运行。Xtensa 构建仍需对应开发板单独验证后再加入商城白名单。
 

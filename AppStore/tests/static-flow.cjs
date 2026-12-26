@@ -20,17 +20,18 @@ const resource = Buffer.alloc(65536, 37),
 const digest = data => crypto.createHash('sha256').update(data).digest('hex');
 let base, mode, hits, extendedHits, tiers;
 const views = [
-  { id: 0, abi: 0x040300, features: 0 },
-  { id: 1000, abi: 0x040300, features: 0 },
-  { id: 47, abi: 0x040700, features: (1 << 15) | (1 << 20) | (1 << 23) },
-  { id: 46, abi: 0x040600, features: (1 << 5) | (1 << 23) }
+  { id: 0, abi: 0x050000, features: 0 },
+  { id: 1000, abi: 0x050000, features: 0 },
+  { id: 47, abi: 0x040700, features: 0 },
+  { id: 51, abi: 0x050100, features: 0 },
+  { id: 1, abi: 0x050000, features: (1 << 15) | (1 << 20) | (1 << 23) },
+  { id: 2, abi: 0x050000, features: (1 << 5) | (1 << 23) }
 ];
 const tierCases = {
-  'good-47': [0x040700, [5, 23], '47'],
-  'good-46': [0x040600, [5, 23], '46'],
-  'good-45': [0x040500, [5, 23], 'extended'],
-  'good-missing-features': [0x040700, [], 'base'],
-  'good-missing-capture': [0x040600, [23], 'extended'],
+  'good-network': [[5, 15, 20, 23], '1'],
+  'good-capture': [[5, 15, 23], '2'],
+  'good-missing-features': [[], 'base'],
+  'good-missing-capture': [[23], 'extended']
 };
 const metadata = () => ({
   id: app.manifest.id,
@@ -38,10 +39,10 @@ const metadata = () => ({
   release,
   boards: [mode === 'wrong-board' ? 'wrong' : 'aster.simulator'],
   target: 'wasm',
-  abi_min: [4, 1, 0],
+  abi_min: mode === 'wrong-abi' ? [4, 7, 0] : [5, 0, 0],
   requires: mode === 'good-media' ? ['display', 'touch', 'media-player']
-    : mode === 'good-47' ? ['display', 'touch', 'network', 'websocket']
-    : mode === 'good-46' ? ['display', 'touch', 'audio-in']
+    : mode === 'good-network' ? ['display', 'touch', 'network', 'websocket']
+    : mode === 'good-capture' ? ['display', 'touch', 'audio-in']
     : ['display', 'touch'],
   screens: [[480, 480]]
 });
@@ -65,10 +66,10 @@ const server = http.createServer((req, res) => {
         board: 'aster.simulator',
         target: 'wasm',
         ...(!extended && ['good-media', 'good-no-media'].includes(mode)
-          ? { extended_abi: 0x040100, extended_features: 1 << 23 }
+          ? { extended_abi: 0x050000, extended_features: 1 << 23 }
           : {}),
         // Repeat these on the selected page to guard against redirect loops.
-        ...(tierCases[mode] ? {catalog_views: views, extended_abi: 0x040500, extended_features: 1 << 23} : {}),
+        ...(tierCases[mode] ? {catalog_views: views, extended_abi: 0x050000, extended_features: 1 << 23} : {}),
         total: mode === 'good-media' && !extended ? 0 : 1,
         next: -1,
         items: mode === 'good-media' && !extended ? [] : [
@@ -137,7 +138,7 @@ const tap = (h, x, y) => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   base = `http://127.0.0.1:${server.address().port}`;
   for (mode of ['good', 'good-legacy-url', 'good-busy', 'good-media', 'good-no-media',
-                ...Object.keys(tierCases), 'wrong-board', 'corrupt']) {
+                ...Object.keys(tierCases), 'wrong-board', 'wrong-abi', 'corrupt']) {
     hits = extendedHits = 0;
     tiers = [];
     const catalog = [pkg],
@@ -152,18 +153,9 @@ const tap = (h, x, y) => {
     });
     if (mode === 'good-media') h.features.add(23);
     if (tierCases[mode]) {
-      const [abi, features] = tierCases[mode];
+      const [features] = tierCases[mode];
+      for (const bit of [5, 20, 23]) h.features.delete(bit);
       for (const bit of features) h.features.add(bit);
-      const imports = h.imports.bind(h);
-      h.imports = () => {
-        const env = imports(), info = env.aster_system_get_info;
-        env.aster_system_get_info = (p, n) => {
-          const result = info(p, n);
-          if (!result) h.u32(p + 8, abi);
-          return result;
-        };
-        return env;
-      };
     }
     if (mode === 'good-busy') {
       const open = h.netabi.open.bind(h.netabi);
@@ -193,7 +185,7 @@ const tap = (h, x, y) => {
       if (mode.startsWith('good')) {
         assert(h.pendingInstall, JSON.stringify(h.logs));
         if (tierCases[mode]) {
-          const name = tierCases[mode][2];
+          const name = tierCases[mode][1];
           assert.deepEqual(tiers, name === 'base' ? ['base'] : ['base', name], mode);
         } else assert.equal(extendedHits, mode === 'good-media' ? 1 : 0);
         assert.equal(hits, 2);
@@ -209,7 +201,7 @@ const tap = (h, x, y) => {
           h.logs.some(x => x.message.includes('STORE FAIL')),
           JSON.stringify(h.logs)
         );
-        assert.equal(hits, mode === 'wrong-board' ? 0 : 2);
+        assert.equal(hits, mode === 'corrupt' ? 2 : 0);
       }
     } finally {
       h.stop();

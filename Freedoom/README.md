@@ -16,7 +16,7 @@
 
 ## 构建和数据
 
-使用 ABI 4.7 的 SDK 源码版和对应的 RISC-V AOT 编译器。应用包含鱼鹰 P4C5 的板型限制，板型 ID 为 `osptek-p4-st7102`。从本目录运行以下命令，`ASTER_WASI_SDK` 指向包含 `bin/clang` 和 `bin/llvm-ar` 的 WASI 工具链目录，Windows 使用对应的 `.exe`。首条命令准备固定版本 libc 和编译器内建库，第二条编译固定提交的 DoomGeneric 并生成内置中文字形。
+使用 ABI 5.0 的 SDK 源码版和对应的 RISC-V AOT 编译器。应用包含鱼鹰 P4C5 的板型限制，板型 ID 为 `osptek-p4-st7102`。从本目录运行以下命令，`ASTER_WASI_SDK` 指向包含 `bin/clang` 和 `bin/llvm-ar` 的 WASI 工具链目录，Windows 使用对应的 `.exe`。首条命令准备固定版本 libc 和编译器内建库，第二条编译固定提交的 DoomGeneric 并生成内置中文字形。引擎库内含 Aster 接口调用，升级 ABI 主版本后需要重新编译。
 
 ```sh
 python ../OpenOMF/tools/prepare-engine-deps.py --sdk ../../aster-sdk

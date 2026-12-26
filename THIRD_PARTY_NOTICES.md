@@ -14,6 +14,13 @@ file-level notices take precedence for those files. Generated resources retain
 the terms applicable to their source material. Inclusion in this repository does
 not grant ownership of third-party names, characters, logos or other marks.
 
+## XiaoZhi
+
+The voice client links the fixed-point build of [libopus 1.5.2](https://downloads.xiph.org/releases/opus/opus-1.5.2.tar.gz).
+The [build script](XiaoZhi/tools/prepare_opus.py) verifies the upstream archive before compiling it.
+The application package carries the [upstream copyright notices and license](XiaoZhi/OPUS-LICENSE.txt).
+No service credentials or user recordings are included.
+
 ## OutRun
 
 - Upstream: https://github.com/ZgzInfinity/OutRun

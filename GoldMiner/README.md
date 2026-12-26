@@ -55,7 +55,7 @@ python -m StoreServer publish-project GoldMiner --target riscv
 python -m StoreServer publish-project GoldMiner --target xtensa
 ```
 
-`store.toml` 对 P4 480×480（`osptek-p4-st7102`）和 lckfb 320×240（实机 ID `aster.esp32s3.lckfb`）分别设置白名单；服务端按 CPU、开发板、屏幕、ABI 和能力选择。商城安装流程需要 ABI 4.3 固件；游戏本身最低 ABI 为 4.1。模拟器发布使用 `--target wasm`，先构建 `--target riscv --no-aot`。
+`store.toml` 对 P4 480×480（`osptek-p4-st7102`）和 lckfb 320×240（实机 ID `aster.esp32s3.lckfb`）分别设置白名单；服务端按 CPU、开发板、屏幕、ABI 和能力选择。商城与游戏均需要 ABI 5.0 固件。模拟器发布使用 `--target wasm`，先构建 `--target riscv --no-aot`。
 
 ## 验证范围
 

@@ -3,8 +3,8 @@ id = "aster.outrun"
 name = "OutRun"
 description = "载着你，驶向海风与落日。"
 version = "0.5.2"
-abi = "4.7.0"
-abi_min = "4.7"
+abi = "5.0.0"
+abi_min = "5.0"
 icon = "assets/icon.bin"
 
 aot = true

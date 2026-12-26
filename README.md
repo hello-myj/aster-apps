@@ -4,18 +4,21 @@ Aster 应用项目集合：一个应用对应一个独立文件夹，项目代�
 
 ## 应用与支持设备
 
+- [NES](NES/README.md) 在 P4C5 上运行自有 iNES Mapper 0 卡带。内置 ORBIT 原创程序，支持触屏按键、实时音效与固定帧基准。
+- [小智 AI](XiaoZhi/README.md) 在 P4C5 上本地编解码 Opus，按用户操作连接已配置的 WSS 服务。未配置时可以离线自检。
+
 - [Aster 阅读](NovelReader/app.toml) 可在鱼鹰 P4C5 与 FAKE POD NANO PRO 的方屏上使用。
 - [極彩夜行·重击](ChromaImpact/README.md) 在鱼鹰 P4C5 上提供街区战斗与伙伴招募。
 - [黄金矿工多人版](GoldMinerParty/README.md) 支持鱼鹰 P4C5 和立创 S3。多人模式需要在同一局域网的电脑运行房间服务。
 
 - [潮汐唱片社](TidalRecords/README.md) 支持 FAKE POD NANO PRO、鱼鹰 P4C5 和 Aster 模拟器。和小猫阿沫一起连线采音，收集六座岛的唱片，编一段八拍小调。
-- [3D 基准测试](GraphicsBench/README.md) 使用 ABI 4.7 的可选图形加速，分别报告光栅绘制和实际场景帧率。可在同一设备上切换加速与软件路径。
+- [3D 基准测试](GraphicsBench/README.md) 使用可选图形加速，分别报告光栅绘制和实际场景帧率。可在同一设备上切换加速与软件路径。
 - [自由毁灭 · Freedoom](Freedoom/README.md) 用 DoomGeneric 在鱼鹰 P4C5 上动态加载完整 Phase 1 单人战役，包含四章共 36 关，支持简体中文、触屏和 SD 卡存档。
-- [录音机](VoiceRecorder/README.md) 使用 ABI 4.6 连续麦克风接口，将 WAV 写入 SD 卡并支持回听。
+- [录音机](VoiceRecorder/README.md) 使用连续麦克风接口，将 WAV 写入 SD 卡并支持回听。
 
 商城按设备上报的板型、AOT 架构、ABI、能力和屏幕筛选版本。鱼鹰光电 P4C5 与 FAKE POD NANO PRO 同为 RISC-V，商城仍使用各自的板型 ID。
 
-- [Aster 音乐](HiFiPlayer/README.md) 支持鱼鹰光电 P4C5 和 FAKE POD NANO PRO 的方屏、本地音乐和三种全屏动态歌词。鱼鹰在歌词页双击切换，FAKE POD 支持摇一摇和蓝牙音频。需要固件 ABI 4.7 和 `media-player` 服务。
+- [Aster 音乐](HiFiPlayer/README.md) 支持鱼鹰光电 P4C5 和 FAKE POD NANO PRO 的方屏、本地音乐和三种全屏动态歌词。鱼鹰在歌词页双击切换，FAKE POD 支持摇一摇和蓝牙音频。需要固件 ABI 5.0 和 `media-player` 服务。
 - [楚河·中国象棋](Xiangqi/README.md)、[黄金矿工](GoldMiner/README.md) 和 [仙剑奇侠传](PAL/README.md) 提供鱼鹰 P4C5 和立创 ESP32-S3 实战派两个架构的商城包。
 - [OutRun](OutRun/README.md) 和 [Pixel Wheels](PixelWheels/README.md) 同时支持这两块板。OutRun 在立创板可用倾斜转向，Pixel Wheels 使用屏幕按键。
 - [OpenOMF](OpenOMF/README.md) 和 [OpenTyrian](OpenTyrian/README.md) 的实机商城版本面向鱼鹰 P4C5，分别针对方屏设计格斗和射击操作区。
@@ -23,9 +26,9 @@ Aster 应用项目集合：一个应用对应一个独立文件夹，项目代�
 
 ## 构建、安装与分发
 
-商城首次开机时安装。固件升级至 4.7.0 后，已有商城 0.3.4 或 0.3.5 的设备可在「设置 → 商城更新」安装 0.3.6。
+本分支的 20 个活动应用使用 Aster SDK 5.0.0，最低要求固件 ABI 5.0。应用通过 SDK 的系统、存储、硬件、图形、音视频、网络六个域调用固件服务。更换 ABI 主版本时，需要重新编译应用及引用 Aster 接口的静态库，并安装匹配的商城包。
 
-正式目录统一要求固件 ABI 4.7，使用 SDK 4.7.0 的 RISC-V 和 Xtensa 编译器。请先更新固件。板型、屏幕和硬件能力仍按应用独立检查。
+板型、屏幕和硬件能力仍按应用独立检查。此处描述本地源码构建。已发布的商城目录和下文各项目的历史实机记录以当时的版本为准。历史快照 `OpenOMF/legacy/` 和 `OutRun/legacy-prototype/` 不参与本分支构建。
 
 每个应用目录有独立的 `app.toml`；`store.toml` 记录上架变体、资源目录及适用设备。应用需要的素材转换工具和第三方资源在各工程 README 中说明。已安装 SDK 的开发者可从本仓库根目录执行：
 

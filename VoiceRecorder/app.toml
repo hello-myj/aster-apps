@@ -4,8 +4,8 @@ name = "录音机"
 description = "把这一刻留在声音里。"
 icon = "assets/icon.bin"
 version = "0.1.0"
-abi = "4.7.0"
-abi_min = "4.7"
+abi = "5.0.0"
+abi_min = "5.0"
 aot = true
 optimize = "Os"
 orientation = "portrait"
@@ -15,7 +15,7 @@ initial_memory = 786432
 max_memory = 1572864
 heap = 524288
 requires = ["display", "touch", "audio-in", "audio-out", "filesystem"]
-permissions = ["fs", "sd"]
+permissions = ["fs", "sd", "mic"]
 sources = ["src/main.c"]
 
 [sdk]

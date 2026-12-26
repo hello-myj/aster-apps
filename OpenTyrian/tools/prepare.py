@@ -4,6 +4,7 @@ from pathlib import Path
 import hashlib, os, shutil, subprocess, sys, tarfile, urllib.request, zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+SDK = Path(os.environ.get('ASTER_SDK', ROOT.parent.parent / 'aster-sdk'))
 DEP = ROOT / 'artifacts/deps'
 DEP.mkdir(parents=True, exist_ok=True)
 FILES = [
@@ -116,17 +117,15 @@ with zipfile.ZipFile(DEP / FILES[4][0]) as archive:
             '.anm',
         ):
             (resources / rel).write_bytes(archive.read(name))
-ar = (
-    Path(os.environ['ASTER_WASI_SDK']) / 'bin/llvm-ar'
-    if os.environ.get('ASTER_WASI_SDK') and os.name != 'nt'
-    else ROOT.parent.parent / 'aster-sdk/toolchain/wasi-sdk-24.0-x86_64-windows/bin/llvm-ar.exe'
-)
+sys.path.insert(0, str(SDK / 'tools'))
+from build import find_clang
+ar = find_clang().with_name('llvm-ar.exe' if os.name == 'nt' else 'llvm-ar')
 shutil.copyfile(DEP / 'wasi/lib/wasm32-wasi/libc.a', DEP / 'libasterc.a')
 subprocess.run([str(ar), 'd', str(DEP / 'libasterc.a'), '__wasilibc_real.o'], check=True)
 subprocess.run(
     [
         sys.executable,
-        str(ROOT.parent.parent / 'aster-sdk/tools/icon_convert.py'),
+        str(SDK / 'tools/icon_convert.py'),
         str(ROOT / 'vendor/upstream/linux/icons/tyrian-48.png'),
         '-o',
         str(ROOT / 'assets/icon.bin'),

@@ -50,7 +50,7 @@ const server = http.createServer((req, res) => {
         version: '9.0.0',
         target: 'wasm',
         boards: ['aster.simulator'],
-        abi_min: [4, 1, 0],
+        abi_min: [5, 0, 0],
         requires: ['display', 'touch'],
         screens: [],
         permissions: [],
@@ -137,14 +137,18 @@ fs.mkdirSync(output, { recursive: true });
     let texts = [];
     const imports = h.imports.bind(h);
     h.imports = () => {
-      const api = imports(),
-        exec = api.aster_gfx_exec;
-      api.aster_gfx_exec = (handle, p, n, arena, len, ...rest) => {
-        if (n < 4096)
-          for (let i = 0; i < n; i++)
-            if ((h.u32(p + i * 24) & 255) === 7)
-              texts.push(h.string(arena + h.u32(p + i * 24 + 12), h.u32(p + i * 24 + 16) & 65535));
-        return exec(handle, p, n, arena, len, ...rest);
+      const api = imports(), call = api.aster_gfx_call;
+      api.aster_gfx_call = (route, a, b, c, d, e) => {
+        // GRAPHICS v1, gfx_exec passes nine words through the input span.
+        if (route === 0x090101) {
+          assert.equal(c, 9 * 4);
+          const p = h.u32(b + 4), n = h.u32(b + 8), arena = h.u32(b + 12);
+          if (n < 4096)
+            for (let i = 0; i < n; i++)
+              if ((h.u32(p + i * 24) & 255) === 7)
+                texts.push(h.string(arena + h.u32(p + i * 24 + 12), h.u32(p + i * 24 + 16) & 65535));
+        }
+        return call(route, a, b, c, d, e);
       };
       return api;
     };

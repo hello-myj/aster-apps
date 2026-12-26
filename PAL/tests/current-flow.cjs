@@ -80,44 +80,37 @@ const originalImports = h.imports.bind(h);
 let composedFrames = 0;
 h.imports = () => {
   const imports = originalImports(),
-    exec = imports.aster_gfx_exec;
-  imports.aster_gfx_exec = (surface, commands, count, arena, length, x, y, w, height) => {
-    assert.equal(x, 0);
-    assert.equal(y, 0);
-    assert.equal(w, h.width);
-    assert.equal(height, h.height, 'Publish the complete composed frame');
-    composedFrames++;
-    return exec(surface, commands, count, arena, length, x, y, w, height);
+    gfx = imports.aster_gfx_call,
+    storage = imports.aster_storage_call;
+  // ABI 5 routes use service:16, major:8, operation:8.
+  imports.aster_gfx_call = (route, a, b, c, d, e) => {
+    if (route === 0x090101) { // gfx_exec, nine words in the input span
+      assert.equal(c, 9 * 4);
+      assert.equal(h.u32(b + 20), 0);
+      assert.equal(h.u32(b + 24), 0);
+      assert.equal(h.u32(b + 28), h.width);
+      assert.equal(h.u32(b + 32), h.height, 'Publish the complete composed frame');
+      composedFrames++;
+    }
+    if (route === 0x09010a)
+      assert.fail('Do not publish an intermediate control frame');
+    if (route === 0x090107 && process.env.PAL_TEST_ORDINARY_SURFACE === '1') {
+      const flags = h.u32(a + 20);
+      h.u32(a + 20, flags & ~1);
+      try {
+        return gfx(route, a, b, c, d, e);
+      } finally {
+        h.u32(a + 20, flags);
+      }
+    }
+    return gfx(route, a, b, c, d, e);
   };
-  imports.aster_surface_present = () => assert.fail('Do not publish an intermediate control frame');
+  if (process.env.PAL_TEST_PARTIAL_IO === '1') {
+    imports.aster_storage_call = (route, a, b, c, d, e) =>
+      storage(route, a, b, route === 0x080103 ? Math.min(c, 997) : c, d, e);
+  }
   return imports;
 };
-if (process.env.PAL_TEST_ORDINARY_SURFACE === '1') {
-  const getImports = h.imports.bind(h);
-  h.imports = () => {
-    const imports = getImports(),
-      create = imports.aster_surface_create;
-    imports.aster_surface_create = (p, n, out) => {
-      const flags = h.u32(p + 20);
-      h.u32(p + 20, flags & ~1);
-      try {
-        return create(p, n, out);
-      } finally {
-        h.u32(p + 20, flags);
-      }
-    };
-    return imports;
-  };
-}
-if (process.env.PAL_TEST_PARTIAL_IO === '1') {
-  const original = h.imports.bind(h);
-  h.imports = () => {
-    const imports = original(),
-      write = imports.aster_fs_write;
-    imports.aster_fs_write = (handle, p, n) => write(handle, p, Math.min(n, 997));
-    return imports;
-  };
-}
 h.start();
 assert.equal(h.exitCode, null, 'Landscape app must initialize');
 assert.ok(h.width >= h.height, 'Manifest must select landscape before init');

@@ -317,6 +317,17 @@ int store_version_compare(const char *a, const char *b, int *order)
     return 0;
 }
 
+int store_abi_supported(const char *minimum, const char *target, uint32_t device)
+{
+    unsigned min[3], built[3];
+    if (version_parts(minimum, min) || version_parts(target, built) ||
+        min[0] != (device >> 16) || built[0] != min[0])
+        return 0;
+    uint32_t required = (min[0] << 16) | (min[1] << 8) | min[2];
+    uint32_t compiled = (built[0] << 16) | (built[1] << 8) | built[2];
+    return required <= device && required <= compiled;
+}
+
 static char *decimal(char *p, uint32_t value)
 {
     char digits[10];

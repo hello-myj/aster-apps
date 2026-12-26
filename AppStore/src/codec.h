@@ -32,6 +32,7 @@ void sha_hex(store_sha256 *s, char output[65]);
 
 /* StoreServer numeric versions: major.minor[.patch], each component 0..255. */
 int store_version_compare(const char *a, const char *b, int *order);
+int store_abi_supported(const char *minimum, const char *target, uint32_t device);
 
 /* Binary 1024-based display units, labelled KB/MB in the UI. Output >=32 bytes. */
 void store_format_bytes(uint32_t bytes, char output[32]);

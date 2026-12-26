@@ -31,6 +31,14 @@ int main(void)
                                   "1.256.0", "256.0", "1.0-beta", "-1.2", "1.2+build"};
     for (unsigned i = 0; i < sizeof(bad_versions) / sizeof(*bad_versions); i++)
         assert(store_version_compare(bad_versions[i], "1.0.0", &order) < 0);
+    assert(store_abi_supported("5.0", "5.0.0", 0x050000));
+    assert(store_abi_supported("5.0", "5.1.0", 0x050000));
+    assert(!store_abi_supported("4.7", "4.7.0", 0x050000));
+    assert(!store_abi_supported("5.0", "4.7.0", 0x050000));
+    assert(!store_abi_supported("5.1", "5.1.0", 0x050000));
+    assert(!store_abi_supported("5.1", "5.0.0", 0x050100));
+    assert(!store_abi_supported("5.0", "5.x", 0x050000));
+    assert(!store_abi_supported("5.256.0", "5.0.0", 0x050000));
     store_sha256 s;
     char hash[65];
     sha_init(&s);

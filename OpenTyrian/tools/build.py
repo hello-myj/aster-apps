@@ -1,44 +1,25 @@
 #!/usr/bin/env python3
 """SDK compilation -> internal Asyncify lowering -> normal SDK pack/verify."""
-import argparse, os, pathlib, re, shutil, subprocess, sys
+import argparse, json, os, pathlib, re, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SDK = ROOT.parent.parent / 'aster-sdk'
+SDK = pathlib.Path(os.environ.get('ASTER_SDK', ROOT.parent.parent / 'aster-sdk')).resolve()
+sys.path.insert(0, str(SDK / 'tools'))
+import aster_board, build, target_checks, verify_ast
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--target', choices=['xtensa', 'riscv'], default='riscv')
 p.add_argument('--aot', action='store_true')
 args = p.parse_args()
 workspace = pathlib.Path(os.environ.get('ASTER_WORKSPACE', ROOT))
 env = dict(os.environ, PYTHONUTF8='1', ASTER_WORKSPACE=str(workspace))
-base = workspace / 'build' / args.target / 'aster.opentyrian'
+app = build.App(ROOT)
+app.target = aster_board.get(args.target)
+target_checks.validate_app(app, app.target)
+base = workspace / 'build' / args.target / app.id
 base.mkdir(parents=True, exist_ok=True)
-log = ROOT / 'artifacts/build.log'
-with log.open('w', encoding='utf-8') as f:
-    # Preserve coroutine boundaries until Asyncify has lowered the controls.
-    # Generic Binaryen inlining can merge the engine into the uninstrumented
-    # lifecycle callback, losing suspended locals and corrupting open FILEs.
-    compiler = "import sys;sys.path.insert(0,sys.argv[1]);import build;build.opt_wasm=lambda _:None;raise SystemExit(build.main(sys.argv[2:]))"
-    result = subprocess.run(
-        [
-            sys.executable,
-            '-c',
-            compiler,
-            str(SDK / 'tools'),
-            str(ROOT),
-            '--target',
-            args.target,
-            '--no-aot',
-        ],
-        cwd=ROOT,
-        env=env,
-        stdout=f,
-        stderr=subprocess.STDOUT,
-    )
-if result.returncode:
-    text = log.read_text(encoding='utf-8', errors='replace')
-    if 'imports not provided by firmware' not in text or not (base / 'app.wasm').exists():
-        print(text[-12000:])
-        raise SystemExit(result.returncode)
+# The intermediate module imports tyrian.stack_get and stack_set. Preserve
+# coroutine boundaries until Asyncify and validate only the lowered module.
+build.build_wasm(app, base / 'obj', base / 'app.wasm')
 wasm = base / 'app.async.wasm'
 BIN = ROOT / 'artifacts/deps/binaryen-version_133/bin'
 
@@ -91,7 +72,11 @@ subprocess.run(
     ],
     check=True,
 )
-package = workspace / 'dist' / args.target / 'aster.opentyrian.ast'
+verify_ast.validate_wasm(wasm.read_bytes(), app.target)
+(base / 'manifest.json').write_text(json.dumps(build.make_manifest(app), ensure_ascii=False),
+                                    encoding='utf-8')
+package = workspace / 'dist' / args.target / (app.id + '.ast')
+package.parent.mkdir(parents=True, exist_ok=True)
 command = [
     sys.executable,
     str(SDK / 'tools/pack_ast.py'),
@@ -105,11 +90,6 @@ command = [
     str(package),
 ]
 if args.aot:
-    sys.path.insert(0, str(SDK / 'tools'))
-    import build, aster_board
-
-    app = build.App(ROOT)
-    app.target = aster_board.get(args.target)
     aot = base / 'app.aot'
     build.build_aot(app, wasm, aot, app.target['aot_target'])
     command.extend(

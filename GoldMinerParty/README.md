@@ -22,7 +22,7 @@ python tools/build.py --target xtensa
 python tools/build.py --target riscv
 ```
 
-已有同一版本的单人资源时，可在对应命令加 `--reuse-assets`，直接使用旧工程已生成的游戏资源、字体和音频。各设备安装目录是 `dist/xtensa` 与 `dist/riscv`。安装时将 `aster.goldminer.party.ast` 和同目录下的 `resources` 一起使用。固件需支持 ABI 4.1 及显示、触摸、文件系统、音频和 WebSocket。
+已有同一版本的单人资源时，可在对应命令加 `--reuse-assets`，直接使用旧工程已生成的游戏资源、字体和音频。各设备安装目录是 `dist/xtensa` 与 `dist/riscv`。安装时将 `aster.goldminer.party.ast` 和同目录下的 `resources` 一起使用。固件需支持 ABI 5.0 及显示、触摸、文件系统、音频和 WebSocket。
 
 在构建命令加 `--no-aot` 后，另生成自带资源的模拟器包。安装同级 `aster-sim` 的依赖后，分别在两个终端执行下列命令。
 

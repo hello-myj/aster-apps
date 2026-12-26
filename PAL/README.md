@@ -1,8 +1,8 @@
 # 仙剑奇侠传 · Aster PAL
 
-鱼鹰 P4C5 和立创 S3 的商城版均为 0.13.2，使用 SDK 4.7.0 从当前源码构建。两个架构保留各自的画布和内存配置，商城同时安装配套的 resources 与 audio。
+本分支使用 SDK 5.0.0 构建鱼鹰 P4C5 和立创 S3 的应用包。两个架构保留各自的画布和内存配置，商城同时安装配套的 resources 与 audio。
 
-由旧 pal 0.11.x 工程迁入当前 APPS，应用 ID 为 `aster.pal`，ABI 4.3。保留真实 PAL 引擎、完整 DOS 数据、简体文本。P4 使用独立的原生 UI 字体，lckfb 保留 Fusion Pixel 12px 字体。
+由旧 pal 0.11.x 工程迁入当前 APPS，应用 ID 为 `aster.pal`，ABI 5.0。保留真实 PAL 引擎、完整 DOS 数据、简体文本。P4 使用独立的原生 UI 字体，lckfb 保留 Fusion Pixel 12px 字体。
 
 - P4 / ST7102：480×480、RISC-V AOT；上方场景以最近邻像素风缩放到 480×300，文字用独立 18px 字形在目标像素网格绘制，菜单面板单独绘制，下方独立操作区。
 - lckfb / ESP32-S3：横屏 320×240、Xtensa AOT；320×200 游戏区及半透明按键。
@@ -19,7 +19,7 @@ P4 初始线性内存 5 MiB、上限 6 MiB、SDK 堆预算 768 KiB。0.13.0 的�
 
 ## 构建
 
-使用 SDK 4.7.0 执行本工程的 tools/build.py，分别指定 --target riscv 和 --target xtensa。
+使用 SDK 5.0.0 执行本工程的 tools/build.py，分别指定 --target riscv 和 --target xtensa。
 
 依赖当前仓库旁的 `aster-sdk`、WASI Clang、匹配 CPU 的 WAMRC、Node.js 和 Binaryen 123。SDK 可通过 `ASTER_SDK` 指定，工具链遵循 SDK 的 `ASTER_WASI_SDK`、`ASTER_WAMRC`，Node 通过 `ASTER_NODE` 指定。在 `port` 执行 npm install 或 pnpm install，依赖由 package.json / pnpm-lock.yaml 管理。
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build the new Store variants using a sibling 4.7 SDK.
+"""Build the Store variants using a sibling Aster 5.0 SDK.
 
 Build GoldMiner resources for both CPU targets and prepare Freedoom's engine,
 IWAD and music as described in its README. Set ASTER_WASI_SDK, ASTER_WAMRC_RISCV
-and ASTER_WAMRC_XTENSA to the local 4.7 toolchains when building from source.
+and ASTER_WAMRC_XTENSA to the local toolchains when building from source.
 Run this script, then prepare-publication.py --skip-build. The original app.toml
 files and standalone packages keep their own ABI and embedded-asset settings.
 """
@@ -63,7 +63,7 @@ def validate_boards(app, variant):
 def build_variant(project, config, variant):
     import build
     import aster_board
-    from target_checks import validate_app, version
+    from target_checks import validate_app
     from verify_ast import check
 
     target = variant["target"]
@@ -85,12 +85,6 @@ def build_variant(project, config, variant):
     app = build.App(source)
     if app.id != config["id"]:
         raise ValueError("Store and application IDs differ")
-    if target == "riscv":
-        # The private-memory AOT profile requires the 4.7 loader.
-        if version(app.abi_min) < (4, 7, 0):
-            app.abi_min = "4.7"
-        if version(app.abi) < (4, 7, 0):
-            app.abi = "4.7.0"
     app.target = compiler
     validate_app(app, compiler)
     validate_boards(app, variant)

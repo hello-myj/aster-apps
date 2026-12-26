@@ -1,0 +1,22 @@
+[app]
+id = "aster.nes"
+name = "NES"
+description = "NES emulator for your own NROM cartridges with an interactive ORBIT test card."
+version = "0.1.0"
+abi = "5.0.0"
+abi_min = "5.0"
+supported_boards = ["osptek-p4-st7102"]
+category = "game"
+aot = true
+optimize = "O3"
+stack = 16384
+initial_memory = 393216
+max_memory = 1572864
+heap = 655360
+requires = ["display", "touch"]
+optional = ["audio-out"]
+permissions = ["fs", "sd", "pcm"]
+icon = "icon.bin"
+
+[sdk]
+target = "riscv"
