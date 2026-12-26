@@ -1,5 +1,7 @@
 # 本地应用分发服务器
 
+当前分支只接收最低 ABI 和目标 ABI 均为 5.x 的安装包。历史目录保留在磁盘上，不进入可下载目录。服务检查权限、文件关联和输入法声明，载入时核对目录中的权限及必需能力与包内清单一致。编译器签名及 WASM 导入检查仍须通过 SDK 的验包工具。
+
 本地调试在 APPS 仓库根目录运行 `python -m StoreServer serve`。设备访问电脑的局域网地址。公网设备则通过 OBS 读取预先导出的静态文件，分发服务器无需长期运行。[线上分发流程](https://github.com/hello-myj/aster-releases/blob/main/docs/obs-distribution.md)
 
 商城图标：目录条目可带 `icon: {bytes, sha256}`，没有图标时为 `null`。`GET /v1/releases/<release>/icon` 按相同设备兼容规则返回 48×48 BMP，并提供 ETag。服务器直接读取已发布 ASTP 中的 ASTI（I1/A8/RGB565/RGB565A8），保留宽高比并将透明部分合成到白色底。缩略图是派生展示数据，不修改已发布包、资源或 release ID，也不计入安装包体积；旧客户端可忽略该字段。整个服务仍仅依赖 Python 标准库。

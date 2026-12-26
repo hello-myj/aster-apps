@@ -73,11 +73,14 @@ static void test_catalog(void)
 
     strcpy(body, "{\"items\":[{\"id\":\"test.permissions\",\"name\":\"Test\",\"version\":\"1.0\","
                  "\"release\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\","
-                 "\"bytes\":100,\"file_count\":1,\"permissions\":[\"mic\",\"camera\",\"pcm\"]}],"
+                 "\"bytes\":100,\"file_count\":1,\"permissions\":[\"mic\",\"camera\",\"pcm\","
+                 "\"ime\",\"ipc\",\"wifi\",\"cli\",\"appmgr\",\"fs\",\"sd\",\"net\",\"kv\"]}],"
                  "\"total\":1,\"next\":-1}");
     assert(!json_parse(&doc, body, strlen(body)));
     assert(!read_catalog() && entry_count == 1);
-    assert(!strcmp(entries[0].permissions, "麦克风, 摄像头, 音频播放"));
+    assert(!strcmp(entries[0].permissions,
+                   "麦克风, 摄像头, 音频播放, 输入法, 应用间通信, 无线网络设置, 系统命令, "
+                   "应用管理, 文件读写, SD 卡访问, 联网, 保存设置"));
 }
 
 int main(int argc, char **argv)

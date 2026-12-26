@@ -1,0 +1,8 @@
+schema = 1
+id = "aster.camera"
+
+[[variants]]
+target = "xtensa"
+package = "dist/xtensa/aster.camera.ast"
+boards = ["aster.esp32s3.lckfb"]
+screens = [[320, 240]]

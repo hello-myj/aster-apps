@@ -5,6 +5,7 @@ Aster 应用项目集合：一个应用对应一个独立文件夹，项目代�
 ## 应用与支持设备
 
 - [文件](Files/README.md) 浏览共享 SD 目录，通过文件关联选择已安装的应用。
+- [相机预览](Camera/README.md) 在支持连续采集的设备上按需预览画面，暂停即关闭相机，不写入存储。
 - [视频](Video/README.md) 播放 H.264 Baseline 裸流和可选的同名 16 kHz 单声道 PCM 音轨。
 - [便笺](Notes/README.md) 在用户确认后保存消息，支持向[可安装键盘](Keyboard/README.md)请求英文、数字、符号和小型拼音词表输入。
 - [GBA 可行性实验](tools/gba-rom-lab/README.md) 使用指定的本地测试卡带对照 WASM 和原生画面，属于开发验证工具。

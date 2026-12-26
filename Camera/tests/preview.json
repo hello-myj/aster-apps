@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "frames": 20,
+  "step_ms": 50,
+  "seed": 1,
+  "events": [
+    {"frame": 1, "type": "touch", "x": 258, "y": 207, "action": 1},
+    {"frame": 1, "type": "touch", "x": 258, "y": 207, "action": 3},
+    {"frame": 5, "type": "permission", "app_id": "aster.camera", "permission": "camera", "granted": false},
+    {"frame": 6, "type": "permission", "app_id": "aster.camera", "permission": "camera", "granted": true},
+    {"frame": 7, "type": "touch", "x": 258, "y": 207, "action": 1},
+    {"frame": 7, "type": "touch", "x": 258, "y": 207, "action": 3},
+    {"frame": 11, "type": "pause", "paused": true},
+    {"frame": 12, "type": "pause", "paused": false},
+    {"frame": 13, "type": "touch", "x": 258, "y": 207, "action": 1},
+    {"frame": 13, "type": "touch", "x": 258, "y": 207, "action": 3},
+    {"frame": 17, "type": "touch", "x": 258, "y": 207, "action": 1},
+    {"frame": 17, "type": "touch", "x": 258, "y": 207, "action": 3},
+    {"frame": 19, "type": "touch", "x": 54, "y": 207, "action": 1},
+    {"frame": 19, "type": "touch", "x": 54, "y": 207, "action": 3}
+  ]
+}

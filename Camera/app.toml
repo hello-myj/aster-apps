@@ -1,0 +1,23 @@
+[app]
+id = "aster.camera"
+name = "相机预览"
+description = "点按开启实时预览，暂停即关闭相机，不保存画面。"
+version = "0.1.0"
+abi = "5.0.0"
+abi_min = "5.0"
+category = "tool"
+icon = "icon.bin"
+aot = true
+optimize = "Os"
+orientation = "landscape"
+stack = 16384
+initial_memory = 262144
+max_memory = 655360
+heap = 262144
+requires = ["display", "touch"]
+optional = ["camera"]
+permissions = ["camera"]
+sources = ["src/main.c"]
+
+[sdk]
+target = "xtensa"

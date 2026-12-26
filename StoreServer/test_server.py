@@ -18,7 +18,7 @@ def package(path, target=2, version="1.0.0", icon=None, **fields):
             "id": "test.store.demo",
             "name": "商城测试",
             "version": version,
-            "abi": {"min": "4.1", "target": "4.2.0"},
+            "abi": {"min": "5.0", "target": "5.0.0"},
             "requires": ["display", "touch"],
             **fields,
         }
@@ -96,7 +96,7 @@ class ServerTest(unittest.TestCase):
         self.dev = {
             "board": "osptek-p4-st7102",
             "target": "riscv",
-            "abi": 0x040300,
+            "abi": 0x050000,
             "features": 3,
             "width": 480,
             "height": 480,
@@ -131,6 +131,7 @@ class ServerTest(unittest.TestCase):
             ("target", "xtensa"),
             ("abi", 0x030F00),
             ("abi", 0x040000),
+            ("abi", 0x040700),
             ("features", 1),
             ("width", 320),
         ):
@@ -139,6 +140,45 @@ class ServerTest(unittest.TestCase):
                 self.assertEqual(json.load(r)["items"], [])
             with self.get(f"/v1/releases/{self.key}/files/0", dev) as r:
                 self.assertEqual(r.status, 409)
+
+    def test_only_current_abi_and_eligible_handlers_are_distributable(self):
+        for fields in [
+            {"abi": {"min": "4.7", "target": "4.7.0"}},
+            {"abi": {"min": "4.7", "target": "5.0.0"}},
+            {"abi": {"min": "5.0", "target": "4.7.0"}},
+            {"abi": {"min": "5.1", "target": "5.0.0"}},
+            {"permissions": ["unknown"]}, {"permissions": ["ipc", "ipc"]},
+            {"file_types": ["nes"], "permissions": ["sd"]},
+            {"file_types": ["NES"], "permissions": ["sd", "fs"]},
+            {"input_method": True}, {"input_method": 1, "permissions": ["ime"]},
+        ]:
+            with self.subTest(fields=fields), self.assertRaises(ValueError):
+                package(self.pkg, version="1.0.1", **fields)
+                publish(self.data, self.pkg)
+        package(self.pkg, version="1.0.1", input_method=True, permissions=["ime", "ipc"])
+        key = publish(self.data, self.pkg)
+        self.assertEqual(Store(self.data).releases[key]["permissions"], ["ime", "ipc"])
+
+    def test_archives_are_hidden_and_consent_must_match_the_binary(self):
+        import hashlib
+        import shutil
+        from .server import encode
+
+        current = self.data / "releases" / self.key
+        original = json.loads((current / "release.json").read_bytes())
+        def duplicate(**fields):
+            data = encode(original | fields)
+            key = hashlib.sha256(data).hexdigest()
+            folder = current.parent / key
+            shutil.copytree(current, folder)
+            (folder / "release.json").write_bytes(data)
+            return key
+        archived = duplicate(abi_min=[4, 7, 0], abi_target=[4, 7, 0])
+        self.assertNotIn(archived, Store(self.data).releases)
+        self.assertTrue((current.parent / archived / "release.json").exists())
+        duplicate(permissions=["ipc"])
+        with self.assertRaisesRegex(ValueError, "permissions"):
+            Store(self.data)
 
     def test_rotated_viewport_keeps_hardware_compatibility(self):
         info = json.loads((self.data / "releases" / self.key / "release.json").read_text())

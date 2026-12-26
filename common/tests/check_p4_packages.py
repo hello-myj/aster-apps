@@ -69,6 +69,12 @@ def main():
     parser.add_argument("--sdk", type=Path, default=os.environ.get("ASTER_SDK", ROOT.parent / "aster-sdk"))
     args = parser.parse_args()
     sys.path.insert(0, str(args.sdk.resolve() / "tools"))
+    sys.path.insert(1, str(ROOT))
+    import aster_board
+    from StoreServer.server import ABI_MAJOR, FEATURES, PERMISSIONS
+    assert int(aster_board.API["abi"].split(".")[0]) == ABI_MAJOR
+    assert aster_board.API["feature_bits"] == FEATURES, "Store capability bits differ from SDK"
+    assert set(aster_board.API["permissions"]) == PERMISSIONS, "Store permissions differ from SDK"
     for project in args.projects:
         check_package(project, args.packages)
 

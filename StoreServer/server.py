@@ -21,6 +21,8 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parent
+ABI_MAJOR = 5
+PERMISSIONS = frozenset("fs kv appmgr sd wifi net cli pcm mic camera ipc ime".split())
 ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,62}\Z")
 BOARD_ID = re.compile(r"[a-zA-Z0-9_.-]{1,39}\Z")
 DIGEST = re.compile(r"[a-f0-9]{64}\Z")
@@ -51,6 +53,8 @@ FEATURES = {
     "audio-effects": 21,
     "audio-effects-memory": 22,
     "media-player": 23,
+    "graphics-accel": 24,
+    "cli": 25,
 }
 
 
@@ -85,7 +89,7 @@ def relative(name):
 
 
 def version(text):
-    if not isinstance(text, str) or not re.fullmatch(r"\d+\.\d+(?:\.\d+)?", text):
+    if not isinstance(text, str) or not re.fullmatch(r"[0-9]{1,3}(?:\.[0-9]{1,3}){1,2}", text):
         raise ValueError("invalid numeric version")
     parts = tuple(map(int, text.split(".")))
     if any(n > 255 for n in parts):
@@ -124,12 +128,29 @@ def ast_metadata(path):
             raise ValueError("invalid/overlapping package sections")
         stream.seek(mo)
         manifest = json.loads(stream.read(ml))
-    if not ID.fullmatch(manifest.get("id", "")) or ".." in manifest["id"]:
+    if (not isinstance(manifest, dict) or not isinstance(manifest.get("id"), str)
+            or not ID.fullmatch(manifest["id"]) or ".." in manifest["id"]):
         raise ValueError("invalid APP identifier")
     abi = manifest.get("abi", {})
     if not isinstance(abi, dict):
         raise ValueError("package ABI descriptor missing")
     minimum = version(abi.get("min", ""))
+    built = version(abi.get("target", ""))
+    if minimum[0] != ABI_MAJOR or built[0] != ABI_MAJOR or minimum > built:
+        raise ValueError("release requires a consistent ABI 5 descriptor")
+    permissions = manifest.get("permissions", [])
+    if (not isinstance(permissions, list)
+            or any(not isinstance(k, str) or k not in PERMISSIONS for k in permissions)
+            or len(set(permissions)) != len(permissions)):
+        raise ValueError("invalid application permissions")
+    types = manifest.get("file_types", [])
+    if (not isinstance(types, list) or len(types) > 8
+            or any(not isinstance(t, str) or not re.fullmatch("[a-z0-9]{1,12}", t) for t in types)
+            or len(set(types)) != len(types) or (types and not {"fs", "sd"}.issubset(permissions))):
+        raise ValueError("invalid file_types or missing SD permissions")
+    ime = manifest.get("input_method", False)
+    if not isinstance(ime, bool) or (ime and "ime" not in permissions):
+        raise ValueError("invalid input_method or missing ime permission")
     required = manifest.get("requires", [])
     if not isinstance(required, list) or len(required) > 8 or any(
         not isinstance(name, str) or name not in FEATURES for name in required
@@ -144,11 +165,11 @@ def ast_metadata(path):
         "name": manifest.get("name", manifest["id"]),
         "version": manifest["version"],
         "abi_min": list(minimum),
-        "abi_target": list(version(abi.get("target", ""))),
+        "abi_target": list(built),
         "target": BACKENDS[target],
         "requires": required,
         **({"supported_boards": supported} if supported else {}),
-        "permissions": manifest.get("permissions", []),
+        "permissions": permissions,
         "description": manifest.get("description", ""),
         "category": manifest.get("category", "tool"),
     }
@@ -341,7 +362,7 @@ def incompatibility(info, dev):
         reasons.append("board")
     if dev["target"] != info["target"]:
         reasons.append("aot_target")
-    if current[0] != info["abi_min"][0] or current < info["abi_min"]:
+    if current[0] != ABI_MAJOR or info["abi_min"][0] != ABI_MAJOR or current < info["abi_min"]:
         reasons.append("abi")
     # The Store's viewport orientation does not change the panel's size.
     # Installed apps acquire their own portrait/landscape orientation lease.
@@ -376,13 +397,21 @@ class Store:
             if not DIGEST.fullmatch(key) or hashlib.sha256(raw).hexdigest() != key:
                 raise ValueError("release metadata integrity failure: " + str(path))
             info = json.loads(raw)
+            # Leave historical release directories untouched but never expose
+            # a pre-5 catalog, icon, descriptor or download to a client.
+            if info["abi_min"][0] != ABI_MAJOR or info["abi_target"][0] != ABI_MAJOR:
+                continue
             for f in info["files"]:
                 p = path.parent / "payload" / str(f["index"])
                 if p.is_symlink() or p.stat().st_size != f["bytes"] or sha_file(p) != f["sha256"]:
                     raise ValueError("release payload integrity failure")
             # Older publishers only wrote the configured distribution audience.
             # The immutable package remains authoritative for its own restrictions.
-            info["supported_boards"] = ast_metadata(path.parent / "payload/0").get("supported_boards", [])
+            package = ast_metadata(path.parent / "payload/0")
+            for field in ("id", "version", "abi_min", "abi_target", "target", "permissions", "requires"):
+                if info.get(field) != package[field]:
+                    raise ValueError("catalog differs from package: " + field)
+            info["supported_boards"] = package.get("supported_boards", [])
             self.releases[key] = info
 
     def catalog(self, dev):
