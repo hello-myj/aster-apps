@@ -49,6 +49,9 @@ function advance() {
 }
 for (let i = 0; i < 20 && !h.pcm; ++i) advance();
 assert(h.pcm, 'file did not enter playback with PCM');
+assert.equal(h.pcm.rate, 24000);
+assert.equal(h.pcm.stride, 2);
+const stream = h.pcm;
 const keys = [44, 45, 57, 28, 103, 108, 105, 106];
 function buttons(f) {
   if (f >= 120 && f < 130) return 8;
@@ -81,11 +84,13 @@ try {
         h.input({type: 'key', code: keys[i], pressed: !!(next & (1 << i))});
     pad = next;
     advance();
+    assert.equal(h.pcm, stream);
+    assert.equal(stream.accepted, (f + 1) * 400, 'PCM sample count at frame ' + f);
     const actual = hashViewport();
     assert.equal(actual, ref[f], 'C/WASM viewport at frame ' + f);
     results.writeUInt32LE(actual, f * 4);
   }
-  assert(h.pcm);
+  assert.equal(stream.underruns, 0);
 } finally {
   h.stop();
 }
@@ -93,6 +98,7 @@ assert.equal(h.handles.size, 0);
 const digest = b => crypto.createHash('sha256').update(b).digest('hex');
 const record = {cart: digest(cart), files: digest(fs.readFileSync(filesApp)),
   nes: digest(fs.readFileSync(nesApp)), frames: ref.length, all_native_wasm_frames_equal: true,
-  viewport_fnv1a_series_sha256: digest(results), leaked_handles: h.handles.size};
+  viewport_fnv1a_series_sha256: digest(results), pcm_samples: stream.accepted,
+  pcm_underruns: stream.underruns, leaked_handles: h.handles.size};
 fs.writeFileSync(output, JSON.stringify(record, null, 2) + '\n');
 console.log('PASS:', record);

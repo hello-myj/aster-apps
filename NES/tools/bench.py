@@ -27,7 +27,7 @@ aot = true
 optimize = "O3"
 stack = 16384
 initial_memory = 327680
-max_memory = 1572864
+max_memory = 1048576
 heap = 655360
 """, encoding="utf-8")
 subprocess.run(

@@ -3,9 +3,14 @@
 #define FOLDER "/sd/nes"
 static shell_t ui;
 static nes_t nes;
-static uint8_t rom[NES_MAX_SIZE + 1];
+/* Loading and playback are disjoint. nes_load copies the cartridge, so the
+ * same space can hold the unaccepted audio tail up to the prefill depth. */
+static union {
+    uint8_t rom[NES_MAX_SIZE + 1];
+    int16_t retry[3 * NES_SAMPLES];
+} staging;
 static aster_handle_t surface, stream, directory, file;
-static uint32_t received, pending, blocked;
+static uint32_t received, pending, blocked, retry_limit;
 static uint8_t touch[10], keys, tapped;
 static int dirty, mute;
 
@@ -24,8 +29,10 @@ static void sound_open(void)
     uint32_t ops = (1u << ASTER_PCM_OPEN) | (1u << ASTER_PCM_CLOSE) | (1u << ASTER_PCM_WRITE);
     if (rc < 0 || (info.op_mask & ops) != ops || info.max_io_bytes < sizeof nes.samples)
         return;
+    retry_limit = info.max_io_bytes < sizeof staging.retry ? info.max_io_bytes : sizeof staging.retry;
     aster_pcm_config_t cfg = {
-        .rate = NES_RATE, .channels = 1, .capacity_frames = 2400, .prefill_frames = 1200
+        .rate = NES_RATE, .channels = 1, .capacity_frames = 6 * NES_SAMPLES,
+        .prefill_frames = 3 * NES_SAMPLES
     };
     rc = aster_pcm_open(&cfg, &stream);
     if (rc < 0) {
@@ -36,20 +43,24 @@ static void sound_open(void)
     dirty = 1;
 }
 
-/* Keep the unaccepted suffix in the core's output buffer. Never overwrite
- * those samples with a new frame while a short write is outstanding. */
+/* Normal writes use the core buffer directly. Only the unaccepted suffix
+ * needs storage between callbacks, including a short write during a retry. */
 static void sound_write(void)
 {
-    uint32_t offset = sizeof nes.samples - pending;
-    int rc = aster_pcm_write(stream, nes.samples + offset / 2, pending);
-    if (rc == ASTER_EAGAIN && ++blocked < 30) return;
-    if (rc <= 0 || rc % 2 || (uint32_t)rc > pending) {
+    const int16_t *data = pending ? staging.retry : nes.samples;
+    uint32_t bytes = pending ? pending : sizeof nes.samples;
+    int rc = aster_pcm_write(stream, data, bytes);
+    if (rc == ASTER_EAGAIN && ++blocked < 30) {
+        rc = 0;
+    } else if (rc <= 0 || rc % 2 || (uint32_t)rc > bytes) {
         aster_printf("nes audio stopped rc=%d\n", rc);
         sound_close();
         return;
+    } else {
+        blocked = 0;
     }
-    pending -= (uint32_t)rc;
-    blocked = 0;
+    pending = bytes - (uint32_t)rc;
+    if (pending) memmove(staging.retry, data + rc / 2, pending);
 }
 
 static void close_files(void)
@@ -77,7 +88,7 @@ static void page(int screen, const char *message)
 
 static void launch(uint32_t bytes)
 {
-    int rc = nes_load(&nes, rom, bytes);
+    int rc = nes_load(&nes, staging.rom, bytes);
     if (rc) {
         page(FAULT, rc == NES_UNSUPPORTED ? "ONLY INES MAPPER 0 IS SUPPORTED" :
                     rc == NES_SHORT ? "TRUNCATED CARTRIDGE" : "INVALID INES HEADER");
@@ -150,9 +161,9 @@ static void open_file(int index)
 
 static void read_file(void)
 {
-    uint32_t bytes = sizeof rom - received;
+    uint32_t bytes = sizeof staging.rom - received;
     if (bytes > 4096) bytes = 4096;
-    int rc = aster_fs_read(file, rom + received, bytes);
+    int rc = aster_fs_read(file, staging.rom + received, bytes);
     if (rc < 0 || (uint32_t)rc > bytes) {
         page(FAULT, "SD READ FAILED");
         return;
@@ -162,27 +173,32 @@ static void read_file(void)
     else if (!rc) launch(received);
 }
 
-static void controller(void)
+/* A tick that only retries the previous audio buffer has no new pixels. */
+static int advance_game(void)
 {
     if (pending) {
         sound_write();
-        if (pending) return;
+        if (pending && pending + sizeof nes.samples > retry_limit) return 0;
     }
     uint8_t buttons = keys | tapped;
     tapped = 0;
     for (unsigned i = 0; i < sizeof touch; ++i) buttons |= touch[i];
-    if (buttons != ui.buttons) dirty = 1;
+    ui.changed_buttons = buttons ^ ui.buttons;
     ui.buttons = buttons;
     int rc = nes_frame(&nes, buttons);
     if (rc) {
         aster_errfmt("nes unsupported opcode=%02x pc=%04x\n", nes.fault, nes.pc);
         page(FAULT, "UNSUPPORTED CPU OPCODE");
-        return;
+        return 0;
     }
-    if (stream) {
-        pending = sizeof nes.samples;
+    if (pending) {
+        /* Preserve ordering without polling a busy service twice. */
+        memcpy(staging.retry + pending / 2, nes.samples, sizeof nes.samples);
+        pending += sizeof nes.samples;
+    } else if (stream) {
         sound_write();
     }
+    return 1;
 }
 
 static void contact(int x, int y, unsigned slot, unsigned action)
@@ -210,7 +226,7 @@ static void contact(int x, int y, unsigned slot, unsigned action)
         else page(HOME, NULL);
     } else if (ui.page == HOME && x >= 24 && x < 456) {
         if (y >= 80 && y < 320) {
-            nes_demo(rom);
+            nes_demo(staging.rom);
             launch(NES_DEMO_SIZE);
         } else if (y >= 336 && y < 426) browse();
     } else if (ui.page == LIBRARY && x >= 24 && x < 456) {
@@ -278,17 +294,20 @@ ASTER_APP_EXPORT void aster_app_event(const aster_event_t *event)
         return;
     }
     if (event->type != ASTER_EVENT_FRAME || !surface) return;
+    int advanced = 0;
     if (ui.page == LIBRARY) {
         if (directory) scan();
         if (aster_gfx_fonts_pending()) dirty = 1;
     } else if (ui.page == LOADING) read_file();
-    else if (ui.page == PLAY) controller();
+    else if (ui.page == PLAY) advanced = advance_game();
 
     int rc = 0;
-    if (dirty) {
+    if (dirty || ui.changed_buttons) {
+        if (dirty) ui.changed_buttons = 0; /* A page or audio change needs a full paint. */
         rc = nes_paint(surface, &ui, &nes);
+        ui.changed_buttons = 0;
         dirty = 0;
-    } else if (ui.page == PLAY)
+    } else if (advanced)
         rc = aster_surface_flush(surface, nes.pixels, VIEW_X, VIEW_Y, 256, 240, 256);
     if (rc < 0) {
         aster_errfmt("nes display error rc=%d\n", rc);

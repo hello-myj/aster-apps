@@ -8,7 +8,7 @@ enum { PER_PAGE = 5, MAX_FILES = 60, NAME_CAP = 120, VIEW_X = 112, VIEW_Y = 44 }
 
 typedef struct {
     int page, first, count;
-    uint8_t buttons, audio;
+    uint8_t buttons, audio, changed_buttons;
     const char *message;
     char names[MAX_FILES][NAME_CAP];
 } shell_t;

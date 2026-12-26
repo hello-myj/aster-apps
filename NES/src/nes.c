@@ -31,6 +31,7 @@ static void update_colors(nes_t *n)
     for (int i = 0; i < 32; ++i)
         n->rgb[i] = colors[n->palette[i] & ((n->mask & 1) ? 0x30 : 0x3f)];
     n->pairs_dirty = 1;
+    n->rows_dirty = 1;
 }
 
 static uint8_t *nt_byte(nes_t *n, unsigned a)
@@ -48,14 +49,21 @@ static uint8_t ppu_read(nes_t *n, unsigned a)
 static void ppu_write(nes_t *n, unsigned a, uint8_t data)
 {
     if (a < 0x2000) {
-        if (n->chr_ram) n->chr[a] = data;
+        if (n->chr_ram && n->chr[a] != data) {
+            n->chr[a] = data;
+            n->rows_dirty = 1;
+        }
     } else if (a < 0x3f00) {
-        *nt_byte(n, a) = data;
+        uint8_t *p = nt_byte(n, a);
+        if (*p != data) {
+            *p = data;
+            n->rows_dirty = 1;
+        }
     } else {
         unsigned i = palette_index(a);
         n->palette[i] = data & 63;
         uint16_t color = colors[data & ((n->mask & 1) ? 0x30 : 0x3f)];
-        if (i < 16 && n->rgb[i] != color) n->pairs_dirty = 1;
+        if (i < 16 && n->rgb[i] != color) n->pairs_dirty = n->rows_dirty = 1;
         n->rgb[i] = color;
     }
 }
@@ -91,12 +99,14 @@ static void ppu_control(nes_t *n, unsigned reg, uint8_t value)
         n->ctrl = value;
         n->t = (n->t & ~0xc00) | ((value & 3) << 10);
         break;
-    case 1:
+    case 1: {
+        int grayscale_changed = (n->mask ^ value) & 1;
         n->mask = value;
-        update_colors(n);
+        if (grayscale_changed) update_colors(n);
         break;
+    }
     case 3: n->oam_addr = value; break;
-    case 4: n->oam[n->oam_addr++] = value; break;
+    case 4: n->oam[n->oam_addr++] = value; n->sprite_height = 0; break;
     case 5:
         if (n->second)
             n->t = (n->t & 0xc1f) | ((value & 0xf8) << 2) | ((value & 7) << 12);
@@ -227,6 +237,46 @@ static void draw_row(nes_t *n, int y)
     if (n->mask & 8) background(n, dst, opaque);
     else for (int i = 0; i < 256; ++i) dst[i] = n->rgb[0];
     if (n->mask & 16) sprites(n, y, dst, opaque);
+}
+
+/* Rebuild after OAM writes or a size change. Include even transparent and
+ * clipped sprites: they count towards overflow before pixel selection. */
+static void map_sprites(nes_t *n, unsigned height)
+{
+    memset(n->sprite_rows, 0, sizeof n->sprite_rows);
+    for (int i = 0; i < 256; i += 4) {
+        uint8_t *first = n->sprite_rows + n->oam[i] + 1;
+        __builtin_memset(first, 1, 8);
+        if (height == 16) __builtin_memset(first + 8, 1, 8);
+    }
+    n->sprite_height = height;
+}
+
+static void draw_scanline(nes_t *n, int y)
+{
+    if (n->rows_dirty) {
+        /* Collapse a burst of VRAM or palette writes into one invalidation. */
+        memset(n->row_key, 0, sizeof n->row_key);
+        n->rows_dirty = 0;
+    }
+    if (n->mask & 16) {
+        unsigned height = n->ctrl & 32 ? 16 : 8;
+        if (n->sprite_height != height) map_sprites(n, height);
+        if (n->sprite_rows[y]) {
+            n->row_key[y] = 0;
+            draw_row(n, y);
+            return;
+        }
+    }
+    /* Exact fields, no hash. With no sprite on the row there are no status
+     * side effects. Cached pixels still go through the normal frame flush. */
+    uint32_t key = 1u << 31;
+    if (n->mask & 8)
+        key |= n->v | ((n->ctrl & 16u) << 11) | ((n->mask & 10u) << 16) |
+               ((unsigned)n->fine_x << 20);
+    if (n->row_key[y] == key) return;
+    n->row_key[y] = key;
+    draw_row(n, y);
 }
 
 /* Increment fine/coarse Y and reload horizontal scroll once per scanline. */
@@ -371,8 +421,13 @@ static void write_port(nes_t *n, uint16_t a, uint8_t data)
 {
     if (a < 0x4000) ppu_control(n, a & 7, data);
     else if (a == 0x4014) {
-        for (int i = 0; i < 256; ++i)
-            n->oam[n->oam_addr++] = read8(n, (data << 8) + i);
+        n->sprite_height = 0;
+        if (data < 0x20 && !n->oam_addr) {
+            memcpy(n->oam, n->ram + ((data & 7) << 8), sizeof n->oam);
+        } else {
+            for (int i = 0; i < 256; ++i)
+                n->oam[n->oam_addr++] = read8(n, (data << 8) + i);
+        }
         unsigned cost = 513 + (n->cycles & 1);
         n->cycles += cost;
     } else if (a == 0x4016) {
@@ -391,7 +446,7 @@ static inline void write8(nes_t *n, uint16_t a, uint8_t data)
 /* NMOS 6502 on the 2A03: decimal flag is stored, arithmetic stays binary.
  * "extra" marks indexed reads that take an extra cycle across a page. */
 enum operation {
-    INVALID, ADC, AND, ASL, BCC, BCS, BEQ, BIT, BMI, BNE, BPL, BRK, BVC, BVS,
+    INVALID, ADC, AND, ASL, BIT, BRK,
     CLC, CLD, CLI, CLV, CMP, CPX, CPY, DEC, DEX, DEY, EOR, INC, INX, INY, JMP,
     JSR, LDA, LDX, LDY, LSR, NOP, ORA, PHA, PHP, PLA, PLP, ROL, ROR, RTI, RTS,
     SBC, SEC, SED, SEI, STA, STX, STY, TAX, TAY, TSX, TXA, TXS, TYA
@@ -403,42 +458,46 @@ enum mode { IMP, ACC, IMM, ZP, ZX, ZY, ABS, AX, AY, IND, IX, IY, REL };
  * 8..15 operation. Keep the hot decoder small on the RISC-V instruction cache. */
 #define OP(hex, op, mode, cost) [0x##hex] = ((op) << 8) | ((cost) << 4) | (mode)
 #define RD(hex, op, mode, cost) OP(hex, op, mode, cost) | 128
+/* REL stores the tested status flag in place of an operation. Opcode bit 5
+ * selects the set/clear variant, so branches need no second dispatch. */
+#define BR(hex, flag) OP(hex, flag, REL, 2)
 static const uint16_t code[256] = {
     OP(00,BRK,IMP,7), OP(01,ORA,IX,6), OP(05,ORA,ZP,3), OP(06,ASL,ZP,5),
     OP(08,PHP,IMP,3), OP(09,ORA,IMM,2), OP(0a,ASL,ACC,2), OP(0d,ORA,ABS,4), OP(0e,ASL,ABS,6),
-    OP(10,BPL,REL,2), RD(11,ORA,IY,5), OP(15,ORA,ZX,4), OP(16,ASL,ZX,6),
+    BR(10,N), RD(11,ORA,IY,5), OP(15,ORA,ZX,4), OP(16,ASL,ZX,6),
     OP(18,CLC,IMP,2), RD(19,ORA,AY,4), RD(1d,ORA,AX,4), OP(1e,ASL,AX,7),
     OP(20,JSR,ABS,6), OP(21,AND,IX,6), OP(24,BIT,ZP,3), OP(25,AND,ZP,3), OP(26,ROL,ZP,5),
     OP(28,PLP,IMP,4), OP(29,AND,IMM,2), OP(2a,ROL,ACC,2), OP(2c,BIT,ABS,4), OP(2d,AND,ABS,4), OP(2e,ROL,ABS,6),
-    OP(30,BMI,REL,2), RD(31,AND,IY,5), OP(35,AND,ZX,4), OP(36,ROL,ZX,6),
+    BR(30,N), RD(31,AND,IY,5), OP(35,AND,ZX,4), OP(36,ROL,ZX,6),
     OP(38,SEC,IMP,2), RD(39,AND,AY,4), RD(3d,AND,AX,4), OP(3e,ROL,AX,7),
     OP(40,RTI,IMP,6), OP(41,EOR,IX,6), OP(45,EOR,ZP,3), OP(46,LSR,ZP,5),
     OP(48,PHA,IMP,3), OP(49,EOR,IMM,2), OP(4a,LSR,ACC,2), OP(4c,JMP,ABS,3), OP(4d,EOR,ABS,4), OP(4e,LSR,ABS,6),
-    OP(50,BVC,REL,2), RD(51,EOR,IY,5), OP(55,EOR,ZX,4), OP(56,LSR,ZX,6),
+    BR(50,V), RD(51,EOR,IY,5), OP(55,EOR,ZX,4), OP(56,LSR,ZX,6),
     OP(58,CLI,IMP,2), RD(59,EOR,AY,4), RD(5d,EOR,AX,4), OP(5e,LSR,AX,7),
     OP(60,RTS,IMP,6), OP(61,ADC,IX,6), OP(65,ADC,ZP,3), OP(66,ROR,ZP,5),
     OP(68,PLA,IMP,4), OP(69,ADC,IMM,2), OP(6a,ROR,ACC,2), OP(6c,JMP,IND,5), OP(6d,ADC,ABS,4), OP(6e,ROR,ABS,6),
-    OP(70,BVS,REL,2), RD(71,ADC,IY,5), OP(75,ADC,ZX,4), OP(76,ROR,ZX,6),
+    BR(70,V), RD(71,ADC,IY,5), OP(75,ADC,ZX,4), OP(76,ROR,ZX,6),
     OP(78,SEI,IMP,2), RD(79,ADC,AY,4), RD(7d,ADC,AX,4), OP(7e,ROR,AX,7),
     OP(81,STA,IX,6), OP(84,STY,ZP,3), OP(85,STA,ZP,3), OP(86,STX,ZP,3),
     OP(88,DEY,IMP,2), OP(8a,TXA,IMP,2), OP(8c,STY,ABS,4), OP(8d,STA,ABS,4), OP(8e,STX,ABS,4),
-    OP(90,BCC,REL,2), OP(91,STA,IY,6), OP(94,STY,ZX,4), OP(95,STA,ZX,4), OP(96,STX,ZY,4),
+    BR(90,C), OP(91,STA,IY,6), OP(94,STY,ZX,4), OP(95,STA,ZX,4), OP(96,STX,ZY,4),
     OP(98,TYA,IMP,2), OP(99,STA,AY,5), OP(9a,TXS,IMP,2), OP(9d,STA,AX,5),
     OP(a0,LDY,IMM,2), OP(a1,LDA,IX,6), OP(a2,LDX,IMM,2), OP(a4,LDY,ZP,3), OP(a5,LDA,ZP,3), OP(a6,LDX,ZP,3),
     OP(a8,TAY,IMP,2), OP(a9,LDA,IMM,2), OP(aa,TAX,IMP,2), OP(ac,LDY,ABS,4), OP(ad,LDA,ABS,4), OP(ae,LDX,ABS,4),
-    OP(b0,BCS,REL,2), RD(b1,LDA,IY,5), OP(b4,LDY,ZX,4), OP(b5,LDA,ZX,4), OP(b6,LDX,ZY,4),
+    BR(b0,C), RD(b1,LDA,IY,5), OP(b4,LDY,ZX,4), OP(b5,LDA,ZX,4), OP(b6,LDX,ZY,4),
     OP(b8,CLV,IMP,2), RD(b9,LDA,AY,4), OP(ba,TSX,IMP,2), RD(bc,LDY,AX,4), RD(bd,LDA,AX,4), RD(be,LDX,AY,4),
     OP(c0,CPY,IMM,2), OP(c1,CMP,IX,6), OP(c4,CPY,ZP,3), OP(c5,CMP,ZP,3), OP(c6,DEC,ZP,5),
     OP(c8,INY,IMP,2), OP(c9,CMP,IMM,2), OP(ca,DEX,IMP,2), OP(cc,CPY,ABS,4), OP(cd,CMP,ABS,4), OP(ce,DEC,ABS,6),
-    OP(d0,BNE,REL,2), RD(d1,CMP,IY,5), OP(d5,CMP,ZX,4), OP(d6,DEC,ZX,6),
+    BR(d0,Z), RD(d1,CMP,IY,5), OP(d5,CMP,ZX,4), OP(d6,DEC,ZX,6),
     OP(d8,CLD,IMP,2), RD(d9,CMP,AY,4), RD(dd,CMP,AX,4), OP(de,DEC,AX,7),
     OP(e0,CPX,IMM,2), OP(e1,SBC,IX,6), OP(e4,CPX,ZP,3), OP(e5,SBC,ZP,3), OP(e6,INC,ZP,5),
     OP(e8,INX,IMP,2), OP(e9,SBC,IMM,2), OP(ea,NOP,IMP,2), OP(ec,CPX,ABS,4), OP(ed,SBC,ABS,4), OP(ee,INC,ABS,6),
-    OP(f0,BEQ,REL,2), RD(f1,SBC,IY,5), OP(f5,SBC,ZX,4), OP(f6,INC,ZX,6),
+    BR(f0,Z), RD(f1,SBC,IY,5), OP(f5,SBC,ZX,4), OP(f6,INC,ZX,6),
     OP(f8,SED,IMP,2), RD(f9,SBC,AY,4), RD(fd,SBC,AX,4), OP(fe,INC,AX,7)
 };
 #undef OP
 #undef RD
+#undef BR
 
 static inline uint8_t fetch(nes_t *n)
 {
@@ -533,11 +592,14 @@ static unsigned cpu_step(nes_t *n)
         break;
     case REL: {
         int offset = (int8_t)fetch(n);
-        a = n->pc + offset;
-        break;
+        if (!!(n->p & op) == !!(byte & 32)) {
+            a = n->pc + offset;
+            cost += 1 + (((a ^ n->pc) & 0xff00) != 0);
+            n->pc = a;
+        }
+        return cost;
     }
     }
-    int branch = 0;
     uint8_t value;
     switch (op) {
     case ORA: n->a = nz(n, n->a | read8(n, a)); break;
@@ -605,14 +667,6 @@ static unsigned cpu_step(nes_t *n)
     case SEC: n->p |= C; break;
     case SED: n->p |= D; break;
     case SEI: n->p |= I; break;
-    case BCC: branch = !(n->p & C); break;
-    case BCS: branch = n->p & C; break;
-    case BEQ: branch = n->p & Z; break;
-    case BMI: branch = n->p & N; break;
-    case BNE: branch = !(n->p & Z); break;
-    case BPL: branch = !(n->p & N); break;
-    case BVC: branch = !(n->p & V); break;
-    case BVS: branch = n->p & V; break;
     case JMP: n->pc = a; break;
     case JSR: save_pc(n, n->pc - 1); n->pc = a; break;
     case RTS: n->pc = restore_pc(n) + 1; break;
@@ -620,10 +674,6 @@ static unsigned cpu_step(nes_t *n)
     case BRK: ++n->pc; interrupt(n, 0xfffe, B); break;
     case NOP: break;
     default: n->fault = byte; --n->pc; return 0;
-    }
-    if (branch) {
-        cost += 1 + (((a ^ n->pc) & 0xff00) != 0);
-        n->pc = a;
     }
     return cost;
 }
@@ -671,7 +721,7 @@ int nes_frame(nes_t *n, uint8_t buttons)
     unsigned audio = 0;
     for (int line = 0; line < 262; ++line) {
         if (line == 0) n->status = 0;
-        else if (line <= 240) draw_row(n, line - 1);
+        else if (line <= 240) draw_scanline(n, line - 1);
         else if (line == 242) {
             n->status |= 128;
             if (n->ctrl & 128) n->nmi = 1;
@@ -695,8 +745,15 @@ int nes_frame(nes_t *n, uint8_t buttons)
             else if (line <= 240) next_row(n);
         }
         apu_tick(n);
-        while (audio < (unsigned)(line + 1) * NES_SAMPLES / 262)
-            n->samples[audio++] = audio_sample(n);
+        unsigned end = (unsigned)(line + 1) * NES_SAMPLES / 262;
+        /* Inactive channels advance no phase. Still emit every silent sample. */
+        uint32_t lengths;
+        __builtin_memcpy(&lengths, n->length, sizeof lengths);
+        if (lengths) {
+            while (audio < end) n->samples[audio++] = audio_sample(n);
+        } else {
+            while (audio < end) n->samples[audio++] = 0;
+        }
     }
     return NES_OK;
 }

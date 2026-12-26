@@ -40,11 +40,16 @@ typedef struct {
     uint32_t phase[4], apu_clocks;
     int16_t samples[NES_SAMPLES];
     uint16_t pixels[NES_WIDTH * NES_HEIGHT];
+
+    /* Only sprite-free backgrounds can be reused in the output buffer. */
+    uint32_t row_key[NES_HEIGHT];
+    uint8_t rows_dirty, sprite_height, sprite_rows[256 + 16];
 } nes_t;
 
 /* The ROM is copied. Invalid headers leave the previous machine intact.
  * On NES_OPCODE the unimplemented opcode is in fault, pc points to that byte. */
 int nes_load(nes_t *n, const uint8_t *rom, size_t length);
+/* pixels and samples are core-owned. Treat them as read-only between frames. */
 int nes_frame(nes_t *n, uint8_t buttons);
 uint32_t nes_hash(const nes_t *n);
 void nes_demo(uint8_t rom[NES_DEMO_SIZE]);

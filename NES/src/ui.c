@@ -49,7 +49,7 @@ static __attribute__((noinline)) void text(int x, int y, int scale, int color, c
 {
     for (; *s && x + 5 * scale <= 480; ++s, x += 6 * scale) {
         for (int i = 0; i < 7; ++i) {
-            unsigned pixels = glyph((unsigned char)*s, i);
+            unsigned pixels = nes_glyph((unsigned char)*s, i);
             for (int j = 0; j < 5; ++j)
                 if (pixels & (16 >> j)) rect(x + j * scale, y + i * scale, scale, scale, color);
         }
@@ -134,36 +134,62 @@ static void pad_button(int x, int y, const char *name, int color, int down)
     center(x, y + (down ? 4 : 0), 4, INK, name);
 }
 
+static void viewport(const nes_t *n)
+{
+    for (int y = 0; y < NES_HEIGHT; ++y) {
+        uint16_t *dest = canvas + (VIEW_Y + y) * stride + VIEW_X;
+        const uint16_t *src = n->pixels + y * NES_WIDTH;
+        for (int x = 0; x < NES_WIDTH; x += 4)
+            __builtin_memcpy(dest + x, src + x, 8);
+    }
+}
+
+enum { DIRECTIONS = NES_UP | NES_DOWN | NES_LEFT | NES_RIGHT };
+
+static void controls(unsigned pad, unsigned changed)
+{
+    if (changed & DIRECTIONS) {
+        for (int i = 0; i < 8; ++i) {
+            rect(86 - i * 2, 336 + i * 2, 2 + 4 * i, 2, pad & NES_UP ? JADE : WHITE);
+            rect(86 - i * 2, 440 - i * 2, 2 + 4 * i, 2, pad & NES_DOWN ? JADE : WHITE);
+            rect(34 + i * 2, 388 - i * 2, 2, 2 + 4 * i, pad & NES_LEFT ? JADE : WHITE);
+            rect(138 - i * 2, 388 - i * 2, 2, 2 + 4 * i, pad & NES_RIGHT ? JADE : WHITE);
+        }
+    }
+    if (changed & NES_SELECT) {
+        bevel(182, 340, 100, 43, pad & NES_SELECT ? JADE : PANEL);
+        center(232, 362, 2, pad & NES_SELECT ? INK : WHITE, "SELECT");
+    }
+    if (changed & NES_START) {
+        bevel(182, 398, 100, 43, pad & NES_START ? JADE : PANEL);
+        center(232, 420, 2, pad & NES_START ? INK : WHITE, "START");
+    }
+    /* Pressed caps move down four pixels. Erase the previous silhouette. */
+    if (changed & NES_B) {
+        rect(306, 374, 73, 75, INK);
+        pad_button(342, 408, "B", HONEY, pad & NES_B);
+    }
+    if (changed & NES_A) {
+        rect(387, 332, 73, 75, INK);
+        pad_button(423, 366, "A", CORAL, pad & NES_A);
+    }
+}
+
 static void console(const shell_t *ui, const nes_t *n)
 {
-    int pad = ui->buttons;
     side_key(10, "HOME", WHITE);
     side_key(390, ui->audio ? "MUTE" : "SOUND", ui->audio ? JADE : WHITE);
     bevel(101, 33, 278, 262, RIM);
     bevel(105, 37, 270, 254, 0);
-    for (int y = 0; y < 240; ++y) {
-        uint16_t *dest = canvas + (VIEW_Y + y) * stride + VIEW_X;
-        for (int x = 0; x < 256; ++x) dest[x] = n->pixels[y * 256 + x];
-    }
+    viewport(n);
     text(19, 250, 3, SOFT, "NES");
     for (int i = 0; i < 5; ++i) rect(400, 226 + 10 * i, 50, 4, RIM);
     rect(16, 308, 448, 2, RIM);
     circle(87, 389, 72, SHADE);
     bevel(63, 324, 48, 130, RIM);
     bevel(22, 365, 130, 48, RIM);
-    for (int i = 0; i < 8; ++i) {
-        rect(86 - i * 2, 336 + i * 2, 2 + 4 * i, 2, pad & NES_UP ? JADE : WHITE);
-        rect(86 - i * 2, 440 - i * 2, 2 + 4 * i, 2, pad & NES_DOWN ? JADE : WHITE);
-        rect(34 + i * 2, 388 - i * 2, 2, 2 + 4 * i, pad & NES_LEFT ? JADE : WHITE);
-        rect(138 - i * 2, 388 - i * 2, 2, 2 + 4 * i, pad & NES_RIGHT ? JADE : WHITE);
-    }
     circle(87, 389, 15, PANEL);
-    bevel(182, 340, 100, 43, pad & NES_SELECT ? JADE : PANEL);
-    center(232, 362, 2, pad & NES_SELECT ? INK : WHITE, "SELECT");
-    bevel(182, 398, 100, 43, pad & NES_START ? JADE : PANEL);
-    center(232, 420, 2, pad & NES_START ? INK : WHITE, "START");
-    pad_button(342, 408, "B", HONEY, pad & NES_B);
-    pad_button(423, 366, "A", CORAL, pad & NES_A);
+    controls(ui->buttons, 255);
 }
 
 uint8_t nes_pad_at(int x, int y)
@@ -231,6 +257,16 @@ int nes_paint(aster_handle_t surface, const shell_t *ui, const nes_t *n)
         buf.height != 480 || buf.pitch < 960 || buf.pitch % 2) return ASTER_EABI;
     canvas = buf.ptr;
     stride = buf.pitch / 2;
+    if (ui->page == PLAY && ui->changed_buttons) {
+        /* The quick panel can restore an older screen without a resume event.
+         * Redraw only changed controls on the retained canvas, but send all
+         * keycaps and shadows along with the current viewport in one flush. */
+        enum { left = 32, right = 464, bottom = 452 };
+        viewport(n);
+        controls(ui->buttons, ui->changed_buttons);
+        return aster_surface_flush(surface, canvas + VIEW_Y * stride + left,
+                                   left, VIEW_Y, right - left, bottom - VIEW_Y, stride);
+    }
     rect(0, 0, 480, 480, INK);
     if (ui->page == HOME) home();
     else if (ui->page == PLAY) console(ui, n);

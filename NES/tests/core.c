@@ -142,6 +142,21 @@ static void addressing(void)
     assert(step(0xd0, 0xfd, 0) == 4 && n.pc == 0x7fff);
     assert(step(0xd0, 0xfe, 0) == 3 && n.pc == 0x8000);
     assert(step(0xf0, 0xfd, 0) == 2 && n.pc == 0x8002);
+    const unsigned flags[] = {N, V, C, Z};
+    for (int i = 0; i < 4; ++i) {
+        for (int set = 0; set < 2; ++set) {
+            n.p = U | (set ? flags[i] : 0);
+            for (int sense = 0; sense < 2; ++sense) {
+                int taken = set == sense;
+                uint8_t opcode = 0x10 + i * 64 + sense * 32;
+                assert(step(opcode, 0xfd, 0) == (taken ? 4u : 2u));
+                assert(n.pc == (taken ? 0x7fff : 0x8002));
+                assert(step(opcode, 0x7f, 0) == (taken ? 3u : 2u));
+                assert(n.pc == (taken ? 0x8081 : 0x8002));
+            }
+        }
+    }
+    n.p = U;
     assert(step(0x20, 0x10, 0x80) == 6 && n.pc == 0x8010 && n.s == 0xfb);
     n.prg[16] = 0x60;
     assert(cpu_step(&n) == 6 && n.pc == 0x8003 && n.s == 0xfd);
@@ -252,6 +267,91 @@ static void scrolling(void)
     assert(n.pixels[256] == colors[0x26] && !(n.status & 64));
 }
 
+/* Render the same row with and without reuse. Clear the reference pixels
+ * first, and check status on a fresh scan as well as on a repeated one. */
+static void compare_row(int y)
+{
+    static nes_t raw;
+    raw = n;
+    raw.status = 0x80;
+    memset(raw.pixels + 256 * y, 0xaa, 512);
+    draw_row(&raw, y);
+    for (int repeat = 0; repeat < 2; ++repeat) {
+        n.status = 0x80;
+        draw_scanline(&n, y);
+        assert(raw.status == n.status);
+        assert(!memcmp(n.pixels + 256 * y, raw.pixels + 256 * y, 512));
+    }
+}
+
+static void row_reuse(void)
+{
+    load_blank();
+    for (int i = 0; i < 32; ++i) ppu_write(&n, 0x3f00 + i, 0x10 + i);
+    for (int i = 0; i < 8; ++i) {
+        ppu_write(&n, i, 0x81 + i);
+        ppu_write(&n, 16 + 8 + i, 0xff);
+        ppu_write(&n, 4096 + i, 0xf0);
+    }
+    write8(&n, 0x2001, 0x0a);
+    compare_row(1);
+    compare_row(2);
+    ppu_write(&n, 0, 0xff);
+    compare_row(1);
+    compare_row(2); /* The change also invalidates rows not drawn yet. */
+    ppu_write(&n, 0x2000, 1);
+    compare_row(1);
+    ppu_write(&n, 0x23c0, 0x55);
+    compare_row(1);
+    ppu_write(&n, 0x3f06, 0x2a);
+    compare_row(1);
+    for (int x = 0; x < 8; ++x) {
+        n.fine_x = x;
+        compare_row(1);
+    }
+    n.v = 0x701f;
+    compare_row(1);
+    write8(&n, 0x2000, 16);
+    compare_row(1);
+    const uint8_t masks[] = {8, 9, 11, 0, 0x1e};
+    for (unsigned i = 0; i < sizeof masks; ++i) {
+        write8(&n, 0x2001, masks[i]);
+        compare_row(1);
+    }
+    n.fine_x = n.v = 0;
+    write8(&n, 0x2000, 0);
+    memset(n.ram + 512, 255, 256);
+    write8(&n, 0x4014, 10); /* mirrored page 2 */
+    compare_row(1);
+    compare_row(9);
+    assert(n.row_key[1] && n.row_key[9]);
+    write8(&n, 0x2003, 0);
+    for (int i = 0; i < 4; ++i) write8(&n, 0x2004, 0);
+    compare_row(1);
+    assert(n.status & 64);
+    compare_row(9);
+    assert(!(n.status & 64));
+    write8(&n, 0x2000, 32);
+    compare_row(9);
+    assert(n.status & 64);
+    memset(n.ram + 512, 0, 36);
+    write8(&n, 0x4014, 2); /* OAMADDR = 4, wrapped DMA */
+    compare_row(1);
+    assert((n.status & 0x60) == 32);
+    write8(&n, 0x2003, 0);
+    write8(&n, 0x4014, 2);
+    compare_row(1);
+    assert((n.status & 0x60) == 0x60);
+    memset(n.ram + 512, 255, 256);
+    write8(&n, 0x4014, 2);
+    compare_row(1);
+    assert(n.row_key[1]);
+    load_blank();
+    assert(!n.row_key[1]);
+    write8(&n, 0x2001, 0x1e);
+    compare_row(1);
+}
+
 static void pad_and_audio(void)
 {
     load_blank();
@@ -279,6 +379,10 @@ static void pad_and_audio(void)
     }
     write8(&n, 0x4015, 0);
     assert(audio_sample(&n) == 0);
+    n.prg[0] = 0x4c; n.prg[1] = 0; n.prg[2] = 0x80;
+    memset(n.samples, 0x77, sizeof n.samples);
+    assert(nes_frame(&n, 0) == NES_OK);
+    for (int i = 0; i < NES_SAMPLES; ++i) assert(n.samples[i] == 0);
 }
 
 static void run_card(unsigned frames)
@@ -321,6 +425,7 @@ int main(int argc, char **argv)
     addressing();
     video();
     scrolling();
+    row_reuse();
     pad_and_audio();
     run_card(frames);
     puts("PASS  NROM, CPU, PPU, pad, APU, ORBIT");

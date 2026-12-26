@@ -29,8 +29,12 @@ const files = new Map([
 function runtime(root, handoff) {
   let mem, canvas, event, tick = 0, cursor, disk, offset, stream = false;
   const viewport = Buffer.alloc(256 * 240 * 2);
+  // The P4 direct flush path does not update the acquired backing buffer.
+  const display = Buffer.alloc(480 * 960);
+  let frozen;
   const state = { logs: [], exits: [], opens: [], closes: 0, dirs: 0, audio: [], writes: [],
-                  flushes: 0, busy: false, stalled: false };
+                  maxBytes: 4096, replies: [-15, 100],
+                  flushes: 0, presents: 0, padFlushes: 0, busy: false, stalled: false };
   const put = (p, ...data) => data.forEach((d, i) => mem.writeUInt32LE(d, p + 4 * i));
   const u32 = p => mem.readUInt32LE(p);
   const str = (p, n) => mem.toString('utf8', p, p + n);
@@ -41,7 +45,7 @@ function runtime(root, handoff) {
   };
   function aster_sys_call(route, a, b, c, d) {
     switch (route) {
-      case 0x10101: assert.equal(u32(b), 2); put(d, 1, 0, 62, 4096); return 0;
+      case 0x10101: assert.equal(u32(b), 2); put(d, 1, 0, 62, state.maxBytes); return 0;
       case 0x10102: return tick;
       case 0x10103: state.logs.push(str(b, c)); return 0;
       case 0x10104: state.exits.push(mem.readInt32LE(b)); return 0;
@@ -76,14 +80,26 @@ function runtime(root, handoff) {
       case 9: put(b + 8, canvas, 480, 480, 960, 0x1002, 0); return 0;
       case 10:
         viewportCopy(canvas + 44 * 960 + 224, 960);
+        if (!frozen) mem.copy(display, 0, canvas, canvas + display.length);
+        ++state.presents;
         return 0;
       case 11: {
         const [surf, p, x, y, w, h, pitch] = Array.from({length: 7}, (_, i) => u32(b + i * 4));
-        assert.deepEqual([surf, x, w, h, pitch], [1, 112, 256, 240, 256]);
-        assert([44, 120].includes(y));
-        viewportCopy(p, 512);
-        for (let i = 0; i < 240; ++i)
-          viewport.copy(mem, canvas + (y + i) * 960 + x * 2, i * 512, (i + 1) * 512);
+        assert.equal(surf, 1);
+        if (pitch === 480) {
+          assert.equal(p, canvas + 2 * (y * pitch + x));
+          assert.deepEqual([x, y, x + w, y + h], [32, 44, 464, 452]);
+          viewportCopy(canvas + 44 * 960 + 224, 960);
+          ++state.padFlushes;
+        } else {
+          assert.deepEqual([x, w, h, pitch], [112, 256, 240, 256]);
+          assert([44, 120].includes(y));
+          viewportCopy(p, 512);
+        }
+        for (let i = 0; !frozen && i < h; ++i) {
+          const src = p + i * pitch * 2;
+          mem.copy(display, (y + i) * 960 + x * 2, src, src + w * 2);
+        }
         ++state.flushes;
         return 0;
       }
@@ -101,10 +117,11 @@ function runtime(root, handoff) {
         put(d, 5);
         return 0;
       case 2: {
-        assert(stream && a === 5 && c <= 800 && c % 2 === 0);
+        assert(stream && a === 5 && c > 0 && c <= Math.min(state.maxBytes, 2400) && c % 2 === 0);
         state.writes.push([b, c]);
-        if (state.stalled || state.writes.length === 1) return -15;
-        const accepted = state.writes.length === 2 ? 100 : c;
+        if (state.stalled) return -15;
+        const accepted = state.replies.shift() ?? c;
+        if (accepted <= 0 || accepted > c || accepted % 2) return accepted;
         state.audio.push(Buffer.from(mem.subarray(b, b + accepted)));
         return accepted;
       }
@@ -163,9 +180,14 @@ function runtime(root, handoff) {
     lamp(i) { return viewport.readUInt16LE((220 * 256 + 30 + 28 * i) * 2); },
     touch(x, y, act = 1, slot = 0) { send(2, x, y, act, slot); },
     key(k, down) { send(4, k, down); },
+    controls() { return Buffer.from(display.subarray(310 * 960)); },
+    // The quick panel acknowledges flushes while hiding the app. It can
+    // restore the previous screen without sending a lifecycle resume event.
+    freeze() { frozen = Buffer.from(display); display.fill(0); },
+    restore() { frozen.copy(display); frozen = null; },
     snapshot(name) {
       if (process.env.NES_CAPTURE)
-        fs.writeFileSync(path.join(workspace, name + '.bin'), mem.subarray(canvas, canvas + 480 * 960));
+        fs.writeFileSync(path.join(workspace, name + '.bin'), display);
     },
     pause() { app.aster_app_pause(); assert(!stream); },
     resume() { app.aster_app_resume(); },
@@ -186,12 +208,40 @@ bench.finish();
 
 const app = runtime(workspace);
 app.frame(); app.snapshot('home');
-app.touch(121, 273); app.frame(8); app.snapshot('play');
-const start = app.writes[0][0];
-assert.deepEqual(app.writes.slice(0, 3), [[start, 800], [start, 800], [start + 100, 700]]);
+app.touch(121, 273); app.frame();
+const firstFrame = app.flushes + app.presents;
+app.frame(); // A partial retry must not stall simulation while staging has room.
+assert.equal(app.flushes + app.presents, firstFrame + 1);
+app.frame(6); app.snapshot('play');
+assert.deepEqual(app.writes.slice(0, 4).map(w => w[1]), [800, 800, 1500, 800]);
+assert.equal(app.writes[1][0], app.writes[2][0]);
+assert.notEqual(app.writes[0][0], app.writes[1][0]);
 assert(Buffer.concat(app.audio).some(b => b !== 0));
-app.frame(233);
+app.frame(232);
 assert.equal(app.hash, 0xe708183b);
+const orbitAudio = Buffer.concat(app.audio);
+assert.equal(orbitAudio.length, 240 * 400 * 2);
+assert.equal(hash(orbitAudio), 0x80b45260); // ORBIT S16LE after EAGAIN and a short write
+// A short retry can overlap its source. Verify byte order and sample count
+// across several stalls, including hosts that only accept one frame per call.
+for (const limit of [800, 801, 1599, 1600, 2399, 2400, 4096]) {
+  const test = runtime(workspace);
+  test.maxBytes = limit;
+  test.replies = [-15, 100, -15, 54, 42, -15, -15, 4];
+  test.touch(121, 273); test.frame(32);
+  const produced = test.flushes + test.presents;
+  assert(produced >= 24 && produced <= 32);
+  assert.deepEqual(Buffer.concat(test.audio), orbitAudio.subarray(0, produced * 800));
+  test.finish();
+}
+for (const reply of [0, 1, 802, -7]) {
+  const test = runtime(workspace);
+  test.replies = [reply];
+  test.touch(121, 273); test.frame(4);
+  assert.equal(test.writes.length, 1);
+  assert(test.logs.some(line => line.includes('audio stopped')));
+  test.finish();
+}
 const dark = app.lamp(0);
 app.touch(140, 389); app.touch(423, 366, 1, 1); app.frame(5);
 assert.notEqual(app.lamp(0), dark);
@@ -206,7 +256,14 @@ app.touch(428, 60); app.frame();
 app.busy = true; app.touch(428, 60); app.frame();
 assert(app.logs.some(x => x.includes('audio unavailable')));
 app.busy = false; app.touch(428, 60); app.frame();
-app.stalled = true; app.frame(33);
+app.stalled = true; app.frame(3);
+assert.equal(app.writes.at(-1)[1], 1600);
+const frozenFrame = app.flushes + app.presents;
+app.frame(26);
+assert.equal(app.writes.at(-1)[1], 2400);
+assert.equal(app.flushes + app.presents, frozenFrame);
+app.frame(4);
+assert(app.flushes + app.presents > frozenFrame);
 assert(app.logs.some(x => x.includes('audio stopped')));
 app.stalled = false;
 app.touch(45, 60); app.frame();
@@ -236,4 +293,48 @@ direct.frame(16);
 assert.deepEqual(direct.opens, ['/sd/games/本地测试.nes']);
 assert.equal(direct.hash, 0xed183dc5);
 direct.finish();
+
+// Each input transition must use one DMA submission and produce the same
+// controls as a complete console repaint (including released button edges).
+const pad = runtime(workspace);
+pad.busy = true;
+pad.touch(121, 273);
+pad.frame(5);
+const keys = [44, 45, 57, 28, 103, 108, 105, 106];
+const fullPaint = new Map();
+let held = 0;
+for (const mask of [1, 2, 4, 8, 16, 32, 64, 128, 255, 0]) {
+  const before = pad.flushes + pad.presents, changes = pad.padFlushes;
+  for (let i = 0; i < keys.length; i++)
+    if ((held ^ mask) & (1 << i)) pad.key(keys[i], !!(mask & (1 << i)));
+  pad.frame();
+  assert.equal(pad.padFlushes, changes + 1);
+  assert.equal(pad.flushes + pad.presents, before + 1);
+  const partial = pad.controls();
+  pad.pause(); pad.resume();
+  for (let i = 0; i < keys.length; i++) if (mask & (1 << i)) pad.key(keys[i], true);
+  pad.frame();
+  assert.equal(pad.flushes + pad.presents, before + 2);
+  assert.deepEqual(pad.controls(), partial);
+  fullPaint.set(mask, pad.controls());
+  held = mask;
+}
+// Release A under the panel, then press B. Repeat in both directions
+// across the screen so that a narrow update cannot leave a stale keycap.
+for (const [first, next] of [[0, 1], [6, 0], [1, 6], [7, 3]]) {
+  pad.key(keys[first], true); pad.frame();
+  pad.freeze();
+  pad.key(keys[first], false); pad.frame();
+  pad.restore();
+  assert(pad.controls().equals(fullPaint.get(1 << first)));
+  const before = pad.flushes + pad.presents, changes = pad.padFlushes;
+  pad.key(keys[next], true); pad.frame();
+  assert.equal(pad.padFlushes, changes + 1);
+  assert.equal(pad.flushes + pad.presents, before + 1);
+  assert(pad.controls().equals(fullPaint.get(1 << next)),
+         `stale controls after frozen release of key ${keys[first]} then key ${keys[next]}`);
+  pad.key(keys[next], false); pad.frame();
+  assert(pad.controls().equals(fullPaint.get(0)));
+}
+pad.finish();
 console.log('PASS  WASM benchmark and UI, PCM retries, SD reads, file handoff, pause/resume, exit');
