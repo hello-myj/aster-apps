@@ -1,0 +1,21 @@
+[app]
+id = "aster.notes"
+name = "便笺"
+description = "用已安装的输入法写一张便笺，确认后保存其他应用发来的文字。"
+version = "0.1.0"
+abi = "5.0.0"
+abi_min = "5.0"
+aot = true
+optimize = "Os"
+category = "tool"
+stack = 16384
+initial_memory = 131072
+max_memory = 1048576
+heap = 524288
+requires = ["display", "touch"]
+permissions = ["ime", "kv", "ipc"]
+sources = ["src/main.c", "src/note.c"]
+icon = "icon.bin"
+
+[sdk]
+target = "riscv"

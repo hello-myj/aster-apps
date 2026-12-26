@@ -1,0 +1,21 @@
+[app]
+id = "aster.files"
+name = "文件"
+description = "浏览 SD 卡，选择应用打开本地文件。"
+version = "0.1.0"
+abi = "5.0.0"
+abi_min = "5.0"
+aot = true
+optimize = "Os"
+category = "tool"
+icon = "icon.bin"
+stack = 16384
+initial_memory = 131072
+max_memory = 1048576
+heap = 524288
+requires = ["display", "touch", "filesystem"]
+permissions = ["fs", "sd"]
+sources = ["src/main.c"]
+
+[sdk]
+target = "riscv"

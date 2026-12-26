@@ -4,6 +4,11 @@ Aster 应用项目集合：一个应用对应一个独立文件夹，项目代�
 
 ## 应用与支持设备
 
+- [文件](Files/README.md) 浏览共享 SD 目录，通过文件关联选择已安装的应用。
+- [视频](Video/README.md) 播放 H.264 Baseline 裸流和可选的同名 16 kHz 单声道 PCM 音轨。
+- [便笺](Notes/README.md) 在用户确认后保存消息，支持向[可安装键盘](Keyboard/README.md)请求英文、数字、符号和小型拼音词表输入。
+- [GBA 可行性实验](tools/gba-rom-lab/README.md) 使用指定的本地测试卡带对照 WASM 和原生画面，属于开发验证工具。
+
 - [NES](NES/README.md) 在 P4C5 上运行自有 iNES Mapper 0 卡带。内置 ORBIT 原创程序，支持触屏按键、实时音效与固定帧基准。
 - [小智 AI](XiaoZhi/README.md) 在 P4C5 上本地编解码 Opus，按用户操作连接已配置的 WSS 服务。未配置时可以离线自检。
 

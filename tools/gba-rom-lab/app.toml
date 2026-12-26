@@ -1,0 +1,22 @@
+[app]
+id = "lab.gba"
+name = "GBA ROM Lab"
+version = "0.1.0"
+abi = "5.0.0"
+abi_min = "5.0"
+aot = true
+optimize = "O2"
+category = "tool"
+stack = 65536
+initial_memory = 2621440
+max_memory = 3145728
+heap = 262144
+requires = ["display", "filesystem"]
+permissions = ["fs", "sd"]
+sources = ["main.c"]
+
+[build]
+ldflags = ["../../build/gba-rom-lab/libgba.a", "../../build/gba-rom-lab/libc.a"]
+
+[sdk]
+target = "riscv"

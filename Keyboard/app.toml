@@ -1,0 +1,23 @@
+[app]
+id = "aster.keyboard"
+name = "Aster 键盘"
+description = "轻触字母、数字或拼音候选，将文字送回发起输入的应用。"
+version = "1.0.0"
+abi = "5.0.0"
+abi_min = "5.0"
+category = "tool"
+icon = "assets/icon.bin"
+supported_boards = ["osptek-p4-st7102", "aster.simulator"]
+requires = ["display", "touch"]
+permissions = ["ime"]
+input_method = true
+aot = true
+optimize = "Os"
+stack = 16384
+initial_memory = 786432
+max_memory = 1048576
+heap = 524288
+sources = ["src/main.c"]
+
+[sdk]
+target = "riscv"

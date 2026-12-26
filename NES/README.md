@@ -7,7 +7,8 @@ Aster P4C5 上的单人 NES 模拟器，应用 ID 为 `aster.nes`。界面使用
 ## 操作
 
 - 点击首页 **RUN TEST**。ORBIT 卡带会画出行星、山脉和移动飞船。方向键改变飞船位置，A 触发脉冲声，B 触发噪声。画面底部的 `A B S T U D L R` 分别显示 A、B、Select、Start、上、下、左、右。支持多点触摸和斜向输入。
-- 把自己有权使用的 iNES 文件放到 SD 卡根目录的 `nes/` 文件夹，再点 **MY ROMS**。应用只读访问 `/sd/nes/`，按目录顺序显示前 60 个非隐藏的 `.nes` 文件，每页 5 个。文件名区分大小写的原始字节会保留，扩展名不区分大小写。文件名上限为 119 字节，不递归进入子目录。
+- 把自己有权使用的 iNES 文件放到 SD 卡根目录的 `nes/` 文件夹，再点 **MY ROMS**。列表按目录顺序显示前 60 个非隐藏的 `.nes` 文件，每页 5 个。文件名区分大小写的原始字节会保留，扩展名不区分大小写。文件名上限为 119 字节，不递归进入子目录。
+- 也可以在文件浏览器里点选共享 SD 文件夹中的 `.nes` 文件。系统按扩展名查找已安装的处理程序。NES 只读打开指定卡带，分块读取并重新校验卡带头。应用不分发外部游戏。
 - 左上 **HOME** 返回首页并结束当前卡带。右上 **MUTE** 静音，**SOUND** 尝试打开声音。系统占用音频设备时仍可运行。首页 **EXIT** 退出。
 - 支持原始键盘事件的环境可以用方向键、Z、X、空格、回车操作。Esc 返回首页，再按一次退出。
 
@@ -48,3 +49,16 @@ node NES/tests/wasm.cjs
 - 主机测试检查头部与映射、操作码表、ADC/SBC 全输入组合、跨页、栈和中断、PPU 寄存器和图层、手柄、音频以及 ORBIT 画面。默认 240 帧，可传入自定义帧数。主机输出的 FPS 只覆盖模拟核心。
 - WASM 测试在 Node.js 中实例化两份编译产物，用内存中的 ABI 服务检查实际模块的绘制、按键、PCM 重试、只读目录、异常文件、暂停恢复和退出。它不模拟硬件时延。可选环境变量 `NES_CAPTURE=1` 会在构建目录输出 480 × 480 RGB565 原始画面。
 - 独立集成时只编译 `src/nes.c` 和 `src/demo.c`，包含 `src/nes.h`。建议静态或堆分配 `nes_t`。用 `nes_demo(rom)` 生成 `NES_DEMO_SIZE` 字节的自检卡，或传入自备数据。调用 `nes_load(&machine, rom, bytes)` 后可释放输入缓冲，每次 `nes_frame(&machine, buttons)` 成功后读取 `machine.pixels` 和 `machine.samples`。
+
+## 用本地卡带核对画面
+
+在应用仓库根目录执行。环境变量 ASTER_NES_ROM 指向自己有权使用且符合上述范围的卡带，ASTER_SIM_ROOT 指向已安装依赖的 ABI 5 模拟器。先按文件和 NES 两个应用的说明构建安装包。示例使用 Linux 主机并把两包放在下列构建目录。
+
+~~~sh
+mkdir -p build/nes-check
+cc -O2 -fsanitize=address,undefined -fno-sanitize-recover=all -no-pie NES/tests/cartridge.c NES/src/nes.c -o build/nes-check/cartridge
+build/nes-check/cartridge "$ASTER_NES_ROM" --hashes > build/nes-check/reference.json
+node NES/tests/play-cartridge.cjs "$ASTER_SIM_ROOT" build/files/dist/riscv/aster.files.ast build/nes-p2/dist/riscv/aster.nes.ast "$ASTER_NES_ROM" build/nes-check/reference.json build/nes-check/result.json
+~~~
+
+主机先跑两次相同按键与一次空输入，生成 600 个 RGB565 帧校验值。文件浏览器随后在模拟器内存 SD 中选择卡带，NES 按相同的时间表接收按键，逐帧核对实际屏幕的游戏区域，并检查退出后的句柄数量。画面一致性反映两种构建在这个输入下的行为，仍需单独验证游戏的模拟精度和设备速度。

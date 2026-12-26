@@ -1,0 +1,8 @@
+schema = 1
+id = "aster.video"
+
+[[variants]]
+target = "riscv"
+package = "dist/riscv/aster.video.ast"
+boards = ["osptek-p4-st7102"]
+screens = [[480, 480]]

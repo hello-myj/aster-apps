@@ -12,7 +12,7 @@
 #define PART (8u * 1024u * 1024u)
 
 typedef struct {
-    char id[64], name[96], release[65], version[24], description[384], permissions[160],
+    char id[64], name[96], release[65], version[24], description[384], permissions[192],
         icon_sha[65], installed_version[24];
     int installed, install_state, verified;
     uint32_t bytes, count, icon_bytes, icon_handle;
@@ -602,8 +602,6 @@ static int read_catalog(void)
             if (json_string(&doc, p, perm, sizeof(perm)) < 0)
                 return -1;
             size_t n = strlen(e->permissions);
-            if (n + strlen(perm) + 3 >= sizeof(e->permissions))
-                return -1;
             const char *display = equals(perm, "fs")       ? "文件读写"
                                   : equals(perm, "kv")     ? "保存设置"
                                   : equals(perm, "net")    ? "联网"
@@ -612,6 +610,10 @@ static int read_catalog(void)
                                   : equals(perm, "pcm")    ? "音频播放"
                                   : equals(perm, "mic")    ? "麦克风"
                                   : equals(perm, "camera") ? "摄像头"
+                                  : equals(perm, "wifi")   ? "无线网络设置"
+                                  : equals(perm, "cli")    ? "系统命令"
+                                  : equals(perm, "ime")    ? "输入法"
+                                  : equals(perm, "ipc")    ? "应用间通信"
                                                            : perm;
             if (n + strlen(display) + 3 >= sizeof(e->permissions))
                 return -1;

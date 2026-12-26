@@ -130,17 +130,22 @@ static void scan(void)
     }
 }
 
-static void open_file(int index)
+static void open_path(const char *path, uint32_t len)
 {
-    char path[sizeof FOLDER + NAME_CAP];
     page(LOADING, "READING CARTRIDGE");
-    aster_snprintf(path, sizeof path, FOLDER "/%s", ui.names[index]);
-    int rc = aster_fs_open(path, strlen(path), ASTER_FS_O_RDONLY, &file);
+    int rc = aster_fs_open(path, len, ASTER_FS_O_RDONLY, &file);
     if (rc < 0) {
         file = 0;
         page(FAULT, "CANNOT OPEN FILE");
     }
     received = 0;
+}
+
+static void open_file(int index)
+{
+    char path[sizeof FOLDER + NAME_CAP];
+    aster_snprintf(path, sizeof path, FOLDER "/%s", ui.names[index]);
+    open_path(path, strlen(path));
 }
 
 static void read_file(void)
@@ -252,7 +257,14 @@ ASTER_APP_EXPORT int aster_app_init(void)
         .format = ASTER_PIXEL_RGB565
     };
     page(HOME, NULL);
-    return aster_surface_create(&desc, sizeof desc, &surface);
+    rc = aster_surface_create(&desc, sizeof desc, &surface);
+    if (rc < 0) return rc;
+    aster_launch_t request;
+    if (aster_launch_read(&request, sizeof request) == ASTER_OK &&
+        request.kind == ASTER_LAUNCH_FILE && request.length > 4 &&
+        request.length < sizeof(request.path) && !request.path[request.length])
+        open_path(request.path, request.length);
+    return ASTER_OK;
 }
 
 ASTER_APP_EXPORT void aster_app_event(const aster_event_t *event)

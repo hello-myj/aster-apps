@@ -28,8 +28,9 @@ def check_package(project, directory):
     assert manifest["abi"] == {"target": app.abi, "min": app.abi_min} == {
         "target": "5.0.0", "min": "5.0"
     }, project
-    for key in ("permissions", "requires", "supported_boards"):
+    for key in ("permissions", "requires", "supported_boards", "file_types"):
         assert manifest.get(key, []) == getattr(app, key), f"{project}: stale {key}"
+    assert manifest.get("input_method", False) == app.input_method, f"{project}: stale input_method"
     assert set(app.requires) <= set(board["capabilities"]), project
     assert not app.supported_boards or board["board_id"] in app.supported_boards, project
 

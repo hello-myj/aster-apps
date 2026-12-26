@@ -1,0 +1,27 @@
+[app]
+id = "aster.video"
+name = "Aster 视频"
+description = "浏览 SD 卡，播放 H.264 Baseline 裸流与可选的同名 PCM。"
+version = "0.1.0"
+abi = "5.0.0"
+abi_min = "5.0"
+aot = true
+optimize = "O2"
+category = "tool"
+icon = "icon.bin"
+stack = 65536
+initial_memory = 2097152
+max_memory = 3145728
+heap = 655360
+requires = ["display", "touch", "filesystem"]
+permissions = ["fs", "sd", "pcm"]
+file_types = ["h264", "264"]
+sources = ["src/main.c"]
+assets = ["H264BSD-LICENSE.txt", "APACHE-2.0.txt"]
+
+[build]
+includes = ["../build/video/include"]
+ldflags = ["../build/video/libaster_video.a"]
+
+[sdk]
+target = "riscv"

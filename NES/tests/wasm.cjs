@@ -26,7 +26,7 @@ const files = new Map([
   ['user.NES', valid], ['本地测试.nes', valid],
 ]);
 
-function runtime(root) {
+function runtime(root, handoff) {
   let mem, canvas, event, tick = 0, cursor, disk, offset, stream = false;
   const viewport = Buffer.alloc(256 * 240 * 2);
   const state = { logs: [], exits: [], opens: [], closes: 0, dirs: 0, audio: [], writes: [],
@@ -46,6 +46,15 @@ function runtime(root) {
       case 0x10103: state.logs.push(str(b, c)); return 0;
       case 0x10104: state.exits.push(mem.readInt32LE(b)); return 0;
       case 0x30105: assert.equal(a, 60); return 0;
+      case 0x100101: {
+        assert.equal(b, 336);
+        if (!handoff) return -6;
+        mem.fill(0, a, a + b);
+        put(a, 1, Buffer.byteLength(handoff));
+        mem.write(handoff, a + 80);
+        handoff = null;
+        return 0;
+      }
       default: throw Error('unhandled sys ' + route);
     }
   }
@@ -120,7 +129,7 @@ function runtime(root) {
       case 1:
         assert.equal(c, 1);
         state.opens.push(str(a, b));
-        disk = files.get(str(a, b).slice('/sd/nes/'.length));
+        disk = files.get(str(a, b).split('/').at(-1));
         assert(disk);
         offset = 0; put(d, 8); return 0;
       case 2: {
@@ -222,4 +231,9 @@ app.pause(); app.resume(); app.frame();
 app.touch(405, 40);
 assert.deepEqual(app.exits, [0]);
 app.finish();
-console.log('PASS  WASM benchmark and UI, PCM retries, SD reads, pause/resume, exit');
+const direct = runtime(workspace, '/sd/games/本地测试.nes');
+direct.frame(16);
+assert.deepEqual(direct.opens, ['/sd/games/本地测试.nes']);
+assert.equal(direct.hash, 0xed183dc5);
+direct.finish();
+console.log('PASS  WASM benchmark and UI, PCM retries, SD reads, file handoff, pause/resume, exit');

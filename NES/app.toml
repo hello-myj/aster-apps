@@ -16,6 +16,7 @@ heap = 655360
 requires = ["display", "touch"]
 optional = ["audio-out"]
 permissions = ["fs", "sd", "pcm"]
+file_types = ["nes"]
 icon = "icon.bin"
 
 [sdk]
