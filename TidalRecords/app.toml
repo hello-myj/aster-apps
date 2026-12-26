@@ -2,7 +2,7 @@
 id = "aster.tidalrecords"
 name = "潮汐唱片社"
 description = "和小猫阿沫一起采集海岛声音，解锁绘本唱片，用一根手指作曲。"
-version = "1.0.0"
+version = "1.0.1"
 abi = "5.0.0"
 abi_min = "5.0"
 aot = true

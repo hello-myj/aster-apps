@@ -2,7 +2,7 @@
 id = "aster.graphicsbench"
 name = "3D 基准测试"
 description = "以帧为尺，丈量三维世界。"
-version = "0.1.7"
+version = "0.1.8"
 abi = "5.0.0"
 abi_min = "5.0"
 aot = true

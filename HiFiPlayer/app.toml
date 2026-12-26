@@ -2,7 +2,7 @@
 id = "aster.hifi"
 name = "Aster 音乐"
 description = "让歌词随旋律起舞。"
-version = "0.4.30"
+version = "0.4.31"
 abi = "5.0.0"
 abi_min = "5.0"
 aot = true

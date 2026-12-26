@@ -2,7 +2,7 @@
 id = "aster.openomf"
 name = "OpenOMF"
 description = "钢铁交锋，重返旧日擂台。"
-version = "0.3.2"
+version = "0.3.3"
 icon = "assets/icon.bin"
 abi = "5.0.0"
 abi_min = "5.0"
