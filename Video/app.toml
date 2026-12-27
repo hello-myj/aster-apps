@@ -2,7 +2,7 @@
 id = "aster.video"
 name = "Aster 视频"
 description = "浏览 SD 卡，播放 H.264 Baseline 裸流与可选的同名 PCM。"
-version = "0.1.0"
+version = "0.1.1"
 abi = "5.0.0"
 abi_min = "5.0"
 aot = true

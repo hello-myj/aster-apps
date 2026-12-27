@@ -158,7 +158,16 @@ static void scan_page(void)
     if (!cursor) draw_list();
 }
 
-static void controls(void)
+static void fail(int rc);
+
+static int present_bar(void)
+{
+    int rc = aster_ge_present(&ge);
+    if (rc < 0) fail(rc);
+    return rc;
+}
+
+static int controls(void)
 {
     char buf[64];
     aster_ge_rect(&ge, 0, 400, SIDE, 80, BG);
@@ -178,7 +187,7 @@ static void controls(void)
         label(262, 449, 16, HINT, buf);
     }
     pill(370, 421, 90, "停止", 1);
-    aster_ge_present(&ge);
+    return present_bar();
 }
 
 static void header(void)
@@ -186,6 +195,14 @@ static void header(void)
     aster_ge_rect(&ge, 0, 0, SIDE, 80, BG);
     name_label(24, 49, 344, base(path));
     label(375, 48, 16, MINT, aster_video_has_audio() ? "PCM" : "静音");
+}
+
+/* Direct video flushes do not update the normal surface's backing pixels.
+ * Joining the bars in one damage rectangle would replace the picture. */
+static void refresh_bars(void)
+{
+    header();
+    if (present_bar() >= 0) controls();
 }
 
 static void draw_error(void)
@@ -228,6 +245,7 @@ static void play(void)
     mode = PLAY;
     seconds = 0;
     frame = (aster_video_frame_t){0};
+    /* Only the initial clear may span both bars and the video area. */
     aster_ge_clear(&ge, ASTER_BLACK);
     header();
     controls();
@@ -237,13 +255,16 @@ static void tick(void)
 {
     int previous = aster_video_has_audio();
     int rc = aster_video_tick(aster_time_now_ms(), &frame);
-    if (previous != aster_video_has_audio() && rc >= 0) header();
-    if (rc == ASTER_VIDEO_WAIT) return;
     if (rc < 0) { fail(rc); return; }
+    if (previous != aster_video_has_audio()) {
+        header();
+        if (present_bar() < 0) return;
+    }
+    if (rc == ASTER_VIDEO_WAIT) return;
     if (rc == ASTER_VIDEO_END) {
         mode = END;
         seconds = (frame.pts_ms + frame.duration_ms) / 1000;
-        controls();
+        if (controls() < 0) return;
         aster_printf("video ended frames=%u", frame.index + 1);
         return;
     }
@@ -262,8 +283,7 @@ static void toggle(void)
                             aster_video_resume(aster_time_now_ms());
     if (rc < 0) { fail(rc); return; }
     mode = mode == PLAY ? PAUSE : PLAY;
-    header();
-    controls();
+    refresh_bars();
 }
 
 enum { NONE, LIBRARY, REPLAY, TOGGLE, BACK, PREVIOUS, REFRESH, NEXT, ROW };
@@ -350,7 +370,7 @@ void aster_app_event(const aster_event_t *event)
         if (aster_gfx_fonts_pending() > 0) {
             if (mode == LIST) draw_list();
             else if (mode == ERROR) draw_error();
-            else { header(); controls(); }
+            else refresh_bars();
         }
         if (mode == PLAY) tick();
         else if (mode == LIST && cursor) scan_page();

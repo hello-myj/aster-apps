@@ -63,6 +63,14 @@ function session(name, sound = false, start = 0, options = {}) {
       return rc;
     };
     calls.aster_gfx_call = (route, a, b, c, d, e) => {
+      if (route === 0x90103 && options.fontChange) {
+        options.fontChange = false;
+        return 1;
+      }
+      if (route === 0x90101 && options.failBar === host.u32(b + 24) && host.u32(b + 32) === 80) {
+        delete options.failBar;
+        return -7;
+      }
       if (route === 0x9010b) {
         const [handle, ptr, x, y, w, h, pitch] = Array.from({length: 7}, (_, i) => host.u32(b + i * 4));
         assert(handle && w && h && pitch === w && x * 2 + w === 480 && y * 2 + h === 480);
@@ -124,29 +132,73 @@ function checkFrame(t, w, h) {
   assert.equal(f.block, 65535);
 }
 
+// A successful direct flush can still be overwritten by the controls in the
+// same event. Inspect the final screen as well as the decoder's RGB565 buffer.
+function visiblePicture(t) {
+  const screen = t.host.screen, frame = t.frames.at(-1);
+  const scale = Math.min(screen.width, screen.height) / 480;
+  const w = Math.floor(frame.w * scale), h = Math.floor(frame.h * scale);
+  const pixels = screen.getContext('2d').getImageData(
+    Math.floor((screen.width - w) / 2), Math.floor((screen.height - h) / 2), w, h).data;
+  frame.bars.forEach((color, i) => {
+    const p = 4 * (Math.floor(12 * scale) * w + Math.floor((2 * i + 1) * w / 8));
+    const rgb = [color >> 11 << 3, (color >> 5 & 63) << 2, (color & 31) << 3];
+    assert(rgb.every((v, j) => Math.abs(pixels[p + j] - v) <= 8),
+      'missing visible bar ' + i + ' at ' + frame.now + ' ms');
+  });
+  return Buffer.from(pixels);
+}
+
 {
-  const t = session('bars.h264', false, 0xffffffb0);
+  const options = {};
+  const t = session('bars.h264', false, 0xffffffb0, options);
   checkFrame(t, 160, 90);
+  const first = visiblePicture(t);
   t.shot('play');
   t.tick(99); assert.equal(t.frames.length, 1);
   t.tick(100); assert.equal(t.frames[1].block, 0);
+  const paused = visiblePicture(t);
+  assert(!paused.equals(first));
   t.tap(60, 447);
+  assert(visiblePicture(t).equals(paused));
+  options.fontChange = true;
   t.tick(580); assert.equal(t.frames.length, 2);
+  assert.equal(options.fontChange, false);
+  assert(visiblePicture(t).equals(paused));
   t.host.setPaused(true); t.host.setPaused(false);
   t.tick(610); assert.equal(t.frames.length, 2);
   t.tap(60, 447); t.tick(709); assert.equal(t.frames.length, 2);
-  for (let i = 2; i <= 12; ++i) t.tick(510 + 100 * i);
+  assert(visiblePicture(t).equals(paused));
+  for (let i = 2; i <= 11; ++i) {
+    t.tick(510 + 100 * i);
+    visiblePicture(t);
+  }
+  const last = visiblePicture(t);
+  t.tick(1710);
+  assert(visiblePicture(t).equals(last));
   assert.deepEqual(t.frames.map(x => x.now), [0,100,710,810,910,1010,1110,1210,1310,1410,1510,1610]);
   assert.deepEqual(media(t.host), []);
   assert(t.host.logs.some(x => x.message.includes('ended frames=12')));
   t.tap(40, 442); t.tick(1740); assert.equal(t.frames.length, 13);
+  assert(visiblePicture(t).equals(first));
   t.tap(418, 448); t.tick(1770); assert.deepEqual(media(t.host), []);
   t.tap(130, 125); t.tick(1800); assert.equal(t.frames.length, 14);
+  t.close();
+}
+for (const y of [0, 400]) {
+  const fault = {};
+  const t = session('bars.h264', true, 0, fault);
+  fault.failBar = y;
+  t.tap(60, 447);
+  assert.equal(fault.failBar, undefined);
+  assert(t.host.logs.some(x => x.message.includes('video failed code=-7')));
+  assert.deepEqual(media(t.host), []);
   t.close();
 }
 {
   const t = session('limit.264');
   checkFrame(t, 480, 320);
+  visiblePicture(t);
   t.shot('limit');
   for (let ms = 1; ms <= 270; ms++) t.tick(ms);
   assert.deepEqual(t.frames.map(x => x.now), [0,66,133,200]);
@@ -248,12 +300,15 @@ for (const bytes of [3200, 64000]) {
   assert.deepEqual(media(t.host), []);
   t.close();
 }
-{
+for (const [width, height] of [[480, 480], [320, 240]]) {
   const launch = { kind: 1, sender: 'aster.files', target: 'aster.video', data: Buffer.from('/sd/bars.h264') };
-  const t = session('bars.h264', false, 0, {launch});
+  const t = session('bars.h264', false, 0, {launch, width, height});
   checkFrame(t, 160, 90);
   assert(t.host.launchConsumed);
+  const first = visiblePicture(t);
+  t.host.setPaused(true); t.host.setPaused(false);
+  assert(visiblePicture(t).equals(first));
   t.close();
-  console.log('PASS file launch');
+  console.log('PASS file launch and visible frame', width, height);
 }
 console.log('PASS ABI 5 video: RGB565, crop, max dimensions, fractional PTS, clock wrap, pause, PCM, replay, limits, cleanup');
