@@ -1,6 +1,8 @@
 # 现有应用的商城构建
 
-每个工程的 `store.toml` 给出各板型的 AOT 包和独立资源目录。鱼鹰光电 P4C5 和 FAKE POD NANO PRO 均用 `riscv`，立创实战派用 `xtensa`。播放器仅面向 FAKE POD；OpenOMF 与 OpenTyrian 的实机变体仅面向鱼鹰 P4C5。版本号和最低 ABI 来自包内清单。
+每个工程的 `store.toml` 给出各板型的 AOT 包和独立资源目录。鱼鹰光电 P4C5 和 FAKE POD NANO PRO 均用 `riscv`，立创实战派用 `xtensa`。Aster 音乐支持 P4C5 与 FAKE POD。黄金矿工多人版提供 P4C5 和立创 S3 变体。版本号和最低 ABI 来自包内清单。
+
+[当前应用版本](app-index.zh-CN.md) · [ABI 5 正式清单](https://github.com/hello-myj/aster-releases/blob/main/publication-abi5.json) · [多人版构建与联机](../GoldMinerParty/README.md)
 
 ## 一次性准备
 
@@ -28,7 +30,7 @@ node tools/smoke-market.cjs OutRun PixelWheels GoldMiner OpenOMF OpenTyrian Touc
 
 检查启动、帧提交和资源加载，截图与日志写入各工程 `artifacts/market`。这些输出及生成资源不提交 Git。
 
-## 发布
+## 本地 StoreServer 发布
 
 ```sh
 python -m StoreServer publish-project OutRun --target riscv
@@ -59,7 +61,7 @@ OutRun 在鱼鹰上用方向盘和踏板，在立创实战派上用 IMU 转向�
 
 原工程中针对旧 SD 部署布局的说明适用于历史构建；本次版本请通过商城安装，或同时把程序和 `dist/resources` 按新版资源布局安装。仅复制 AST 将缺少数据。
 
-## 发布与验证记录
+## 以前版本的发布与验证记录
 
 OBS 快照 `obs-20261122-store033` 中，鱼鹰光电 P4C5 有八款应用，立创实战派有六款，FAKE POD NANO PRO 的扩展目录有 TouchTest 和 Aster 音乐 0.4.27。各项目的实机验证以具体版本和板型的记录为准。[发布记录](https://github.com/hello-myj/aster-releases/blob/main/docs/obs-distribution.md)
 
@@ -73,4 +75,4 @@ GoldMiner 0.2.0 也已发布 `xtensa` / `aster.esp32s3.lckfb` / 320×240 白名�
 
 ## 公共分发
 
-完成各项目素材准备并构建 `store.toml` 声明的实机包后，可用 `tools/prepare-publication.py --catalog ../aster-releases/publication.json --skip-build` 选择完整商城；还需指定此次导出的 `--tag`、`--output` 和目标源。默认源使用华为云 OBS，GitHub 工作流独立构建 TouchTest 镜像。新的板型即使复用已有架构，也需要自己的首次开机资源配置。[导出与上传](https://github.com/hello-myj/aster-releases/blob/main/docs/obs-distribution.md)
+完成各项目素材准备并构建 `store.toml` 声明的实机包后，可用 `tools/prepare-publication.py --catalog ../aster-releases/publication-abi5.json --skip-build` 选择完整商城；还需指定此次导出的 `--tag`、`--output` 和目标源。默认源使用华为云 OBS，GitHub 工作流在普通推送时仅校验分发工具，历史镜像单独手动维护。新的板型即使复用已有架构，也需要自己的首次开机资源配置。[导出与上传](https://github.com/hello-myj/aster-releases/blob/main/docs/obs-distribution.md)

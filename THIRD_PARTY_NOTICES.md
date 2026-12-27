@@ -74,6 +74,17 @@ GoldMiner-Rebirth code is MIT, copyright Lazy_V. Original assets are described b
 
 GoldMiner small UI text uses DejaVu Sans. The font and its full licence notices are retained in GoldMiner/vendor/fonts/DejaVuSans.ttf and LICENSE-DejaVu.txt. Upstream Kurland titles remain unchanged in style.
 
+## GoldMinerParty
+
+GoldMinerParty uses the GoldMiner assets and upstream notices listed above. The
+multiplayer client, game rules and room service are distributed under GPL-3.0-or-later.
+The runtime module is built from `src/party.c` and `server/bridge.c`. The server
+uses the MIT-licensed `ws` package. See `GoldMinerParty/assets/fonts/OFL.txt` and
+`GoldMinerParty/assets/fonts/ASTER-UI-NOTICE.txt` for the two font subsets.
+The two supplied recordings are documented in `GoldMinerParty/assets/music/README.md`.
+Artwork, sound effects and recordings retain their separate terms. Distribution
+with this application does not relicense those materials under the code license.
+
 ## OpenTyrian
 
 OpenTyrian engine code is GPL-2.0-or-later; offline OPL synthesis retains its

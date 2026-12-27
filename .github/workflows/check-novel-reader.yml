@@ -2,7 +2,6 @@ name: Aster Reader build
 
 on:
   push:
-    branches: [main]
     paths:
       - 'NovelReader/**'
       - '.github/workflows/check-novel-reader.yml'
@@ -21,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: hello-myj/aster-sdk
-          ref: 6eab91ee1b134d89d797e9a645aef00673ffbd11
+          ref: 757db9d27c34f4ac24e4512102340e8b12b63ac0
           path: aster-sdk
           persist-credentials: false
       - uses: actions/setup-python@v5

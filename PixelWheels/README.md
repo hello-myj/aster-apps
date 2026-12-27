@@ -1,6 +1,8 @@
-# Pixel Wheels → Aster：移植版 0.2.1
+# Pixel Wheels → Aster：移植版
 
-2026-11-22 的[公网商城快照](https://github.com/hello-myj/aster-releases/blob/main/docs/obs-distribution.md)中，鱼鹰光电 P4C5 和立创实战派均为 0.2.1，按屏幕尺寸使用独立触控布局。
+当前源码面向 ABI 5.0。构建版本以 [app.toml](app.toml) 为准，上架状态见[正式清单](https://github.com/hello-myj/aster-releases/blob/main/publication-abi5.json)。
+
+2026-11-22 的[历史商城快照](https://github.com/hello-myj/aster-releases/blob/main/docs/obs-distribution.md)中，鱼鹰光电 P4C5 和立创实战派均为 0.2.1，按屏幕尺寸使用独立触控布局。
 
 0.2.0 同时提供 P4（480×480 / RISC-V AOT）与 lckfb（320×240 / Xtensa AOT）商城版本。画布使用硬件原生分辨率，菜单、选图、选车和暂停页随屏幕布局；不使用 IMU 或方向盘。
 
@@ -65,11 +67,11 @@ lckfb 0.2.1 已实机安装，确认以 16 kHz 输出并启用游戏音效，首
 
 ## 实机部署
 
-本分支构建使用 ABI 5.0，连续音频需 audio-out 和 audio-effects。原始素材与模拟器数据保持原位置；设备资源另生成到 dist/device-resources。
+当前构建使用 ABI 5.0，连续音频需 audio-out 和 audio-effects。原始素材与模拟器数据保持原位置；设备资源另生成到 dist/device-resources。
 
 在有 ffmpeg 的 Python 环境运行 `python tools/prepare_device_assets.py`，完整保留曲目并将音乐转换为 44.1kHz 双声道 128kbps MP3；每个资源文件限制为小于 4MiB，地图/车图等二进制按字节原样复制。本机使用 WSL Ubuntu-22.04 的 Python3 和 ffmpeg。
 
 然后运行 `python tools/deploy_device.py --port <实际串口>`，验证设备、上传全部资源并 CRC 校验，再安装并启动 APP。真机路径为 `/SD:/aster/apps/aster.pixelwheels/data/resources`，游戏内仍使用 `/data/resources`。断点继续可加 `--resume`，它只复用本机记录中此前已上传且 CRC 通过、内容哈希未变的文件；SD 卡内容被更换或删除后请不用此参数。
 
 部署不包含固件烧录。运行结果和资源上传状态分别保存在 artifacts/device/deploy.log 与 upload-status.json。
-本次实机部署：已在微雪 waveshare35b / ABI4.1.0 以AOT安装并启动0.1.6，首图加载成功，新增音频资源已同步SD。详细结果见 docs/实机部署记录.md；声音和双指体验待用户确认。
+历史部署使用微雪 waveshare35b / ABI4.1.0 以AOT安装并启动0.1.6，首图加载成功，新增音频资源已同步SD。详细结果见 docs/实机部署记录.md；声音和双指体验待用户确认。

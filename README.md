@@ -1,6 +1,8 @@
 # Aster APPS
 
-Aster 应用项目集合：一个应用对应一个独立文件夹，项目代码、素材原件、工具与文档放在各自项目内。
+当前工程面向 ABI 5.0。先看[应用版本与构建目标](docs/app-index.zh-CN.md)，再查[正式上架清单](https://github.com/hello-myj/aster-releases/blob/main/publication-abi5.json)。仓库还包含本地应用、移植研究与测试工程。
+
+[SDK 和开发 Skill](https://github.com/hello-myj/aster-sdk) · [正式固件和空卡资源](https://github.com/hello-myj/aster-firmware/releases/tag/firmware-v5.0.0) · [桌面模拟器源码](https://github.com/hello-myj/aster-sim) · [ABI 5 商城](https://aster-releases.obs.cn-south-1.myhuaweicloud.com/aster-source-v5.json)
 
 ## 应用与支持设备
 
@@ -8,14 +10,13 @@ Aster 应用项目集合：一个应用对应一个独立文件夹，项目代�
 - [相机预览](Camera/README.md) 在支持连续采集的设备上按需预览画面，暂停即关闭相机，不写入存储。
 - [视频](Video/README.md) 播放 H.264 Baseline 裸流和可选的同名 16 kHz 单声道 PCM 音轨。
 - [便笺](Notes/README.md) 在用户确认后保存消息，支持向[可安装键盘](Keyboard/README.md)请求英文、数字、符号和小型拼音词表输入。
-- [GBA 可行性实验](tools/gba-rom-lab/README.md) 使用指定的本地测试卡带对照 WASM 和原生画面，属于开发验证工具。
 
 - [NES](NES/README.md) 在 P4C5 上运行自有 iNES Mapper 0 卡带。内置 ORBIT 原创程序，支持触屏按键、实时音效与固定帧基准。
 - [小智 AI](XiaoZhi/README.md) 在 P4C5 上本地编解码 Opus，按用户操作连接已配置的 WSS 服务。未配置时可以离线自检。
 
-- [Aster 阅读](NovelReader/app.toml) 可在鱼鹰 P4C5 与 FAKE POD NANO PRO 的方屏上使用。
+- [Aster 阅读](NovelReader/README.md) 可在鱼鹰 P4C5 与 FAKE POD NANO PRO 的方屏上使用。
 - [極彩夜行·重击](ChromaImpact/README.md) 在鱼鹰 P4C5 上提供街区战斗与伙伴招募。
-- [黄金矿工多人版](GoldMinerParty/README.md) 支持鱼鹰 P4C5 和立创 S3。多人模式需要在同一局域网的电脑运行房间服务。
+- [黄金矿工多人版](GoldMinerParty/README.md) 支持鱼鹰 P4C5 和立创 S3。电脑对战和同屏双人可以离线游玩。两至四台设备联机时，需在同一局域网的电脑运行配套房间服务。
 
 - [潮汐唱片社](TidalRecords/README.md) 支持 FAKE POD NANO PRO、鱼鹰 P4C5 和 Aster 模拟器。和小猫阿沫一起连线采音，收集六座岛的唱片，编一段八拍小调。
 - [3D 基准测试](GraphicsBench/README.md) 使用可选图形加速，分别报告光栅绘制和实际场景帧率。可在同一设备上切换加速与软件路径。
@@ -25,16 +26,16 @@ Aster 应用项目集合：一个应用对应一个独立文件夹，项目代�
 商城按设备上报的板型、AOT 架构、ABI、能力和屏幕筛选版本。鱼鹰光电 P4C5 与 FAKE POD NANO PRO 同为 RISC-V，商城仍使用各自的板型 ID。
 
 - [Aster 音乐](HiFiPlayer/README.md) 支持鱼鹰光电 P4C5 和 FAKE POD NANO PRO 的方屏、本地音乐和三种全屏动态歌词。鱼鹰在歌词页双击切换，FAKE POD 支持摇一摇和蓝牙音频。需要固件 ABI 5.0 和 `media-player` 服务。
-- [楚河·中国象棋](Xiangqi/README.md)、[黄金矿工](GoldMiner/README.md) 和 [仙剑奇侠传](PAL/README.md) 提供鱼鹰 P4C5 和立创 ESP32-S3 实战派两个架构的商城包。
+- [楚河·中国象棋](Xiangqi/README.md)、[黄金矿工](GoldMiner/README.md) 和 [仙剑奇侠传](PAL/README.md) 提供鱼鹰 P4C5 和立创 ESP32-S3 实战派两个架构的构建配置。
 - [OutRun](OutRun/README.md) 和 [Pixel Wheels](PixelWheels/README.md) 同时支持这两块板。OutRun 在立创板可用倾斜转向，Pixel Wheels 使用屏幕按键。
-- [OpenOMF](OpenOMF/README.md) 和 [OpenTyrian](OpenTyrian/README.md) 的实机商城版本面向鱼鹰 P4C5，分别针对方屏设计格斗和射击操作区。
+- [OpenOMF](OpenOMF/README.md) 和 [OpenTyrian](OpenTyrian/README.md) 的实机构建面向鱼鹰 P4C5，分别针对方屏设计格斗和射击操作区。
 - [TouchTest](TouchTest/README.md) 可在以上三款开发板查看设备上报的触点与轨迹。
 
 ## 构建、安装与分发
 
-本分支的 20 个活动应用使用 Aster SDK 5.0.0，最低要求固件 ABI 5.0。应用通过 SDK 的系统、存储、硬件、图形、音视频、网络六个域调用固件服务。更换 ABI 主版本时，需要重新编译应用及引用 Aster 接口的静态库，并安装匹配的商城包。
+当前应用工程使用 Aster SDK 5.0.x，最低要求固件 ABI 5.0。应用通过 SDK 的系统、存储、硬件、图形、音视频、网络六个域调用固件服务。更换 ABI 主版本时，需要重新编译应用及引用 Aster 接口的静态库，并安装匹配的商城包。
 
-板型、屏幕和硬件能力仍按应用独立检查。此处描述本地源码构建。已发布的商城目录和下文各项目的历史实机记录以当时的版本为准。历史快照 `OpenOMF/legacy/` 和 `OutRun/legacy-prototype/` 不参与本分支构建。
+板型、屏幕和硬件能力仍按应用独立检查。此处描述本地源码构建。已发布的商城目录和下文各项目的历史实机记录以当时的版本为准。更新应用清单后运行 `python tools/app_index.py --write` 刷新索引。历史快照 `OpenOMF/legacy/` 和 `OutRun/legacy-prototype/` 不参与本分支构建。
 
 每个应用目录有独立的 `app.toml`；`store.toml` 记录上架变体、资源目录及适用设备。应用需要的素材转换工具和第三方资源在各工程 README 中说明。已安装 SDK 的开发者可从本仓库根目录执行：
 
@@ -48,7 +49,7 @@ aster deploy HiFiPlayer/dist/riscv/aster.hifi.ast --target riscv --port PORT --r
 
 桌面简介取自 `[app].description`，图标取自 `[app].icon` 指向的 ASTI 文件。更新时重新打包，按原安装方式覆盖对应应用。独立资源树随包一起更新，固件保留应用数据和存档。
 
-[AppStore](AppStore/README.md) 是设备端商城；[StoreServer](StoreServer/README.md) 提供本地目录和下载服务。从仓库根运行 `python -m StoreServer serve` 可启动本地服务。[StoreDemo](StoreDemo/README.md) 是带独立资源的安装测试工程。公网目录由 [发布配置](https://github.com/hello-myj/aster-releases/blob/main/publication.json) 选择应用。协议、断点续传及版本兼容规则见 [应用与资源分发](docs/app-store-plan.zh-CN.md)。
+[AppStore](AppStore/README.md) 是设备端商城；[StoreServer](StoreServer/README.md) 提供本地目录和下载服务。从仓库根运行 `python -m StoreServer serve` 可启动本地服务。[StoreDemo](StoreDemo/README.md) 是带独立资源的安装测试工程。公网目录由 [发布配置](https://github.com/hello-myj/aster-releases/blob/main/publication-abi5.json) 选择应用。协议、断点续传及版本兼容规则见 [应用与资源分发](docs/app-store-plan.zh-CN.md)。
 
 ## 第三方来源
 

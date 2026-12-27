@@ -1,6 +1,6 @@
 # 本地应用分发服务器
 
-当前分支只接收最低 ABI 和目标 ABI 均为 5.x 的安装包。历史目录保留在磁盘上，不进入可下载目录。服务检查权限、文件关联和输入法声明，载入时核对目录中的权限及必需能力与包内清单一致。编译器签名及 WASM 导入检查仍须通过 SDK 的验包工具。
+当前服务只接收最低 ABI 和目标 ABI 均为 5.x 的安装包。历史目录保留在磁盘上，不进入可下载目录。服务检查权限、文件关联和输入法声明，载入时核对目录中的权限及必需能力与包内清单一致。编译器签名及 WASM 导入检查仍须通过 SDK 的验包工具。
 
 本地调试在 APPS 仓库根目录运行 `python -m StoreServer serve`。设备访问电脑的局域网地址。公网设备则通过 OBS 读取预先导出的静态文件，分发服务器无需长期运行。[线上分发流程](https://github.com/hello-myj/aster-releases/blob/main/docs/obs-distribution.md)
 
@@ -19,7 +19,7 @@ python -m StoreServer serve --host 0.0.0.0 --port 9080
 
 ## 发布约定
 
-每个应用工程保存 `app.toml`、源码和素材转换工具；生成的程序在 `dist/<target>`，资源在 `dist/resources`。工程内 `store.toml` 声明发布变体和可选的实测记录，示例见 [StoreDemo/store.toml](../StoreDemo/store.toml)。资源目录的相对路径会映射到应用的 `/assets`。存档写 `/data`。
+每个应用工程保存 `app.toml`、源码和素材转换工具；具体输出由工程构建脚本决定。常见目录有 `dist/<target>` 和 `dist/market/<target>`，外部资源必须与该版本的程序匹配。工程内 `store.toml` 声明发布变体和可选的实测记录，示例见 [StoreDemo/store.toml](../StoreDemo/store.toml)。资源目录的相对路径会映射到应用的 `/assets`。存档写 `/data`。
 
 也可直接发布：
 

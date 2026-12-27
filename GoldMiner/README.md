@@ -1,6 +1,8 @@
-# 黄金矿工 / GoldMiner 0.2.0
+# 黄金矿工 / GoldMiner
 
-2026-11-22 的[公网商城快照](https://github.com/hello-myj/aster-releases/blob/main/docs/obs-distribution.md)中，鱼鹰光电 P4C5 和立创实战派均为 0.2.0，点击画面操作，保留透明 MENU。
+当前源码面向 ABI 5.0。构建版本以 [app.toml](app.toml) 为准，上架状态见[正式清单](https://github.com/hello-myj/aster-releases/blob/main/publication-abi5.json)。
+
+2026-11-22 的[历史商城快照](https://github.com/hello-myj/aster-releases/blob/main/docs/obs-distribution.md)中，鱼鹰光电 P4C5 和立创实战派均为 0.2.0，点击画面操作，保留透明 MENU。
 
 同一份原生 C 游戏源码支持立创 ESP32-S3（320×240）与当前 OSPTEK ESP32-P4（480×480）。设备分别使用 Xtensa、RISC-V AOT；安装包不跨 CPU 通用。没有 Lua 虚拟机或 LÖVE 运行时。
 

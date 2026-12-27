@@ -1,8 +1,8 @@
 [app]
 id = "aster.goldminer.party"
 name = "黄金矿工 · 多人版"
-description = "经典关卡与单人闯关，加上 2–4 人局域网抢矿。"
-version = "0.1.3"
+description = "把金脉分给伙伴，把最后一钩留给奇迹。"
+version = "0.2.4"
 abi = "5.0.0"
 abi_min = "5.0"
 aot = true
@@ -13,8 +13,8 @@ initial_memory = 2097152
 max_memory = 3145728
 heap = 262144
 stack = 32768
-sources = ["port/platform.c", "port/game.c", "port/allocator.c", "port/wasi_adapter.c", "src/main.c", "src/view.c"]
-requires = ["display", "touch", "filesystem", "audio-out", "audio-effects", "network", "websocket"]
+sources = ["port/platform.c", "port/game.c", "port/allocator.c", "port/wasi_adapter.c", "src/main.c", "src/party.c", "src/view.c", "src/art.c", "src/music.c"]
+requires = ["display", "touch", "filesystem", "audio-out", "audio-effects"]
 permissions = ["fs", "net"]
 icon = "assets/icon.bin"
 [sdk]

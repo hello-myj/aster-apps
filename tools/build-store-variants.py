@@ -70,12 +70,14 @@ def build_variant(project, config, variant):
     compiler = aster_board.get(target)
     source = project
     resources = []
+    compiled = None
     if project.name == "GoldMinerParty":
         # The game needs different cache sizes, layouts and graphics for S3 and P4.
         subprocess.run([sys.executable, project / "tools/build.py", "--target", target,
                         "--reuse-assets"], cwd=project, check=True)
         source = project / "build/configured" / target
         tree = project / "dist" / target / "resources"
+        compiled = tree.parent / (config["id"] + ".ast")
         resources = [(f.relative_to(tree).as_posix(), f) for f in sorted(tree.rglob("*")) if f.is_file()]
         if not (tree / "assets/game.gma").is_file():
             raise ValueError("GoldMinerParty graphics are missing")
@@ -88,6 +90,8 @@ def build_variant(project, config, variant):
     app.target = compiler
     validate_app(app, compiler)
     validate_boards(app, variant)
+    if compiled and app.assets:
+        raise ValueError("Prebuilt Store packages must keep assets in the resource tree")
     if "resources" in variant:
         # The installer reads the AST into RAM. Transfer large assets separately.
         resources.extend(build.collect_assets(app))
@@ -99,11 +103,17 @@ def build_variant(project, config, variant):
 
     build.BUILD_ROOT = project / "build/market" / target
     build.OUT_DIR = project / "dist/market" / target
-    package = build.build_app(app, True, compiler["aot_target"])
+    if compiled:
+        # The game's build already emitted the native, resource-free package.
+        build.OUT_DIR.mkdir(parents=True, exist_ok=True)
+        package = build.OUT_DIR / compiled.name
+        shutil.copyfile(compiled, package)
+    else:
+        package = build.build_app(app, True, compiler["aot_target"])
     if package != project / variant["package"]:
         raise ValueError("Unexpected Store package path")
     manifest = check(package, board=target)
-    if not manifest.get("aot_sha256") or manifest["version"] != app.version:
+    if manifest["id"] != app.id or not manifest.get("aot_sha256") or manifest["version"] != app.version:
         raise ValueError("Expected an AOT package with the current version")
     if resources:
         dest = build.OUT_DIR / "resources"

@@ -1,8 +1,10 @@
-# OpenOMF → Aster 原引擎移植 0.3.1
+# OpenOMF → Aster 原引擎移植
 
-2026-11-22 的[公网商城快照](https://github.com/hello-myj/aster-releases/blob/main/docs/obs-distribution.md)中，鱼鹰光电 P4C5 为 0.3.1，方屏操作区提供摇杆与拳脚组合键。
+当前源码面向 ABI 5.0。构建版本以 [app.toml](app.toml) 为准，上架状态见[正式清单](https://github.com/hello-myj/aster-releases/blob/main/publication-abi5.json)。
 
-实机商城适用设备为鱼鹰 P4C5。构建、资源路径和发布步骤见 [商城应用构建](../docs/market-apps.zh-CN.md)。旧版手工 SD 部署说明不适用于新的 `/assets` 资源布局。
+2026-11-22 的[历史商城快照](https://github.com/hello-myj/aster-releases/blob/main/docs/obs-distribution.md)中，鱼鹰光电 P4C5 为 0.3.1，方屏操作区提供摇杆与拳脚组合键。
+
+构建配置支持鱼鹰 P4C5。构建、资源路径和发布步骤见 [商城应用构建](../docs/market-apps.zh-CN.md)。旧版手工 SD 部署说明不适用于新的 `/assets` 资源布局。
 
 0.3.1 针对当前 OSPTEK P4 的 480×480 屏幕：顶部为 MENU 栏，中间按原比例绘制 480×300 游戏区，下方为独立操作区。左侧固定圆盘摇杆支持斜向移动、回中与滑动出招；右侧 A=拳、B=脚、A+B=组合键，主菜单中 A=确认、B=返回；选角和 VS 中 A/B 均为原版确认。摇杆与攻击触点独立归属，进入/离开对战及系统暂停时清除触控状态。该版本不再提供 S3 或 480×320 布局，商城白名单仅保留当前 P4。
 
@@ -16,7 +18,7 @@ P4 的 0.2.17 包需配合完整辅助栈修复固件。旧 IDF 运行时会因�
 
 当前默认工程直接编译 OpenOMF 原引擎，运行原版菜单、驾驶员与机器人选择、单人对战、竞技场机关、AI 和锦标赛流程。战斗、碰撞、动画脚本、投技、连击和驾驶员属性使用上游代码，未继续采用早期预览的简化规则。
 
-已部署微雪 ESP32-S3 3.5B 实机并运行原版自动对战，模拟器也可运行。仍有平台适配差异，帧率尚不足以达到桌面原版体验。当前包需要本地 ABI4.2 音频内存加载候选 SDK/固件。
+历史测试在微雪 ESP32-S3 3.5B 上运行过原版自动对战，模拟器也可运行。仍有平台适配差异，帧率尚不足以达到桌面原版体验。该记录使用旧版 ABI 4.2。当下工程要求 ABI 5.0，板型和架构见 [store.toml](store.toml)。
 
 ## 操作
 
@@ -87,7 +89,7 @@ SDK位于 ../../aster-sdk，或设置 ASTER_SDK。需要 Python3.11+、Node.js22
 
 ## 2026-10-24 实机记录
 
-按用户要求跳过 Flash 备份，已刷入微雪 USB 控制台配置的 ABI4.1 固件，并将 68 个资源文件及 AOT 包经 CRC 校验部署到 SD。0.2.3 启动时原版语言解析大量短距离 SD 寻址触发 5 秒回调超时；0.2.4 的 sd_reader 加入固定 8KiB 缓存和逻辑游标，语言初始化约 0.5 秒，全部初始化完成。实机持续 RUNNING，已显示原版片头、主菜单与虚拟按键。
+当时刷入微雪 USB 控制台配置的 ABI4.1 固件，并将 68 个资源文件及 AOT 包经 CRC 校验部署到 SD。0.2.3 启动时原版语言解析大量短距离 SD 寻址触发 5 秒回调超时；0.2.4 的 sd_reader 加入固定 8KiB 缓存和逻辑游标，语言初始化约 0.5 秒，全部初始化完成。实机持续 RUNNING，已显示原版片头、主菜单与虚拟按键。
 
 原版片头约5.95FPS，菜单约4.57FPS，仍需渲染优化；SDK stats中的 fps=60 是请求值。C堆当前观察峰值744752B，尚未进入对战，因此不代表对战峰值。触摸驱动持续报告无效帧，正在等待实际操作确认。日志位于 artifacts/device/deploy.log；尚不能宣称完整实机玩法验证通过。
 
@@ -113,7 +115,7 @@ SDK位于 ../../aster-sdk，或设置 ASTER_SDK。需要 Python3.11+、Node.js22
 
 ## 2026-10-25 当前实机候选 0.2.14
 
-本节取代前文各历史版本的当前状态描述。默认版本0.2.14，4MiB线性内存、3MiB私有C池、384KiB Host堆、32KiB栈；AOT开启。需要本地ABI4.2及audio-effects-memory能力，不能装到仅ABI4.1的旧固件。该扩展尚未作为官方SDK版本发布。
+本节仅记录 2026 年 10 月的测试，当前构建以 [app.toml](app.toml) 为准。当时的版本为 0.2.14，4MiB线性内存、3MiB私有C池、384KiB Host堆、32KiB栈；AOT开启。需要本地ABI4.2及audio-effects-memory能力，不能装到仅ABI4.1的旧固件。该扩展尚未作为官方SDK版本发布。
 
 - 0.2.12：新增公开aster_audio_effect_load_memory，从有界Guest WAV复制到Host自有PCM，保留64KiB PCM、四句柄及格式限制；消除临时音效WAV的SD写入与读回。固件、模拟器、契约、校验器与手册同步，旧4.1接口布局保留。
 - 0.2.13：SDK CRT在启用-mbulk-memory时使用WASM memory.copy/fill，其他目标保留原实现。AOT仍执行范围检查，没有增加外部libc导入。双Nova实机样本约5.9–6.0FPS；声音数量及招式随原AI变化，不能视为逐帧同负载对照。

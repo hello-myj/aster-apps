@@ -1,6 +1,6 @@
 # P4C5 应用包回归
 
-从仓库根目录运行，使用 Python 3.11 或更新版本。将 `ASTER_SDK` 指向 Aster SDK 5.0.0 源码目录。WASI SDK 和 Aster RV32 编译器分别由 `ASTER_WASI_SDK`、`ASTER_WAMRC` 指定。以下命令只构建本地安装包。
+从仓库根目录运行，使用 Python 3.11 或更新版本。将 `ASTER_SDK` 指向 Aster SDK 5.0.x 源码目录。WASI SDK 和 Aster RV32 编译器分别由 `ASTER_WASI_SDK`、`ASTER_WAMRC` 指定。以下命令只构建本地安装包。
 
 ```sh
 export ASTER_SDK="$(cd ../aster-sdk && pwd)"

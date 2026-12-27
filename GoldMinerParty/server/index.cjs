@@ -6,53 +6,45 @@ const { networkInterfaces } = require('node:os');
 const { WebSocket, WebSocketServer } = require('ws');
 const game = require('./game.cjs');
 
-const VERSION = 2;
-const ACTION = { CREATE: 1, JOIN: 2, START: 3, FIRE: 4, LOBBY: 5 };
-const ERROR = { PROTOCOL: 1, MISSING: 2, FULL: 3, BUSY: 4, HOST: 5, NEED_TWO: 6, LIMIT: 7 };
-const HEADER = 15;
-const SEAT_SIZE = 15;
-const MAX_ROOMS = 32;
-const MAX_CLIENTS = 128;
-
-function snapshot(room, you) {
-  const ores = room.ores.filter(ore => ore.available);
-  const data = Buffer.alloc(HEADER + game.PLAYERS * SEAT_SIZE + 1 + ores.length * 4);
-  data.set([VERSION, 1, you, room.host, room.phase, room.round]);
-  data.write(room.code, 6, 4, 'ascii');
-  data.writeUInt16LE(room.timer, 10);
-  data.writeUInt16LE(room.tick, 12);
-  data[14] = Number(room.interrupted) | (room.bg << 4);
-  let offset = HEADER;
-  for (const player of room.players) {
-    if (player) {
-      data[offset] = player.online ? 1 : room.phase === game.PHASE.FINAL && player.finished ? 3 : 2;
-      if (room.phase !== game.PHASE.LOBBY) {
-        data.writeUInt16LE(player.anchor, offset + 1);
-        data.writeUInt16LE(Math.round(player.x), offset + 3);
-        data.set([Math.round(player.y), player.state, player.ore?.kind ?? 0], offset + 5);
-        data.writeUInt16LE(player.score, offset + 8);
-        data.writeUInt16LE(player.roundScore, offset + 10);
-        data.writeUInt16LE(player.lastPoints, offset + 12);
-        data[offset + 14] = Math.max(0, Math.min(255, room.tick - player.scoreTick));
-      }
-    }
-    offset += SEAT_SIZE;
-  }
-  data[offset++] = ores.length;
-  for (const ore of ores) {
-    data.writeUInt16LE(ore.x, offset);
-    data.set([ore.y, ore.kind], offset + 2);
-    offset += 4;
-  }
-  return data;
-}
+const { VERSION, ACTION, ERROR, PHASE, Room, TICK_MS } = game;
+const MAX_ROOMS = 32, MAX_CLIENTS = 128;
+const MAX_CATCHUP_TICKS = 5;
+const commands = new Map([
+  [ACTION.START, 2], [ACTION.LOBBY, 2], [ACTION.CONFIG, 3], [ACTION.READY, 5],
+  [ACTION.BOT, 3], [ACTION.TOOL, 4], [ACTION.FIRE, 5], [ACTION.REEL, 5], [ACTION.BOMB, 5]
+]);
 
 function send(socket, data) {
   if (socket.readyState === WebSocket.OPEN && socket.bufferedAmount < 2048)
     socket.send(data);
 }
 
-function createService({ host = '127.0.0.1', port = 17881 } = {}) {
+// Keep deadlines on the original 25 Hz timeline. On Windows a 40 ms interval
+// often wakes after 46 ms, so advancing just once per wake would slow matches.
+function startClock(step, { now = () => performance.now(), schedule = setTimeout,
+                           cancel = clearTimeout } = {}) {
+  let deadline = now() + TICK_MS;
+  let timer = schedule(wake, TICK_MS);
+
+  function wake() {
+    if (timer === null) return;
+    const late = now() - deadline;
+    if (late >= 0) {
+      const ticks = 1 + Math.floor(late / TICK_MS);
+      // Discard excess debt after suspend instead of fast-forwarding a match.
+      deadline += ticks * TICK_MS;
+      step(Math.min(ticks, MAX_CATCHUP_TICKS));
+    }
+    if (timer !== null) timer = schedule(wake, Math.max(1, Math.ceil(deadline - now())));
+  }
+
+  return () => {
+    if (timer !== null) cancel(timer);
+    timer = null;
+  };
+}
+
+function createService({ host = '127.0.0.1', port = 17881, seed } = {}) {
   const wss = new WebSocketServer({ host, port, path: '/mine', maxPayload: 16,
     perMessageDeflate: false });
   const rooms = new Map();
@@ -60,25 +52,25 @@ function createService({ host = '127.0.0.1', port = 17881 } = {}) {
   let frames = 0;
 
   function publish(room) {
-    for (const player of game.seated(room))
-      send(player.socket, snapshot(room, player.id));
+    room.sockets.forEach((socket, id) => {
+      if (socket) send(socket, room.snapshot(id));
+    });
   }
 
   function error(socket, code) {
     send(socket, Buffer.from([VERSION, 2, code]));
   }
 
-  function enter(client, room) {
-    const player = game.addPlayer(room);
-    if (!player) return error(client.socket, ERROR.FULL);
+  function enter(client, room, ticket) {
+    const id = ticket ? room.resume(ticket, client.socket, Date.now()) : room.join(client.socket);
+    if (id < 0) return error(client.socket, ticket ? ERROR.SEAT_LOST : ERROR.FULL);
     client.room = room;
-    client.player = player;
-    player.socket = client.socket;
+    client.id = id;
     publish(room);
   }
 
   function handle(client, data, binary) {
-    const { socket, room, player } = client;
+    const { socket, room, id } = client;
     if (!binary || data.length < 2 || data[0] !== VERSION)
       return error(socket, ERROR.PROTOCOL);
     const action = data[1];
@@ -86,29 +78,26 @@ function createService({ host = '127.0.0.1', port = 17881 } = {}) {
       if (rooms.size >= MAX_ROOMS) return error(socket, ERROR.LIMIT);
       let code;
       do { code = String(randomInt(10_000)).padStart(4, '0'); } while (rooms.has(code));
-      const next = game.roomFor(code);
+      const next = new Room(code, seed);
       rooms.set(code, next);
-      enter(client, next);
-    } else if (!room && action === ACTION.JOIN && data.length === 6) {
-      const next = rooms.get(data.toString('latin1', 2));
-      if (!next) return error(socket, ERROR.MISSING);
-      if (next.phase !== game.PHASE.LOBBY) return error(socket, ERROR.BUSY);
-      enter(client, next);
-    } else if (room && action === ACTION.FIRE && data.length === 5) {
-      game.fire(room, player, data[2], data.readUInt16LE(3));
-    } else if (room && data.length === 2 && [ACTION.START, ACTION.LOBBY].includes(action)) {
-      if (room.host !== player.id) return error(socket, ERROR.HOST);
-      if (action === ACTION.LOBBY && room.phase === game.PHASE.FINAL)
-        game.resetLobby(room);
-      else if (action === ACTION.START && [game.PHASE.LOBBY, game.PHASE.FINAL].includes(room.phase)) {
-        if (!game.startMatch(room)) return error(socket, ERROR.NEED_TWO);
-      } else {
-        return error(socket, ERROR.BUSY);
-      }
-      publish(room);
-    } else {
-      error(socket, ERROR.PROTOCOL);
+      return enter(client, next);
     }
+    if (!room && ((action === ACTION.JOIN && data.length === 6) ||
+                  (action === ACTION.REJOIN && data.length === 14))) {
+      const next = rooms.get(data.toString('latin1', 2, 6));
+      if (!next) return error(socket, ERROR.MISSING);
+      if (action === ACTION.REJOIN) return enter(client, next, data.subarray(6));
+      if (next.phase !== PHASE.LOBBY) return error(socket, ERROR.BUSY);
+      return enter(client, next);
+    }
+    if (!room || room.sockets[id] !== socket || data.length !== commands.get(action))
+      return error(socket, ERROR.PROTOCOL);
+    const seen = data.length === 5 ? data.readUInt16LE(3) : data[3];
+    const result = room.command(id, action, data[2], seen);
+    // A stale tap has no effect. Avoid popping up a dialog over the mine.
+    if (action === ACTION.FIRE || action === ACTION.REEL || action === ACTION.BOMB) return;
+    if (result) return error(socket, result);
+    publish(room);
   }
 
   wss.on('connection', socket => {
@@ -132,20 +121,27 @@ function createService({ host = '127.0.0.1', port = 17881 } = {}) {
     });
     socket.on('close', () => {
       clients.delete(socket);
-      if (!client.room) return;
-      game.removePlayer(client.room, client.player);
-      if (client.room.host < 0) rooms.delete(client.room.code);
-      else publish(client.room);
+      const { room, id } = client;
+      if (!room || room.sockets[id] !== socket) return;
+      room.leave(id, Date.now());
+      if (room.vacant(Date.now())) rooms.delete(room.code);
+      else publish(room);
     });
   });
 
   function step(ticks = 1) {
     const previous = frames;
     frames += ticks;
+    const now = Date.now();
     for (const room of rooms.values()) {
+      if (room.vacant(now)) {
+        rooms.delete(room.code);
+        continue;
+      }
       const phase = room.phase;
-      for (let i = 0; i < ticks; i++) game.advance(room);
-      if (room.phase !== phase || Math.floor(previous / 2) !== Math.floor(frames / 2))
+      room.step(ticks);
+      const cadence = phase === PHASE.LOBBY || phase === PHASE.FINAL ? 25 : 2;
+      if (room.phase !== phase || Math.floor(previous / cadence) !== Math.floor(frames / cadence))
         publish(room);
     }
     if (Math.floor(previous / 250) === Math.floor(frames / 250)) return;
@@ -175,9 +171,9 @@ if (require.main === module) {
     process.exit(1);
   }
   const { wss, step, close } = createService({ host, port });
-  const clock = setInterval(step, game.TICK_MS);
+  const stopClock = startClock(step);
   wss.once('error', error => {
-    clearInterval(clock);
+    stopClock();
     console.error(error.message);
     process.exitCode = 1;
   });
@@ -189,11 +185,11 @@ if (require.main === module) {
       console.log('Enter in the app: ' + address + (port === 17881 ? '' : ':' + port));
   });
   function stop() {
-    clearInterval(clock);
+    stopClock();
     void close();
   }
   process.once('SIGINT', stop);
   process.once('SIGTERM', stop);
 }
 
-module.exports = { createService, snapshot, VERSION, ACTION, ERROR };
+module.exports = { createService, startClock, VERSION, ACTION, ERROR };

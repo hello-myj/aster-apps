@@ -45,7 +45,7 @@ aster verify dist/riscv/aster.tidalrecords.ast --target riscv
 
 也可在 PowerShell 运行 `.\build.ps1 -DeviceOnly` 完成上述两步。[脚本](build.ps1) 优先使用 `ASTER_SDK` 指向的 SDK 目录，未设置时依次查找与 `aster-apps` 并列的 `aster-sdk` 和 PATH 中的 `aster`。使用源码版 SDK 时需要 Python，已设置的 `ASTER_WASI_SDK` 和 `ASTER_WAMRC` 优先于源码目录中的 Windows 下载缓存。
 
-生成的 `dist/riscv/aster.tidalrecords.ast` 包含 WASM 和 RV32 AOT。应用 ID 为 `aster.tidalrecords`，本分支使用 SDK 5.0.0，清单最低 ABI 版本 5.0，需要 display、touch、filesystem、audio-out 和 audio-effects。资源随包安装，SDK 会提示超过 256 KiB 的大资源。游戏按页读取插画，音轨通过文件接口播放。
+生成的 `dist/riscv/aster.tidalrecords.ast` 包含 WASM 和 RV32 AOT。应用 ID 为 `aster.tidalrecords`，当前使用 SDK 5.0.x，清单最低 ABI 版本 5.0，需要 display、touch、filesystem、audio-out 和 audio-effects。资源随包安装，SDK 会提示超过 256 KiB 的大资源。游戏按页读取插画，音轨通过文件接口播放。
 
 ### 模拟器和离线版
 

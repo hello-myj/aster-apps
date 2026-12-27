@@ -26,20 +26,7 @@ enum {
     TNT
 };
 
-typedef struct {
-    uint8_t type;
-    int16_t x, y;
-    int8_t dir;
-} Seed;
-
-typedef struct {
-    const char *name;
-    uint8_t bg;
-    unsigned n;
-    const Seed *seeds;
-} Level;
-
-#include "levels.h"
+#include "mines.h"
 static const char *images[] = {"gold_mini.png",
                                "gold_normal.png",
                                "gold_normal_plus.png",

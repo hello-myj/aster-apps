@@ -4,7 +4,7 @@
 
 原生 C 应用，使用 Aster SDK 的绘图、触摸、HTTP(S)、文件系统和应用管理接口。需要 ABI 5.0 固件，权限为 `net`、`fs`、`kv`、`appmgr`。支持目录、详情、权限与体积提示、下载进度、取消、失败重试、打开已安装应用和服务地址设置。
 
-本分支使用 SDK 5.0.0。自更新时，商城会检查安装清单与包内的最低 ABI，并确认包的目标 ABI 和设备主版本一致。跨 ABI 主版本迁移需要先安装匹配的新商城包。
+当前商城使用 SDK 5.0.x，适用于[固件 5.0.0](https://github.com/hello-myj/aster-firmware/releases/tag/firmware-v5.0.0)。自更新时，商城会检查安装清单与包内的最低 ABI，并确认包的目标 ABI 和设备主版本一致。跨 ABI 主版本迁移需要先安装匹配的新商城包。
 
 ## 0.3.11 独立的 ABI 5 发布源
 
@@ -33,7 +33,9 @@
 
 静态源的基础目录首页可以带 `catalog_views` 数组。条目按优先顺序排列，例如 `{"id":50,"abi":327680,"features":3}` 表示 ABI 至少为 5.0.0、需要显示和触摸能力。商城选取首个 ABI 主版本相同且满足全部条件的条目，使用 `catalog-v50-<board>-<target>-<page>.json`。视图编号范围为 1 到 999。翻页沿用当前视图，刷新后重新选择。没有匹配项时继续检查旧的 `extended_abi` 与 `extended_features`，不满足则保留基础目录。列表和下载清单仍逐项核对应用的最低 ABI、设备能力、板型、架构和分辨率。
 
-发布工具检查商城和应用的目标架构与 ABI。RV32 AOT 须使用 SDK 5.0.0 的私有线性内存和看门狗检查，不能仅修改安装包的版本字段。
+发布工具检查商城和应用的目标架构与 ABI。RV32 AOT 须使用 SDK 5.0.x 的私有线性内存和看门狗检查，不能仅修改安装包的版本字段。
+
+以下为历史版本的行为记录。当前使用 ABI 5 固件和商城 0.3.11。
 
 商城 0.3.4 可以从「设置 → 商城更新」检查本板的线上版本。鱼鹰光电 P4C5、立创实战派和 FAKE POD NANO PRO 使用各自的首次开机清单。应用详情沿用 0.3.3 加入的本机型实测状态。
 
@@ -84,7 +86,7 @@ python ../aster-sdk/tools/deploy.py AppStore/dist/riscv/aster.store.ast --target
 python AppStore/tools/build.py --target xtensa --server-url http://192.168.110.154:9080
 ```
 
-本分支的 lckfb 包同样需要 ABI 5.0 固件；安装进度页需要包含 `ui/install_progress.c` 的本轮固件。`tests/portrait-flow.cjs` 覆盖竖屏列表/详情/设置及 17 条目录的分页，并回归 320×240 与 P4 480×480。串口部署时分别选择该板的数据口与控制台，不要误选同时连接的 P4。
+立创 S3 包同样需要 ABI 5.0 固件；安装进度页需要包含 `ui/install_progress.c` 的本轮固件。`tests/portrait-flow.cjs` 覆盖竖屏列表/详情/设置及 17 条目录的分页，并回归 320×240 与 P4 480×480。串口部署时分别选择该板的数据口与控制台，不要误选同时连接的 P4。
 
 默认地址是公共 OBS 渠道。实机填写电脑局域网 IP，商城“设置”中可以修改并保存；保存的设置优先于构建默认值。Wi-Fi 应先在系统设置中连接。
 
@@ -102,7 +104,9 @@ python AppStore/tools/build.py --target xtensa --server-url http://192.168.110.1
 
 P4 实机已完成商城获取目录、下载程序与独立资源、安装、打开 StoreDemo 1.0.1 的验证；演示应用 AOT 日志确认文字和 1 MiB 外部资源校验成功。
 
-lckfb 实机已验证：ABI 4.3、商城 0.1.1 Xtensa AOT 启动、Wi-Fi 目录请求，以及黄金矿工 0.2.0 的程序与 13 个独立资源下载、安装和自动返回商城。固件升级保留了原有 SD 应用和 Wi-Fi 配置。
+ABI 5.0 实机验证覆盖 P4C5 和立创 S3 的公网目录。立创 S3 通过商城 0.3.11 下载并安装多指触控测试、象棋、相机预览，重启后可自动联网获取目录。
+
+立创 S3 历史验证使用 ABI 4.3、商城 0.1.1 Xtensa AOT 启动、Wi-Fi 目录请求，以及黄金矿工 0.2.0 的程序与 13 个独立资源下载、安装和自动返回商城。固件升级保留了原有 SD 应用和 Wi-Fi 配置。
 
 `tests/codec_test.c` 覆盖 JSON 边界、ABI 兼容性和 SHA-256；`tests/store-flow.cjs` 使用真实商城 WASM、真实本地 HTTP 服务和模拟器 Host，检查目录、下载、安装后重启、外部资源及演示应用校验日志。
 

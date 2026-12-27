@@ -1,8 +1,8 @@
 # 多指触控测试
 
-本分支使用 SDK 5.0.0 构建 RISC-V 和 Xtensa 安装包。
+当前使用 SDK 5.0.x 构建 RISC-V 和 Xtensa 安装包。
 
-实机商城适用设备为鱼鹰 P4C5、立创实战派和 FAKE POD NANO PRO。构建、资源路径和发布步骤见 [商城应用构建](../docs/market-apps.zh-CN.md)。无需独立资源文件。
+构建配置支持鱼鹰 P4C5、立创实战派和 FAKE POD NANO PRO。构建、资源路径和发布步骤见 [商城应用构建](../docs/market-apps.zh-CN.md)。无需独立资源文件。
 
 独立项目，APP ID `aster.touchtest`，SDK ABI 5.0，支持 RISC-V 和 Xtensa AOT，480×320 横屏优先，按运行时实际尺寸绘制。不依赖 SD 外部资源，不需要网络、音频或文件权限。
 
@@ -51,7 +51,9 @@ P4 的 480×480 RGB565 画布需要 460800 字节。应用内存上限改为 2 M
 项目源码、工具和产物均在此目录；SDK 共用 `../../aster-sdk`。构建通过不代表已完成多指真机验收。
 ## 本次交付记录
 
-已完成 AOT 构建和 SDK 包校验，包大小 50,912 字节；已在微雪 waveshare35b、ABI 4.1.0 固件安装并启动，状态 RUNNING (err=0)。初始化确认实际画布 480×320，设备 reported_max=2。部署记录见 artifacts/deploy.log。真实双指交叉、连续移动、独立抬起效果待用户操作确认。
+ABI 5 的 1.0.4 已在 P4C5 和立创 S3 运行。立创 S3 已通过商城 0.3.11 在线下载安装。
+
+早期版本完成 AOT 构建和 SDK 包校验，包大小 50,912 字节；已在微雪 waveshare35b、ABI 4.1.0 固件安装并启动，状态 RUNNING (err=0)。初始化确认实际画布 480×320，设备 reported_max=2。部署记录见 artifacts/deploy.log。真实双指交叉、连续移动、独立抬起效果待用户操作确认。
 
 部署时固件多次报告 repeated invalid AXS15231B touch frames (-22)，发生在 APP 启动之前。如果存在不响应或漏点，请同时排查触摸驱动/屏模组；本 APP 只显示固件交付的事件。
 
