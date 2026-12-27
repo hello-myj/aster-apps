@@ -1,43 +1,112 @@
-# 黄金矿工 · 多人版
+# 黄金矿工 · 多人版 0.2.3
 
-应用 ID 为 `aster.goldminer.party`。本工程从同级 `GoldMiner` 的 C 移植版复制代码，主菜单新增 **Multiplayer**，同时保留单人闯关和高分榜。构建从原工程读取素材。多人模式沿用旧版矿工、钩子、道具、音效和三个原有关卡布局 `L1_1`、`L2_1`、`L3_1`。
+一台机可以对战电脑，也可以两人分坐左右。多台设备能在同一局域网里开 2–4 人派对。游戏沿用本仓库 [GoldMiner](../GoldMiner) 的矿工、钩子、矿区、商人、音效和经典单人流程，派对规则在本工程独立实现。应用 ID 是 `aster.goldminer.party`，目标为 Aster ABI 4.7。
 
-## 局域网开局
+## 在 Windows 上玩
 
-1. 电脑安装 Node.js 22 或更高版本，进入本目录，首次运行 `npm --prefix server ci` 安装依赖。仓库已附带三轮比赛的 [布局数据](server/layouts.json)，用商城版客户端联机无需在电脑上安装 Aster SDK。
-2. 执行 `node server/index.cjs`。服务默认监听 TCP `17881`，终端会打印可填写的 IPv4 地址。
-3. 设备与电脑连接同一局域网，在游戏主菜单点 **Multiplayer**。在 **Server** 一栏填电脑的局域网 IPv4 地址。同一台电脑上的两个模拟器可直接使用默认值 `127.0.0.1`。
-4. 一名玩家点 **Create Room**，其他玩家点 **Join Room** 并输入四位房间码。两至四人到齐后，房主点 **Start Match**。
+使用 Aster 模拟器 1.2.0 或兼容 ABI 4.7 的新版。已安装 SDK 4.7.0 时，可先运行 `aster sim --help` 安装配套的模拟器组件。如果使用便携版，将 `ASTER_SIM_HOME` 指向含 `aster-sim.exe` 的文件夹。
 
-点矿区放钩，每轮 35 秒，共三轮。矿石被收到地面后计分，同一块矿石只能由一个玩家抓取。房主离开后由在线玩家接任。对局中低于两人会返回大厅。服务使用局域网 WebSocket，可通过 `MINEPARTY_HOST` 和 `MINEPARTY_PORT` 调整监听地址和端口。
+**试玩包**解压后双击 [Play.cmd](Play.cmd)。从源码目录启动时先按下文构建两个目标，并用 `npm --prefix server ci` 安装房间服务依赖。
 
-0.1.1 将矿工和钩绳移回原版顶部平台。联机时把所有客户端与房间服务一起更新到本版。
+| 菜单 | 用途 |
+| --- | --- |
+| 1 | 打开鱼鹰光电 P4C5 模拟器，直接进入游戏 |
+| 2 | 启动本机房间服务，同时打开 P4C5 和立创 S3 两个模拟器 |
+| 3 | 打开立创 S3 模拟器，横屏运行 |
+| 4 | 为同一局域网内的真机或电脑开启房间服务 |
 
-## 构建和模拟器
+**双开**时两端点「局域网联机」，地址都用 `127.0.0.1`。一端创建房间，另一端输入四位房间号。客人点「我准备好啦」，房主点「开始比赛」。两台模拟器关闭后，本机服务退出。双开模式只监听本机，虚拟卡分别保存在 `%LOCALAPPDATA%\Aster\GoldMinerParty\P1` 和 `P2`。
 
-下面的命令均从本目录执行。需要 Python 3.11+、Pillow、FFmpeg 和同级的 Aster SDK。可用 `ASTER_SDK` 指向 SDK 源码，`ASTER_WASI_SDK` 与 `ASTER_WAMRC` 可指定对应平台的工具链。
+## 控制
+
+- **瞄准**　等抓钩转到想要的方向，按下矿区即可放钩。伸出途中再点可以空钩折返。
+- **截矿**　勾住货物后立即回拉。看到对手货物上的红角标，注意自己的钩爪。钩爪变红时点矿区，爪尖进入货物的拦截范围就能截走。只碰绳子不算，对手加速、爆破或另一人抢先都可能改变结果。
+- **保护与计分**　截获后接手原货物、福袋内容和悬赏，直接回拉并有 0.32 秒保护。原持有者空钩返回。井口附近、同队和合作模式均不能抢。仅最终送达者计分。
+- **发力**　钩到货物后，白线进黄色区时再点一次，收绳加快，货物加价 25%。一钩只有一次发力机会。
+- **爆破**　勾到重物后点外侧的红色炸药，丢掉负重。爆炸范围内的矿物按基础价值的一半回收，能连锁引爆 TNT。每轮默认一支。
+- **连击**　六秒内连续收到有价值的货物，每级加 10%，最多五连击。最后八秒加快收绳。铃响前已勾住的货物会收完再结算。
+- **同屏**　P1 点左半边，P2 点右半边。矿石可以跨区抢。多点触屏支持同时按下，鼠标可轮流点两边。支持派发按键的主机上，P1 用 A 和 Q，P2 用 L 和 O，分别操作抓钩和炸药。单人也可用空格和上方向键。
+- **菜单**　点计时器可切换音乐、音效，继续或退出。本地局会暂停，联机局继续计时。
+
+## 规则与装备
+
+房主点赛制、轮数、时长、电脑难度切换设置。场次有 1、3、5 轮，每轮有 25、35、55 秒。电脑分休闲、普通、高手三档。点空位添加电脑，再点可移除。房间满员但有电脑时，真人加入会替换电脑。点自己的矿工可以选择首轮装备。
+
+| 赛制 | 目标 |
+| --- | --- |
+| 夺金赛 | 累计收入最高者夺冠，同分共享名次 |
+| 合力运金 | 目标随人数、轮次和时长变化，超过半数轮达标就全队获胜 |
+| 双队对抗 | 两人一队，共四席，按青色和红色合计收入，房主可以切换队友 |
+| 悬赏争夺 | 皇冠标记每七秒转移，抢到并收回标记矿物额外获得 500。收入最高者胜 |
+
+矿区从 30 张图中按难度分段抽取，可左右镜像，一场中不重复。四人局会补充矿物。带钻地鼠会移动，福袋里有不同价值和重量的货物。
+
+每轮之间有 11 秒装备铺。任选一件，免费使用一轮。同屏模式分上下两行选择。没有选择时默认大力水。
+
+| 装备 | 效果 |
+| --- | --- |
+| 大力水 | 收绳速度提高 55% |
+| 石头书 | 石头按六倍计价，也能延续连击 |
+| 宝石蜡 | 钻石多赚 400，福袋至少值 500 |
+| 爆破包 | 每轮共三支炸药 |
+
+「战绩」记录本机玩家的完赛数、胜场、收获件数、最高连击和最高总分。同屏只记录一号矿工。派对进度和偏好交替写入 `/data/party0.bin`、`/data/party1.bin`，经典单人高分仍用 `/data/savedata.bin`。
+
+## 局域网联机
+
+使用 Windows 菜单 4，或安装 Node.js 22+ 并从本目录运行以下命令。
 
 ```sh
-python tools/build.py --target xtensa
+npm --prefix server ci
+node server/index.cjs
+```
+
+所有设备连同一个网络，游戏内填写电脑显示的局域网 IPv4 地址。默认 TCP 端口为 17881，其他端口可写成 `192.168.1.10:18000`。服务支持环境变量 `MINEPARTY_HOST` 和 `MINEPARTY_PORT`。只在可信局域网内使用，四位房间号用于找房。
+
+本版使用协议 v5，客户端和房间服务需一起升级。修改规则后，其他玩家需要重新准备。比赛中断线时电脑接手，原客户端会自动尝试恢复，服务保留座位凭据 25 秒。房主掉线会由其他在线玩家接任。结算后房主可选择返回准备厅或立即再赛。
+
+## 开发与安装
+
+需要 Python 3.11+、Pillow、Aster SDK 4.7 源码、WASI SDK 与对应的 Aster wamrc。原始美术和关卡读取同级 `GoldMiner/vendor`，中文字库读取 `PAL/port/font-sources`。Windows 优先使用 PATH 中的 FFmpeg 或配套模拟器内的 FFmpeg。两首 [Suno 配乐](assets/music/README.md) 已转码，构建无需访问音乐服务。
+
+设置 `ASTER_SDK`、`ASTER_WASI_SDK` 和每个目标对应的 `ASTER_WAMRC`，然后从项目目录运行。已有原版对应架构的资源时，构建命令可以追加 `--reuse-assets`。
+
+```powershell
+$env:ASTER_WAMRC = $env:ASTER_WAMRC_RISCV
 python tools/build.py --target riscv
+$env:ASTER_WAMRC = $env:ASTER_WAMRC_XTENSA
+python tools/build.py --target xtensa
 ```
 
-已有同一版本的单人资源时，可在对应命令加 `--reuse-assets`，直接使用旧工程已生成的游戏资源、字体和音频。各设备安装目录是 `dist/xtensa` 与 `dist/riscv`。安装时将 `aster.goldminer.party.ast` 和同目录下的 `resources` 一起使用。固件需支持 ABI 4.1 及显示、触摸、文件系统、音频和 WebSocket。
+| 目标 | 安装目录 | 画面 |
+| --- | --- | --- |
+| 鱼鹰光电 P4C5 | `dist/riscv` | 480×480，中央矿区保持 4∶3，上下为局况和操作区 |
+| 立创 ESP32-S3 | `dist/xtensa` | 320×240 横屏，原生像素显示 |
 
-在构建命令加 `--no-aot` 后，另生成自带资源的模拟器包。安装同级 `aster-sim` 的依赖后，分别在两个终端执行下列命令。
+安装时使用同一目标目录内的 `aster.goldminer.party.ast` 和完整 `resources`。程序包含设备 AOT 和桌面模拟器可执行的 WASM。模拟器运行 WASM 路径。附加 `--no-aot` 构建的单文件模拟器包在 `build/sim/standalone/<target>`，不可用于商城发布。
+
+离线对局与服务端共用 [src/party.c](src/party.c)。Node.js 为每房间载入一个独立的 [server/party.wasm](server/party.wasm)，每房间 64 KiB，无系统导入。修改核心、导出或关卡后运行 `python tools/build_server.py`。随源码附带模块，玩家开房无需安装编译器。
+
+## 测试
 
 ```sh
-node ../../aster-sim/src/cli.js build/sim/standalone/xtensa/aster.goldminer.party.ast --resolution 320x240 --network
-node ../../aster-sim/src/cli.js build/sim/standalone/riscv/aster.goldminer.party.ast --resolution 480x480 --network
-```
-
-## 验证
-
-```sh
-node --test tests/server.test.cjs
+python tools/build_server.py --check
+node --test tests/server.test.cjs tests/clock.test.cjs
+python tools/build.py --target riscv --no-aot
+python tools/build.py --target xtensa --no-aot
+node tests/sim-local.cjs
 node tests/sim-flow.cjs
 ```
 
-服务测试覆盖满员、房主权限、竞争抓取、断线、三轮比赛和再赛。模拟器测试使用真实 WebSocket，让 320×240 和 480×480 两端创建和加入同一个房间，验证单人入口、两端放钩得分、三轮结算及返回大厅。截图输出到 `artifacts/sim`。
+用 `ASTER_SIM_ROOT` 指向 Aster 模拟器 1.2.0 源码根目录或 Windows 便携版的 `_internal`。需有该模拟器的 Node 依赖。设置 `PARTY_TEST_NATIVE=1` 让测试读取 `dist` 的双载荷包和独立资源。联机测试会启动四个独立 Aster 主机进程，以本机随机端口验证真实 WebSocket。截图写到 `artifacts/sim`。
 
-代码与素材来源及许可证沿用 [GoldMiner 的声明](../GoldMiner/README.md#来源与许可) 和 [仓库许可证](../LICENSE)。
+生成关卡头文件后可在带 C 编译器的环境运行物理、计分和全图检查。
+
+```sh
+cc -std=c11 -O2 -Wall -Wextra -Werror -Iport -Isrc tests/physics.c -lm -o build/physics
+./build/physics
+```
+
+## 素材与许可
+
+经典游戏来源见 [GoldMiner 的许可与上游说明](../GoldMiner/README.md#来源与许可)。移植代码使用 [GPL-3.0-or-later](../LICENSE)。中文字体的 [Fusion Pixel 许可](assets/fonts/OFL.txt) 和 [Aster 18px 字体声明](assets/fonts/ASTER-UI-NOTICE.txt) 随对应资源分发。代码许可不覆盖音乐和原始美术。

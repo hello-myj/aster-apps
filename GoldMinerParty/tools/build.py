@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 import sys
+import party_font
 
 P = Path(__file__).resolve().parents[1]
 p = argparse.ArgumentParser(description=__doc__)
@@ -25,6 +26,9 @@ if a.reuse_assets:
     prepare.prepare_libc()
     prepare.prepare_levels()
     shutil.copytree(original / 'dist' / a.target / 'resources/assets', generated, dirs_exist_ok=True)
+    for name in ('goal.mp3', 'made_goal.mp3'):
+        song = generated / 'audio' / name
+        song.write_bytes(prepare.whole_frames(song.read_bytes()))
     shutil.copyfile(original / 'port/audio_meta.h', P / 'port/audio_meta.h')
     shutil.copyfile(original / 'assets/icon.bin', generated / 'icon.bin')
 else:
@@ -36,6 +40,10 @@ configured = P / 'build/configured' / a.target
 configured.mkdir(parents=True, exist_ok=True)
 shutil.copytree(P / 'port', configured / 'port', dirs_exist_ok=True)
 shutil.copytree(P / 'src', configured / 'src', dirs_exist_ok=True)
+party_font.generate(native=a.target == 'riscv', output=configured / 'src/party_font.h')
+for filename in ['party_room.mp3', 'party_shift.mp3']:
+    music = P / 'assets/music' / filename
+    shutil.copyfile(music, generated / 'audio' / music.name)
 (configured / 'assets').mkdir(exist_ok=True)
 shutil.copyfile(generated / 'icon.bin', configured / 'assets/icon.bin')
 manifest = (P / 'app.toml').read_text(encoding='utf-8-sig')
@@ -66,6 +74,10 @@ resources = P / 'dist' / a.target / 'resources/assets'
 resources.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(generated / 'game.gma', resources / 'game.gma')
 shutil.copytree(generated / 'audio', resources / 'audio', dirs_exist_ok=True)
+(resources / 'fonts').mkdir(exist_ok=True)
+shutil.copyfile(P / 'assets/fonts/OFL.txt', resources / 'fonts/OFL.txt')
+if a.target == 'riscv':
+    shutil.copyfile(P / 'assets/fonts/ASTER-UI-NOTICE.txt', resources / 'fonts/ASTER-UI-NOTICE.txt')
 print('Resource scale:', scale, 'Resources:', resources)
 if a.no_aot:
     standalone = workspace / 'standalone' / a.target / 'aster.goldminer.party.ast'

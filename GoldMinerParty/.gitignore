@@ -1,2 +1,4 @@
 /port/audio_meta.h
 /port/levels.h
+# Standalone Node distribution, generated reproducibly by tools/build_server.py.
+!/server/party.wasm

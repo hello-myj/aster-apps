@@ -1,13 +1,23 @@
 """Prepare pinned sources and original assets for the Aster port."""
 
 from pathlib import Path
-import argparse, ast, hashlib, io, json, os, re, shutil, struct, subprocess, sys, tarfile, urllib.request, wave
+import argparse, ast, hashlib, os, re, shutil, struct, subprocess, sys, tarfile, urllib.request, wave
 from PIL import Image, ImageFont
 
 P = Path(__file__).resolve().parents[1]
 SDK = Path(os.environ.get('ASTER_SDK', P.parents[1] / 'aster-sdk'))
 ORIGINAL = P.parent / 'GoldMiner'
 UP = ORIGINAL / 'vendor/upstream'
+
+
+def whole_frames(data):
+    """Drop only the seven non-audio bytes after these legacy CBR samples."""
+    # The supplied clips use fixed 104-byte MPEG 2.5 L3 mono frames.
+    # Newer FFmpeg treats the trailing seven bytes as an invalid packet.
+    if (len(data) > 104 and len(data) % 104 == 7 and data[-7] == 0xff and
+            all(data[i:i + 4] == b'\xff\xe3\x20\xc0' for i in range(0, len(data) - 7, 104))):
+        return data[:-7]
+    return data
 
 
 def prepare_levels():
@@ -69,7 +79,7 @@ def prepare_levels():
                 )
             )
         out.append('};')
-    out.append('static const Level levels[] = {')
+    out.append('const Level levels[] = {')
     for i, (name, level) in enumerate(levels.items()):
         out.append(
             '{"%s",%d,sizeof(level_%d)/sizeof(Seed),level_%d},'
@@ -77,27 +87,6 @@ def prepare_levels():
         )
     out.append('};')
     (P / 'port/levels.h').write_text('\n'.join(out) + '\n', encoding='utf-8')
-    sprites = [
-        'gold_mini', 'gold_normal', 'gold_normal_plus', 'gold_big',
-        'rock_mini', 'rock_normal', 'rock_big', 'diamond', 'question_bag',
-        'mole_sheet', 'mole_with_diamond_sheet', 'skull', 'bone', 'tnt',
-    ]
-    sizes = []
-    for i, sprite in enumerate(sprites):
-        with Image.open(UP / 'images' / (sprite + '.png')) as image:
-            sizes.append([18, 13] if i in (9, 10) else list(image.size))
-    layouts = []
-    for name in ('L1_1', 'L2_1', 'L3_1'):
-        level = levels[name]
-        layouts.append({
-            'bg': ord(level['type'][-1]) - ord('A'),
-            'seeds': [[types.index(e['type']), e['pos']['x'], e['pos']['y'],
-                       -1 if e.get('dir') == 'Left' else 1] for e in level['entities']],
-        })
-    (P / 'server/layouts.json').write_text(
-        json.dumps({'sizes': sizes, 'layouts': layouts}, separators=(',', ':')) + '\n',
-        encoding='utf-8',
-    )
     print('Converted', len(levels), 'original level layouts; no Lua runtime')
 
 
@@ -200,7 +189,8 @@ def prepare_assets(scale=1.0, output=None):
                     black.alpha_composite(tile)
                     tile = black
                 raw = bytearray()
-                for r, g, b, a in tile.getdata():
+                pixels = tile.get_flattened_data() if hasattr(tile, 'get_flattened_data') else tile.getdata()
+                for r, g, b, a in pixels:
                     c = ((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3)
                     raw.extend(struct.pack('<H', c))
                     if not opaque:
@@ -249,15 +239,28 @@ def prepare_assets(scale=1.0, output=None):
     # Keep each sample's complete duration; all original effects fit the
     # public 64 KiB PCM budget after conversion to 22.05 kHz mono PCM16.
     ffmpeg = shutil.which('ffmpeg')
+    if not ffmpeg and os.name == 'nt':
+        sim = os.environ.get('ASTER_SIM_HOME')
+        root = Path(sim) if sim else Path(os.environ.get('LOCALAPPDATA', '')) / (
+            'Aster/components/simulator-11e899d8a5f1b521/aster-sim')
+        bundled = root / '_internal/.tools/desktop/ffmpeg.exe'
+        if bundled.is_file():
+            ffmpeg = str(bundled)
     durations = {}
     for f in sorted((UP / 'audios').iterdir()):
         if f.suffix not in ('.wav', '.mp3'):
             continue
+        if f.suffix == '.mp3':
+            cleaned = P / 'build/audio-inputs' / f.name
+            cleaned.parent.mkdir(parents=True, exist_ok=True)
+            cleaned.write_bytes(whole_frames(f.read_bytes()))
+            f = cleaned
         target = assets / 'audio' / f.with_suffix('.wav').name
         target.parent.mkdir(exist_ok=True)
         if ffmpeg:
             cmd = [
                 ffmpeg,
+                '-xerror',
                 '-v',
                 'error',
                 '-y',
@@ -283,6 +286,7 @@ def prepare_assets(scale=1.0, output=None):
                 'Ubuntu-22.04',
                 '--exec',
                 'ffmpeg',
+                '-xerror',
                 '-v',
                 'error',
                 '-y',
