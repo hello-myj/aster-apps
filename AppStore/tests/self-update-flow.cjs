@@ -5,9 +5,10 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
-const { Host } = require('../../../aster-sim/src/host');
-const { loadPackage } = require('../../../aster-sim/src/package');
-const { MemoryFS } = require('../../../aster-sim/src/memory-fs');
+const sim = path.resolve(process.env.ASTER_SIM_ROOT || path.join(__dirname, '../../../aster-sim'));
+const { Host } = require(path.join(sim, 'src/host'));
+const { loadPackage } = require(path.join(sim, 'src/package'));
+const { MemoryFS } = require(path.join(sim, 'src/memory-fs'));
 const file = path.resolve(process.argv[2] || 'AppStore/build/sim/riscv/dist/riscv/aster.store.ast');
 const pkg = loadPackage(file);
 // Optional previous package: exercise its actual WASM against the new,
@@ -15,7 +16,8 @@ const pkg = loadPackage(file);
 const previous = process.argv[3] ? loadPackage(path.resolve(process.argv[3])) : null;
 const target = previous ? pkg.manifest.target_id : 'wasm';
 let board = 'aster.simulator';
-const channel = 'https://aster-releases.obs.cn-south-1.myhuaweicloud.com/aster-source.json';
+const channel = 'https://aster-releases.obs.cn-south-1.myhuaweicloud.com/aster-source-v5.json';
+const previousChannel = channel.replace('-v5.json', '.json');
 const release = 'https://store-tests.invalid/r1';
 const key = 'e'.repeat(64);
 const digest = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
@@ -38,7 +40,12 @@ const server = http.createServer((req, res) => {
   const send = doc => res.end(JSON.stringify(doc));
   const route = req.url;
   if (route.startsWith('/v1/catalog')) {
-    send({ schema: 1, board: 'aster.simulator', target: 'wasm', total: 0, next: -1, items: [] });
+    // The empty catalog has no page indicator. Use one ordinary entry so
+    // the page-ready signal below represents a complete catalog response.
+    send({ schema: 1, board, target, total: 1, next: -1, items: [
+      { id: 'test.app', name: 'Fixture', version: '1.0.0', release: key,
+        bytes: 1024, file_count: 1, permissions: [] }
+    ] });
   } else if (route === '/channel') {
     send({schema: 1, kind: 'aster-static-source', base_url: release});
   } else if (route === `/r1/setup-${board}-${target}.json`) {
@@ -83,8 +90,10 @@ async function until(h, ready) {
     modes.splice(0, modes.length, ...(target === 'xtensa' ? ['portrait'] : ['upgrade', 'hifi']));
   }
   for (mode of modes) {
-    width = mode === 'portrait' ? 240 : mode === 'hifi' ? 460 : 480;
-    height = mode === 'portrait' ? 320 : width;
+    // The Xtensa package has a 384 KiB heap sized for a 320 x 240 panel.
+    const compact = pkg.manifest.target_id === 'xtensa';
+    width = mode === 'portrait' ? 240 : mode === 'hifi' ? 460 : compact ? 320 : 480;
+    height = mode === 'portrait' ? 320 : compact ? 240 : width;
     if (previous) board = mode === 'portrait' ? 'aster.esp32s3.lckfb'
       : mode === 'hifi' ? 'fakepod-s31' : 'osptek-p4-st7102';
     ranges = [];
@@ -104,8 +113,11 @@ async function until(h, ready) {
     const original = h.http.text.bind(h.http);
     h.http.text = (...args) => {
       const value = original(...args);
-      if (value === channel) return base + '/channel';
+      // A previous guest may still have the original endpoint compiled in.
+      if (value === channel || (previous && value === previousChannel)) return base + '/channel';
       if (value.startsWith(release + '/')) return base + '/r1' + value.slice(release.length);
+      if (/^https?:\/\//.test(value) && !value.startsWith(base + '/'))
+        assert.fail('Unexpected non-fixture Store URL');
       return value;
     };
     h.storageFs.writeFileSync(path.join(h.root, 'kv', Buffer.from('store.url').toString('hex')), Buffer.from(base));

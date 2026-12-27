@@ -2436,8 +2436,15 @@ ASTER_APP_EXPORT int aster_app_init(void)
     char saved[192];
     r = aster_kv_get("store.url", 9, saved, sizeof(saved) - 1);
     if (r > 0 && r < (int)sizeof(saved)) {
+        /* Earlier settings stored the official URL with or without its NUL.
+         * Match the entire value, never a custom host, path or suffix. */
+        static const char old_source[] =
+            "https://aster-releases.obs.cn-south-1.myhuaweicloud.com/aster-source.json";
         saved[r] = 0;
-        if (valid_server(saved))
+        if (((size_t)r == sizeof(old_source) - 1 || (size_t)r == sizeof(old_source)) &&
+            !memcmp(saved, old_source, sizeof(old_source)))
+            copystr(server, STORE_UPDATE_URL);
+        else if (valid_server(saved))
             copystr(server, saved);
     }
     aster_logf(ASTER_LOG_INFO, "STORE source=%s", server);

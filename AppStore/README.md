@@ -6,6 +6,12 @@
 
 本分支使用 SDK 5.0.0。自更新时，商城会检查安装清单与包内的最低 ABI，并确认包的目标 ABI 和设备主版本一致。跨 ABI 主版本迁移需要先安装匹配的新商城包。
 
+## 0.3.11 独立的 ABI 5 发布源
+
+应用目录和商城自更新默认读取 `https://aster-releases.obs.cn-south-1.myhuaweicloud.com/aster-source-v5.json`。启动时，如果 `store.url` 完整保存了同一官方域名根目录下的旧 `/aster-source.json` 地址，商城会改用新地址，两种存储格式（有、无结尾空字符）都支持。此操作不重写保存的设置。自定义地址继续生效。
+
+`--server-url` 只覆盖应用目录的构建默认值。商城自更新始终读取官方 ABI 5 源。
+
 ## 0.3.9 静态商城兼容性
 
 当静态源声明的视图全部属于其他 ABI 主版本，且基础目录只有一页、每个条目均通过其他校验并属于其他主版本时，商城显示“当前源暂无兼容应用，可在设置中换源”。此时可以打开“设置”切换下载源，或在发布方更新目录后点击“刷新”。商城不会请求这些条目的图标、下载清单和安装包。
@@ -72,7 +78,7 @@ python AppStore/tools/build.py --target riscv --server-url http://192.168.110.15
 python ../aster-sdk/tools/deploy.py AppStore/dist/riscv/aster.store.ast --target riscv --port COM11 --run
 ```
 
-鱼鹰 P4C5 和 FAKE POD NANO PRO 用 `riscv`，立创实战派用 `xtensa`。公共源使用 `--server-url https://aster-releases.obs.cn-south-1.myhuaweicloud.com/aster-source.json`，本地调试可换为电脑的局域网地址。0.1.1 同时适配 480×480 和 lckfb 的 320×240 横屏，后者使用紧凑列表、详情、进度及地址键盘。构建脚本给 Xtensa 配置 384 KiB 客户堆，P4 使用 768 KiB。服务端的板白名单仍须逐板确认，不能把 P4 应用直接提供给 S3。lckfb 的运行时板 ID 是 `aster.esp32s3.lckfb`。
+鱼鹰 P4C5 和 FAKE POD NANO PRO 用 `riscv`，立创实战派用 `xtensa`。使用官方源时省略 `--server-url`，本地调试可换为电脑的局域网地址。0.1.1 同时适配 480×480 和 lckfb 的 320×240 横屏，后者使用紧凑列表、详情、进度及地址键盘。构建脚本给 Xtensa 配置 384 KiB 客户堆，P4 使用 768 KiB。服务端的板白名单仍须逐板确认，不能把 P4 应用直接提供给 S3。lckfb 的运行时板 ID 是 `aster.esp32s3.lckfb`。
 
 ```sh
 python AppStore/tools/build.py --target xtensa --server-url http://192.168.110.154:9080

@@ -6,8 +6,11 @@ const ast = fs.readFileSync(process.argv[2] || 'AppStore/dist/riscv/aster.store.
 assert.equal(ast.toString('ascii', 0, 4), 'ASTP');
 const offset = ast.readUInt32LE(20), length = ast.readUInt32LE(24);
 const guest = new WebAssembly.Module(ast.subarray(offset, offset + length));
+const official = 'https://aster-releases.obs.cn-south-1.myhuaweicloud.com/aster-source-v5.json';
+const oldSource = official.replace('-v5.json', '.json');
+const defaultSource = process.argv[3] || official; // Optional --server-url build.
 
-function start(abi, expected) {
+function start(abi, expected, saved, source = defaultSource) {
   let memory;
   const logs = [];
   const word = (address, value) => memory.writeUInt32LE(value, address);
@@ -36,9 +39,15 @@ function start(abi, expected) {
         default: assert.fail('Unexpected system route ' + route.toString(16));
       }
     },
-    aster_storage_call(route) {
+    aster_storage_call(route, key, length, dest, capacity) {
       assert.equal(expected, 0);
       assert([0x08010d, 0x08010e].includes(route)); // kv_get, kv_delete
+      if (route === 0x08010d && saved && memory.toString('utf8', key, key + length) === 'store.url') {
+        const bytes = Buffer.from(saved);
+        assert(bytes.length <= capacity);
+        bytes.copy(memory, dest);
+        return bytes.length;
+      }
       return -6; // ASTER_ENOENT, no saved settings
     },
     aster_gfx_call(route, a, b, c) {
@@ -66,10 +75,17 @@ function start(abi, expected) {
   assert.equal(app.aster_app_init(), expected);
   const ready = 'STORE ready board=osptek-p4-st7102 target=riscv abi=' + abi;
   assert.equal(logs.some(line => line.includes(ready)), expected === 0);
+  if (!expected) assert(logs.includes('STORE source=' + source), JSON.stringify(logs));
 }
 
 start(0x040700, -13); // ASTER_EABI
 start(0x060000, -13);
 start(0x050000, 0);
 start(0x050100, 0);
+for (const tail of ['', '\0']) {
+  start(0x050000, 0, oldSource + tail, official);
+  for (const address of [official, oldSource + '.bak', oldSource + '/', 'https://store.invalid/aster-source.json'])
+    start(0x050000, 0, address + tail, address);
+}
 console.log('PASS Store WASM initialization on ABI 5.x and rejection of other major versions');
+console.log('PASS Store source: default, exact migration with/without NUL, custom hosts and suffixes');
