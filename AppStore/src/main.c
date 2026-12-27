@@ -49,6 +49,10 @@ static uint32_t cursor_pressed_ms, cursor_repeat_ms;
 static char body[16384], status_line[128], stage[64], cleanup[64], local_file[160];
 static uint8_t buffer[8192];
 static unsigned buffered;
+static uint32_t reused_bytes;
+static aster_handle_t cached_input;
+enum { NO_ACTION, SUBMIT, RETRY_INSTALL };
+static int after_cleanup;
 static json_doc doc;
 static int request, closing, active, wanted, view, dirty = 1, header_checked, icon_at;
 static uint32_t body_len, chunk_start, chunk_end, chunk_received, file_received, total_received,
@@ -265,12 +269,29 @@ static int relpath(const char *s)
     if (!s[0] || s[0] == '/' || strlen(s) > 95)
         return 0;
     const char *part = s;
+    unsigned depth = 0;
     for (const char *p = s;; p++) {
-        if (*p == '\\' || *p == ':' || (*p && (unsigned char)*p < 32))
+        if (*p && ((unsigned char)*p < 32 || strchr("\\:\"*?<>|", *p)))
             return 0;
+        /* A literal tilde is valid. Reject generated short-name spellings
+         * such as MUSIC~1.BIN before they can alias a staged long name. */
+        if (*p == '~' && p[1] >= '0' && p[1] <= '9') {
+            const char *end = p + 1;
+            while (*end >= '0' && *end <= '9')
+                ++end;
+            if (end - part <= 8) {
+                if (*end == '.') {
+                    const char *ext = ++end;
+                    while (*end && *end != '/' && *end != '.' && end - ext < 3)
+                        ++end;
+                }
+                if (!*end || *end == '/')
+                    return 0;
+            }
+        }
         if (*p == '/' || !*p) {
             size_t n = p - part;
-            if (!n || (n == 1 && part[0] == '.') || (n == 2 && part[0] == '.' && part[1] == '.'))
+            if (!n || p[-1] == '.' || p[-1] == ' ' || (*p && ++depth > 16))
                 return 0;
             part = p + 1;
         }
@@ -288,6 +309,10 @@ static void message(const char *s, int error)
 
 static void stop_network(void)
 {
+    if (cached_input) {
+        aster_fs_close(cached_input);
+        cached_input = 0;
+    }
     wanted = NONE;
     active = NONE;
     buffered = 0;
@@ -320,6 +345,7 @@ static void fail(const char *s, int error)
         return;
     }
     stop_network();
+    after_cleanup = NO_ACTION;
     view = RESULT;
     message(s, error);
     if (stage[0]) {
@@ -342,18 +368,42 @@ static int mkdirs(char *path)
     return 0;
 }
 
+/* aster_snprintf reports bytes written, so never use its return value to
+ * detect a truncated file name. Check the complete path before copying. */
+static int stage_path(char *out, size_t cap, const char *base, const char *separator, const char *name)
+{
+    size_t a = strlen(base), b = strlen(separator), c = strlen(name);
+    if (a + b + c + 1 > cap)
+        return ASTER_EINVAL;
+    memcpy(out, base, a);
+    memcpy(out + a, separator, b);
+    memcpy(out + a + b, name, c + 1);
+    return (int)(a + b + c);
+}
+
+static int missing_directory(const char *path, unsigned depth)
+{
+    /* A child just appeared in its parent. ENOENT there cannot count as
+     * progress. Stop and let a refresh re-enumerate from the root. */
+    if (depth)
+        return ASTER_EIO;
+    aster_stat_t st = {.size = sizeof(st), .version = 1};
+    int r = aster_fs_stat(path, strlen(path), &st, sizeof(st));
+    return r == ASTER_ENOENT ? 0 : r ? r : ASTER_EIO;
+}
+
 /* One deletion per frame; close the parent before recursion (four FD limit). */
 static int erase_one(const char *path, unsigned depth)
 {
-    if (depth > 16)
+    if (depth > 17) /* assets/ plus at most 16 bundle subdirectories */
         return ASTER_EINVAL;
     aster_handle_t dir;
     int r = aster_fs_opendir(path, strlen(path), &dir);
     if (r == ASTER_ENOENT)
-        return 0;
+        return missing_directory(path, depth);
     if (r)
         return r;
-    char name[128];
+    char name[128] = {0};
     uint32_t is_dir = 0;
     r = aster_fs_dir_next(dir, name, sizeof(name), &is_dir);
     int close = aster_fs_closedir(dir);
@@ -361,16 +411,19 @@ static int erase_one(const char *path, unsigned depth)
         return r < 0 ? r : close;
     if (!r) {
         r = aster_fs_unlink(path, strlen(path));
-        return r && r != ASTER_ENOENT ? r : 0;
+        return r == ASTER_ENOENT ? missing_directory(path, depth) : r;
     }
-    if (!relpath(name) || strchr(name, '/'))
+    if ((unsigned)r >= sizeof(name) || name[r] || strlen(name) != (unsigned)r ||
+        !relpath(name) || strchr(name, '/'))
         return ASTER_EINVAL;
     char child[160];
-    if (aster_snprintf(child, sizeof(child), "%s/%s", path, name) >= (int)sizeof(child))
+    if (stage_path(child, sizeof(child), path, "/", name) < 0)
         return ASTER_EINVAL;
     r = is_dir ? erase_one(child, depth + 1) : aster_fs_unlink(child, strlen(child));
     return r < 0 ? r : 1;
 }
+
+#include "resource_cache.inc"
 
 static void make_query(void)
 {
@@ -381,6 +434,7 @@ static void make_query(void)
 
 static void refresh(void)
 {
+    cache_blocked = 0; /* A user refresh retries a failed staging cleanup. */
     self_install = 0;
     release_icons();
     entry_count = 0;
@@ -753,7 +807,8 @@ static int verify_release(void)
     return verify_metadata(0, &entries[selected]);
 }
 
-static void begin_file(void);
+static void begin_file(int allow_reuse);
+static void submit_install(void);
 
 static int read_manifest(void)
 {
@@ -791,31 +846,42 @@ static int read_manifest(void)
     if (manifest_next < -1)
         return -1;
     file_at = 0;
-    begin_file();
+    begin_file(1);
     return 0;
 }
 
 static void file_done(void)
 {
+    int local = cached_input != 0;
+    int read_error = local ? aster_fs_close(cached_input) : 0;
+    cached_input = 0;
     char hash[65];
     sha_hex(&checksum, hash);
     if (output) {
         int r = aster_fs_close(output);
         output = 0;
         if (r) {
-            fail("关闭下载文件失败", r);
+            staging_error("关闭下载文件失败", r);
             return;
         }
     }
-    if (!equals(hash, files[file_at].sha)) {
+    if (read_error || !equals(hash, files[file_at].sha)) {
+        if (local) {
+            begin_file(0); /* Truncate the untrusted copy and use HTTP. */
+            return;
+        }
         fail("文件校验失败，请重试", ASTER_ECORRUPT);
         return;
+    }
+    if (local) {
+        reused_bytes += file_received;
+        total_received += file_received;
     }
     completed_files++;
     file_at++;
     dirty = 1;
     if (file_at < file_count) {
-        begin_file();
+        begin_file(1);
         return;
     }
     if (manifest_next >= 0) {
@@ -827,9 +893,28 @@ static void file_done(void)
         fail("资源清单不完整", ASTER_ECORRUPT);
         return;
     }
+    if (!self_install && total_files > 1 && retained.state == 'R') {
+        evict_cache();
+        after_cleanup = SUBMIT;
+        return;
+    }
+    submit_install();
+}
+
+static void submit_install(void)
+{
     char package[96], assets[96];
-    aster_snprintf(package, sizeof(package), "%s/%s", stage, package_leaf());
-    aster_snprintf(assets, sizeof(assets), "%s/assets", stage);
+    if (stage_path(package, sizeof(package), stage, "/", package_leaf()) < 0 ||
+        stage_path(assets, sizeof(assets), stage, "/", "assets") < 0) {
+        fail("安装路径过长", ASTER_EINVAL);
+        return;
+    }
+    if (!self_install && total_files > 1) {
+        if (aster_kv_set("store.reuse", 11, &pending, sizeof(pending)))
+            aster_logf(ASTER_LOG_WARN, "STORE cache disabled for this install");
+        aster_logf(ASTER_LOG_INFO, "STORE transfer network=%u reused=%u",
+                   total_received - reused_bytes, reused_bytes);
+    }
     message("正在安装，完成后返回商城", 0);
     view = RESULT;
     draw();
@@ -843,34 +928,45 @@ static void file_done(void)
     }
 }
 
-static void begin_file(void)
+static void begin_file(int allow_reuse)
 {
     artifact *f = &files[file_at];
     file_received = 0;
     sha_init(&checksum);
-    int n = f->package
-                ? aster_snprintf(local_file, sizeof(local_file), "%s/%s", stage, package_leaf())
-                : aster_snprintf(local_file, sizeof(local_file), "%s/assets/%s", stage, f->path);
-    if (n < 0 || n >= (int)sizeof(local_file)) {
+    if (stage_path(local_file, sizeof(local_file), stage, f->package ? "/" : "/assets/",
+                   f->package ? package_leaf() : f->path) < 0) {
         fail("资源路径过长", ASTER_EINVAL);
         return;
     }
+    if (allow_reuse && !f->package) {
+        /* Refuse duplicate manifest destinations (including FAT aliases).
+         * Only a fallback for this same file may truncate a staged copy. */
+        aster_stat_t st = {.size = sizeof(st), .version = 1};
+        int exists = aster_fs_stat(local_file, strlen(local_file), &st, sizeof(st));
+        if (exists != ASTER_ENOENT) {
+            fail("资源路径冲突", exists ? exists : ASTER_EEXIST);
+            return;
+        }
+    }
     int r = mkdirs(local_file);
     if (r) {
-        fail("创建资源目录失败", r);
+        staging_error("创建资源目录失败", r);
         return;
     }
     r = aster_fs_open(local_file, strlen(local_file),
                       ASTER_FS_O_CREAT | ASTER_FS_O_TRUNC | ASTER_FS_O_WRONLY, &output);
     if (r) {
-        fail("无法写入 SD 卡", r);
+        staging_error("无法写入 SD 卡", r);
         return;
     }
     if (!f->bytes) {
         file_done();
         return;
     }
-    wanted = FILE_DATA;
+    if (allow_reuse)
+        try_cached_file(f);
+    if (!cached_input)
+        wanted = FILE_DATA;
 }
 
 static void begin_install(void)
@@ -879,36 +975,29 @@ static void begin_install(void)
     if (self_install ? !update_available : !can_install(&entries[selected]))
         return;
     buffered = 0;
-    if (cleanup[0] || network_busy() || wanted)
+    if (cache_busy() || network_busy() || wanted)
         return;
     view = DOWNLOAD;
-    uint32_t nonce = aster_time_now_ms();
+    const char *root = roots[retained.state == 'R' && retained.slot == 0];
     aster_stat_t st = {.size = sizeof(st), .version = 1};
-    int unique = 0;
-    for (unsigned i = 0; i < 128; i++) {
-        aster_snprintf(stage, sizeof(stage), "/data/s%08x%02x", nonce, i);
-        if (aster_fs_stat(stage, strlen(stage), &st, sizeof(st)) == ASTER_ENOENT) {
-            unique = 1;
-            break;
-        }
-    }
-    if (!unique) {
+    if (aster_fs_stat(root, strlen(root), &st, sizeof(st)) != ASTER_ENOENT) {
         fail("暂存目录不可用", ASTER_EIO);
         return;
     }
+    copystr(stage, root);
     int r = aster_fs_mkdir(stage, strlen(stage));
     if (r) {
-        fail("无法创建暂存目录", r);
+        staging_error("无法创建暂存目录", r);
         return;
     }
     char assets[96];
-    aster_snprintf(assets, sizeof(assets), "%s/assets", stage);
-    r = aster_fs_mkdir(assets, strlen(assets));
+    int n = stage_path(assets, sizeof(assets), stage, "/", "assets");
+    r = n < 0 ? n : aster_fs_mkdir(assets, n);
     if (r || (r = aster_kv_set("store.stage", 11, stage, strlen(stage) + 1))) {
-        fail("无法保存下载状态", r);
+        staging_error("无法保存下载状态", r);
         return;
     }
-    total_received = completed_files = 0;
+    total_received = completed_files = reused_bytes = 0;
     total_files = self_install ? 1 : entries[selected].count;
     store_rate_reset(&download_rate, aster_time_now_ms(), 0);
     manifest_page = 0;
@@ -918,9 +1007,11 @@ static void begin_install(void)
         file_at = 0;
         file_count = 1;
         manifest_next = -1;
-        begin_file();
-    } else
+        begin_file(0);
+    } else {
+        begin_cache_record();
         wanted = MANIFEST;
+    }
 }
 
 static int start_request(void)
@@ -1052,6 +1143,43 @@ static int flush_download(void)
     return 0;
 }
 
+static void copy_cached_file(void)
+{
+    const artifact *f = &files[file_at];
+    uint32_t started = aster_time_now_ms();
+    /* Reuse the network buffer, with no per-resource allocation. Only a
+     * verified whole file advances progress or bypasses its HTTP request. */
+    for (unsigned i = 0; i < 4; ++i) {
+        unsigned n = f->bytes - file_received;
+        if (n > sizeof(buffer))
+            n = sizeof(buffer);
+        int got = aster_fs_read(cached_input, buffer, n);
+        if (got <= 0 || (unsigned)got > n) {
+            aster_fs_close(cached_input);
+            cached_input = 0;
+            aster_fs_close(output);
+            output = 0;
+            begin_file(0);
+            return;
+        }
+        sha_update(&checksum, buffer, (unsigned)got);
+        buffered = (unsigned)got;
+        int r = flush_download();
+        if (r) {
+            staging_error("SD 卡写入失败", r);
+            return;
+        }
+        file_received += (unsigned)got;
+        dirty = 1;
+        if (file_received == f->bytes) {
+            file_done();
+            return;
+        }
+        if (aster_time_now_ms() - started >= 4)
+            return;
+    }
+}
+
 static void network_tick(void)
 {
     if (closing) {
@@ -1059,6 +1187,10 @@ static void network_tick(void)
         if (r == ASTER_EAGAIN)
             return;
         request = closing = 0;
+    }
+    if (cached_input) {
+        copy_cached_file();
+        return;
     }
     if (!request && wanted) {
         int r = start_request();
@@ -1110,7 +1242,7 @@ static void network_tick(void)
             closing = 1;
             if (active == FILE_DATA) {
                 if ((r = flush_download())) {
-                    fail("SD 卡写入失败", r);
+                    staging_error("SD 卡写入失败", r);
                     return;
                 }
                 if (chunk_received != chunk_end - chunk_start + 1) {
@@ -1219,7 +1351,7 @@ static void network_tick(void)
             if (buffered == sizeof(buffer)) {
                 int error = flush_download();
                 if (error) {
-                    fail("SD 卡写入失败或空间不足", error);
+                    staging_error("SD 卡写入失败或空间不足", error);
                     return;
                 }
             }
@@ -1340,7 +1472,7 @@ static void page_indicator(int y, unsigned px)
 
 static void icon_tick(void)
 {
-    if (request || wanted || cleanup[0] || (view != LIST && view != DETAIL))
+    if (request || wanted || cache_busy() || (view != LIST && view != DETAIL))
         return;
     int first = view == DETAIL ? selected : list_offset,
         last = view == DETAIL ? selected + 1 : list_offset + visible();
@@ -1442,7 +1574,7 @@ static void permission_heading(const entry *e, int y, unsigned size)
 
 static int action_ready(const entry *e)
 {
-    return !network_busy() && !cleanup[0] && !equals(e->id, "aster.store") &&
+    return !network_busy() && !cache_busy() && !equals(e->id, "aster.store") &&
            (can_install(e) || e->installed);
 }
 
@@ -1734,6 +1866,14 @@ static void download_progress_text(char output[192], uint32_t progress)
 static void download_speed_text(char output[192])
 {
     char rate[32];
+    if (cached_input || after_cleanup) {
+        store_format_bytes(file_received, rate);
+        if (after_cleanup)
+            copystr(output, "正在清理暂存文件");
+        else
+            aster_snprintf(output, 192, "本地校验 %s", rate);
+        return;
+    }
     store_format_bytes(download_rate.bytes_per_second, rate);
     if (download_rate.bytes_per_second < 1024)
         aster_snprintf(output, 192, "速度 %u.%u KB/s", download_rate.bytes_per_second / 1024,
@@ -1787,7 +1927,7 @@ static void draw_portrait(void)
         button(12, bottom, 64, 36, "返回", 1);
         button(88, bottom, 64, 36, "打开", is_installed(e));
         button(164, bottom, ge.w - 176, 36, install_action(e),
-               can_install(e) && !cleanup[0] && !network_busy());
+               can_install(e) && !cache_busy() && !network_busy());
     } else if (view == DOWNLOAD) {
         fit_label(18, 80, 18, ink, download_name(), ge.w - 36);
         label(18, 118, 14, ink, "下载并校验中");
@@ -1889,7 +2029,7 @@ static void draw_compact(void)
         button(12, bottom, 62, 36, "返回", 1);
         button(80, bottom, 62, 36, "打开", is_installed(e));
         button(148, bottom, ge.w - 160, 36, install_action(e),
-               can_install(e) && !cleanup[0] && !network_busy());
+               can_install(e) && !cache_busy() && !network_busy());
     } else if (view == DOWNLOAD) {
         label(18, 62, 18, ink, download_name());
         label(18, 90, 12, ink, "下载并校验中");
@@ -1961,7 +2101,7 @@ static void draw(void)
         fit_label(14, top + gap * 2, 14, muted, status_line, ge.w - 28);
         button(12, ge.h - 48, 74, 38, "返回", 1);
         button(96, ge.h - 48, ge.w - 108, 38, update_available ? "立即更新" : "重新检查",
-               !wanted && !network_busy() && !cleanup[0]);
+               !wanted && !network_busy() && !cache_busy());
         goto present;
     }
     if (view == SETTINGS) {
@@ -2039,12 +2179,13 @@ static void draw(void)
                                install_status(e));
             else
                 copystr(s, "程序及资源校验完成后安装");
-            label(18, bottom - 34, 12, muted, cleanup[0] ? "正在清理上次下载…" : s);
+            label(18, bottom - 34, 12, muted, cache_blocked ? "清理失败，请刷新重试"
+                                          : cache_busy() ? "正在清理上次下载…" : s);
         }
         button(18, bottom, 70, 40, "返回", 1);
         button(96, bottom, 70, 40, "打开", is_installed(e));
         button(174, bottom, (int)ge.w - 192, 40, install_action(e),
-               can_install(e) && !cleanup[0] && !network_busy());
+               can_install(e) && !cache_busy() && !network_busy());
     } else if (view == DOWNLOAD) {
         label(18, ge.h >= 400 ? 100 : 92, 22, ink, download_name());
         label(18, ge.h >= 400 ? 145 : 128, 16, ink, "下载并校验中");
@@ -2088,7 +2229,7 @@ static void tap(int x, int y)
             if (x >= 12 && x < 86) {
                 stop_network();
                 view = SETTINGS;
-            } else if (x >= 96 && x < (int)ge.w - 12 && !wanted && !network_busy() && !cleanup[0]) {
+            } else if (x >= 96 && x < (int)ge.w - 12 && !wanted && !network_busy() && !cache_busy()) {
                 if (update_available)
                     begin_install();
                 else
@@ -2196,14 +2337,11 @@ ASTER_APP_EXPORT int aster_app_init(void)
             copystr(server, saved);
     }
     aster_logf(ASTER_LOG_INFO, "STORE source=%s", server);
-    r = aster_kv_get("store.stage", 11, cleanup, sizeof(cleanup));
-    if (r <= 0 || r > (int)sizeof(cleanup) || cleanup[r - 1] || strncmp(cleanup, "/data/s", 7) ||
-        strchr(cleanup + 6, '/'))
-        cleanup[0] = 0;
     make_query();
     refresh();
     int32_t installed;
     r = aster_kv_get("store.install.result", 20, &installed, sizeof(installed));
+    cache_restore(r == sizeof(installed) && installed == ASTER_OK);
     if (r == sizeof(installed)) {
         view = RESULT;
         message(installed == 0              ? "应用与资源已安装"
@@ -2257,18 +2395,20 @@ ASTER_APP_EXPORT void aster_app_event(const aster_event_t *event)
         return;
     cursor_repeat();
     network_tick();
-    if (view == DOWNLOAD && store_rate_sample(&download_rate, aster_time_now_ms(), total_received))
+    if (view == DOWNLOAD &&
+        store_rate_sample(&download_rate, aster_time_now_ms(), total_received - reused_bytes))
         dirty = 1;
     icon_tick();
-    if (cleanup[0] && !request && !output) {
-        int r = erase_one(cleanup, 0);
-        if (!r) {
-            cleanup[0] = 0;
-            aster_kv_delete("store.stage", 11);
-            dirty = 1;
-        } else if (r < 0) {
-            message("清理暂存文件失败", r);
-            cleanup[0] = 0;
+    if (!request && !output && !cache_blocked && cache_busy())
+        cache_maintenance();
+    if (!cache_busy() && !request && !output && after_cleanup) {
+        int action = after_cleanup;
+        after_cleanup = NO_ACTION;
+        if (action == RETRY_INSTALL) {
+            view = self_install ? STORE_UPDATE : DETAIL;
+            begin_install();
+        } else {
+            submit_install();
         }
     }
     if (dirty && aster_time_now_ms() - last_draw >= 100)
@@ -2287,6 +2427,10 @@ ASTER_APP_EXPORT void aster_app_resume(void)
 
 ASTER_APP_EXPORT void aster_app_stop(void)
 {
+    trim_close();
+    if (cached_input)
+        aster_fs_close(cached_input);
+    cached_input = 0;
     if (request > 0)
         aster_http_cancel(request);
     release_icons();
