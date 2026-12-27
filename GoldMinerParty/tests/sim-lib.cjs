@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 'use strict';
+const { once } = require('node:events');
+const { fork } = require('node:child_process');
+const { setTimeout: pause } = require('node:timers/promises');
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
@@ -78,4 +81,89 @@ function client(target, { network = false, storage, prefix = target, log } = {})
   tick();
   return { host, logs, audio, pkg, tick, advance, key, touch, tap, shot, phase, clean };
 }
-module.exports = { client };
+// Run each networked player in its own process, with an independent device
+// budget, storage and wall clock. IPC carries UI inputs and observations only.
+function runClient(inspect) {
+  const c = client(process.argv[3], { network: true, prefix: process.argv[4],
+    log: log => process.send({ log }) });
+  const clock = setInterval(c.tick, 30);
+  process.on('disconnect', () => {
+    clearInterval(clock);
+    c.host.stop();
+  });
+  process.on('message', msg => {
+    if (msg.tap) c.tap(...msg.tap);
+    if (msg.shot) c.shot(msg.shot);
+    if (msg.stop) {
+      clearInterval(clock);
+      c.clean();
+      process.disconnect();
+      return;
+    }
+    process.send({ reply: msg.id, state: msg.inspect ? inspect(c.host, msg.inspect) : undefined });
+  });
+  process.send({ ready: true });
+}
+
+async function waitFor(condition, label, timeout = 6000) {
+  const deadline = Date.now() + timeout;
+  while (Date.now() < deadline) {
+    const ok = await condition();
+    if (ok) return ok;
+    await pause(20);
+  }
+  assert.fail('Timed out waiting for ' + label);
+}
+
+async function simulator(target, prefix) {
+  const child = fork(require.main.filename, ['client', target, prefix]);
+  const logs = [], replies = new Map();
+  let ready = false, id = 0;
+  child.on('message', msg => {
+    if (msg.ready) ready = true;
+    if (msg.log) logs.push(msg.log);
+    if (msg.reply) replies.set(msg.reply, msg.state);
+  });
+  try { await waitFor(() => ready, prefix + ' startup'); }
+  catch (e) { child.kill(); throw e; }
+  async function send(data) {
+    const request = ++id;
+    assert.ok(child.connected, prefix + ' is running');
+    child.send({ ...data, id: request });
+    await waitFor(() => replies.has(request), prefix + ' input');
+    const reply = replies.get(request);
+    replies.delete(request);
+    return reply;
+  }
+  return {
+    logs, prefix, tap: (x, y) => send({ tap: [x, y] }), shot: shot => send({ shot }),
+    inspect: (options = true) => send({ inspect: options }),
+    count: text => logs.filter(s => s.includes(text)).length,
+    last: () => logs.findLast(s => s.includes('MineParty host=')) || '',
+    stop: async () => {
+      if (child.exitCode !== null || child.signalCode !== null) {
+        assert.equal(child.exitCode, 0, prefix + ' exited unexpectedly');
+        return;
+      }
+      const exited = once(child, 'exit', { signal: AbortSignal.timeout(5000) });
+      if (child.connected) child.send({ stop: true });
+      try { assert.equal((await exited)[0], 0, prefix + ' clean shutdown'); }
+      finally { if (child.exitCode === null) child.kill(); }
+    }
+  };
+}
+
+const keypad = { 0: [118, 183], '.': [180, 183], ':': [250, 152] };
+for (let i = 1; i <= 9; i++)
+  keypad[i] = [55 + ((i - 1) % 3) * 62, 90 + Math.floor((i - 1) / 3) * 31];
+
+async function join(c, code) {
+  const before = c.count('phase=0 round=0');
+  await c.tap(230, 151);
+  for (const char of code) await c.tap(...keypad[char]);
+  await c.shot('entry');
+  await c.tap(250, 184);
+  await waitFor(() => c.count('phase=0 round=0') > before, c.prefix + ' lobby');
+}
+
+module.exports = { client, runClient, simulator, waitFor, keypad, join };

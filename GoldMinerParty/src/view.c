@@ -9,8 +9,9 @@ static const box_t home_buttons[] = {
     {6, 207, 77, 27}, {86, 207, 57, 27}, {146, 207, 57, 27}, {206, 207, 108, 27}
 };
 static const box_t back = {255, 6, 59, 26};
+static const box_t direct_tab = {24, 68, 133, 29}, server_tab = {163, 68, 133, 29};
 static const box_t create = {24, 133, 133, 39}, join = {163, 133, 133, 39};
-static const box_t address = {24, 78, 272, 45};
+static const box_t address = {24, 100, 272, 29};
 static const box_t erase = {219, 108, 76, 28}, clear = {219, 77, 76, 28};
 static const box_t colon = {219, 139, 76, 28}, confirm = {219, 170, 76, 28};
 static const box_t cancel = {99, 150, 122, 29};
@@ -67,15 +68,25 @@ static void net_page(const screen_t *s)
     plaque((box_t){15, 50, 290, 168}, COAL);
     ribbon(160, 41, 128, "局域网派对");
     button(back, "返回", COAL);
-    plaque(address, WOOD);
-    label(41, 84, "房间服务地址", HONEY);
-    label(41, 101, s->profile.address, PAPER);
-    middle(260, 94, "修改", CREAM);
+    button(direct_tab, "设备直连", s->direct ? EMERALD : COAL);
+    button(server_tab, "电脑服务", s->direct ? COAL : EMERALD);
+    if (s->direct) {
+        middle(160, 108, "连接同一 Wi-Fi，确保在同一网段", CREAM);
+        middle(160, 179, "其他玩家输入房主的八位房间号", PAPER);
+        middle(160, 196, "房主离开后房间关闭", HONEY);
+    } else {
+        const char *ip = s->profile.address;
+        int loopback = !strncmp(ip, "127.", 4);
+        plaque(address, WOOD);
+        label(37, 108, loopback ? "模拟器" : "电脑地址", HONEY);
+        label(94, 108, *ip ? ip : "点此填写", PAPER);
+        middle(266, 108, "修改", CREAM);
+        middle(160, 179, "先在电脑上启动房间服务，用四位房间号", CREAM);
+        middle(160, 196, loopback ? "真机请改填电脑的局域网地址" : "所有玩家填写同一台电脑的地址", HONEY);
+    }
     button(create, "创建房间", GOLD);
     button(join, "加入房间", EMERALD);
-    middle(160, 179, "电脑开启房间服务，大家连同一网络", CREAM);
-    middle(160, 196, "输入同一地址，用四位房间号会合", HONEY);
-    border_rails(s, "矿区电报站", "默认端口 17881   /   支持 2-4 人");
+    border_rails(s, "矿区电报站", s->direct ? "设备直连，无需电脑" : "默认端口 17881   /   支持 2-4 人");
 }
 
 static box_t key_cell(int col, int row) { return (box_t){30 + col * 62, 77 + row * 31, 55, 28}; }
@@ -90,23 +101,30 @@ static int key_at(int page, int row, int col)
     return page == CODE_SCREEN && key == KEY_DOT ? NONE : key;
 }
 
+/* Leave one extra gap between the three- and five-digit groups. Preserve leading zeroes. */
+static void room_number(int x, int y, const char *code, int direct, int spaced)
+{
+    char digits[17];
+    int n = 0;
+    for (int i = 0; i < (direct ? 8 : 4); ++i) {
+        if (spaced && i) digits[n++] = ' ';
+        if (direct && i == 3) digits[n++] = ' ';
+        digits[n++] = *code ? *code++ : '_';
+    }
+    digits[n] = 0;
+    headline(x, y, digits, HONEY);
+}
+
 static void edit_page(const screen_t *s)
 {
     int editing = s->page == ADDRESS_SCREEN;
     backdrop();
-    ribbon(146, 10, 151, editing ? "房间服务地址" : "输入房间号");
+    ribbon(146, 10, 151, editing ? "房间服务地址" : s->direct ? "输入八位房间号" : "输入房间号");
     button(back, "返回", COAL);
     slab((box_t){28, 40, 270, 33}, BRASS);
     slab((box_t){29, 41, 268, 31}, DARK);
-    if (!editing) {
-        int n = strlen(s->entry);
-        char digits[12];
-        for (int i = 0; i < 4; ++i) {
-            digits[2 * i] = i < n ? s->entry[i] : '_';
-            digits[2 * i + 1] = i == 3 ? 0 : ' ';
-        }
-        headline(160, 44, digits, HONEY);
-    } else middle(160, 50, *s->entry ? s->entry : "192.168.1.10:17881", *s->entry ? PAPER : DIM);
+    if (editing) middle(160, 50, *s->entry ? s->entry : "192.168.1.10:17881", *s->entry ? PAPER : DIM);
+    else room_number(160, 44, s->entry, s->direct, 1);
     for (int row = 0; row < 4; ++row) for (int col = 0; col < 3; ++col) {
         int key = key_at(s->page, row, col);
         if (!key) continue;
@@ -118,7 +136,7 @@ static void edit_page(const screen_t *s)
     if (editing) button(colon, ":", WOOD);
     button(confirm, editing ? "保存" : "加入", GOLD);
     shadow(160, 212, editing ? "格式   IPv4   或   IPv4:端口" : "房间号显示在房主的准备大厅", CREAM);
-    border_rails(s, "矿区电报站", "请连接同一个房间服务");
+    border_rails(s, "矿区电报站", !editing && s->direct ? "请与房主连接同一 Wi-Fi" : "请连接同一个房间服务");
 }
 
 static void about_page(const screen_t *s)
@@ -205,6 +223,11 @@ static const char *who(const screen_t *s, int i)
     return i == r->host ? "房主" : p->ready ? "就绪" : "等待";
 }
 
+static int direct_host(const screen_t *s)
+{
+    return !s->local && s->direct && s->current.you == s->current.host;
+}
+
 static void lobby_page(const screen_t *s)
 {
     const snapshot_t *r = &s->current;
@@ -213,11 +236,11 @@ static void lobby_page(const screen_t *s)
     backdrop();
     if (s->local) ribbon(149, 9, 166, s->local == 2 ? "同屏双人" : "电脑对战");
     else {
-        shadow(49, 14, "房间号", CREAM);
-        headline(119, 8, r->code, HONEY);
-        shadow(201, 14, host ? "我是房主" : "等候开局", host ? TEAL : PAPER);
+        shadow(s->direct ? 33 : 49, 14, "房间号", CREAM);
+        room_number(119, 8, s->direct ? s->direct_code : r->code, s->direct, 0);
+        shadow(s->direct ? 212 : 201, 14, host ? "我是房主" : "等候开局", host ? TEAL : PAPER);
     }
-    button(back, "离开", COAL);
+    button(back, direct_host(s) ? "解散" : "离开", COAL);
     for (int i = 0; i < SEATS; ++i) {
         const seat_t *p = &r->seats[i];
         box_t a = slot_box(i);
@@ -717,7 +740,7 @@ static void standings(const screen_t *s)
         snprintf(text, sizeof text, "平分秋色  /  并列第一");
     else snprintf(text, sizeof text, "淘金冠军  P%d", order[0] + 1);
     ribbon(141, 13, 188, text);
-    button(back, "离开", COAL);
+    button(back, direct_host(s) ? "解散" : "离开", COAL);
     label(42, 48, "矿工", BRASS);
     middle(117, 48, r->mode == COOP ? "头名" : "截矿", BRASS);
     middle(158, 48, "收获", BRASS);
@@ -760,13 +783,15 @@ static void standings(const screen_t *s)
 
 static void pause_menu(const screen_t *s)
 {
+    int hosting = direct_host(s);
     gm_rect(0, -gm_pad(), 320, 240 + 2 * gm_pad(), 0, 124);
     plaque((box_t){27, 49, 266, 149}, COAL);
     ribbon(160, 39, 139, s->local ? "暂停休息" : "房间菜单");
-    middle(160, 77, s->local ? "矿车已停，等你回来" : "联机仍在继续，离开将由电脑代班", CREAM);
+    middle(160, 77, s->local ? "矿车已停，等你回来" :
+           hosting ? "你是房主，离开后房间关闭" : "联机仍在继续，离开将由电脑代班", CREAM);
     button(music, s->profile.music ? "音乐  开" : "音乐  关", WOOD);
     button(fx, s->profile.sounds ? "音效  开" : "音效  关", WOOD);
-    button(leave, "离开对局", SCARLET);
+    button(leave, hosting ? "解散房间" : "离开对局", SCARLET);
     button(resume, "继续游戏", GOLD);
 }
 
@@ -788,9 +813,11 @@ int view_hit(const screen_t *s, int x, int y)
         break;
     }
     case NET_SCREEN:
+        if (inside(direct_tab, x, y)) return USE_DIRECT;
+        if (inside(server_tab, x, y)) return USE_SERVER;
         if (inside(create, x, y)) return CREATE_ROOM;
         if (inside(join, x, y)) return OPEN_CODE;
-        if (inside(address, x, y)) return EDIT_ADDRESS;
+        if (!s->direct && inside(address, x, y)) return EDIT_ADDRESS;
         if (inside(back, x, y)) return CLOSE_SCREEN;
         break;
     case GUIDE_SCREEN:
@@ -857,9 +884,9 @@ void view_draw(const screen_t *s)
         plaque((box_t){32, 48, 256, 150}, COAL);
         ribbon(160, 37, 146, s->reconnect ? "正在找回座位" : "正在连接");
         blit("miner_sheet.png", s->now / 180 % 3, 160, 76, 0, 16, 0);
-        middle(160, 124, s->profile.address, HONEY);
+        middle(160, 124, s->direct ? "正在连接局域网设备" : s->profile.address, HONEY);
         button(cancel, "取消", WOOD);
-        border_rails(s, "矿区电报站", "正在与房间服务联系");
+        border_rails(s, "矿区电报站", s->direct ? "请保持 Wi-Fi 连接" : "正在与房间服务联系");
         break;
     case ROOM_SCREEN:
         if (s->current.phase == LOBBY) lobby_page(s);

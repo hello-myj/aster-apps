@@ -3,12 +3,14 @@
 #include <aster_imports.h>
 #include "game.h"
 #include "state.h"
+#include "lan.h"
 
 #define SERVER_PORT 17881u
 #define PROFILE_MAGIC 0x31504d47u
 
 static char entry[24];
-static screen_t screen = {.entry = entry};
+static screen_t screen = {.entry = entry, .direct = 1};
+static int desktop;
 static match_t local_game;
 static uint32_t local_step, seed = 0xa03df791;
 static aster_ws_message_t inbound;
@@ -162,6 +164,7 @@ static void save_results(const snapshot_t *s)
 
 static void close_socket(void)
 {
+    lan_leave(screen.now);
     if (socket_handle > 0) aster_ws_close((uint32_t)socket_handle);
     socket_handle = 0;
     pending_size = 0;
@@ -269,8 +272,49 @@ static void enqueue(int action)
     pending_size = 2;
 }
 
+static const char *network_issue(int rc)
+{
+    switch (rc) {
+    case ASTER_EPERM: return "请允许游戏使用网络";
+    case ASTER_ENODEV:
+    case ASTER_ENETUNREACH: return "请先连接同一局域网的 Wi-Fi";
+    case ASTER_ENOTSUP: return "当前设备不支持此联机方式";
+    case ASTER_ENOSPC:
+    case ASTER_EBUSY: return "网络暂忙，请稍后再试";
+    case ASTER_ETIMEDOUT: return screen.direct ? "请检查房间号和同网段连接" : "请检查服务地址和端口";
+    case ASTER_ECONNREFUSED: return "请在电脑上开启房间服务";
+    case ASTER_EPIPE: return screen.direct ? "房主已解散房间" : "房间连接已断开";
+    case ASTER_EINVAL: return screen.direct ? "直连房间号无效" : "房间服务地址无效";
+    default: return screen.direct ? "直连失败，请检查无线网络" : "请检查电脑服务地址及网络";
+    }
+}
+
+/* Keep older profiles readable, but never try to contact the device itself
+ * when a saved desktop loopback address is selected on a physical board. */
+static int loopback(const char *address)
+{
+    unsigned first;
+    return !desktop && number(&address, 255, &first) && first == 127 && *address == '.';
+}
+
 static void connect_room(int action)
 {
+    if (screen.direct) {
+        if (action == CREATE) screen.direct_code[0] = 0;
+        else memcpy(screen.direct_code, entry, sizeof screen.direct_code);
+        seed += screen.now + 0x9e3779b9u;
+        int rc = lan_begin(action == CREATE ? &local_game : NULL, screen.direct_code,
+                           screen.now, seed, desktop);
+        if (rc < 0) { notice(network_issue(rc)); return; }
+        move_to(CONNECT_SCREEN);
+        return;
+    }
+    if (loopback(screen.profile.address)) {
+        entry[0] = 0;
+        move_to(ADDRESS_SCREEN);
+        notice("真机请填写电脑的局域网地址");
+        return;
+    }
     if (aster_system_has_feature(ASTER_FEATURE_WEBSOCKET) <= 0) {
         notice("请先开启网络功能再联机");
         return;
@@ -333,9 +377,33 @@ static void handle_packet(void)
     observe(&next);
 }
 
+static void poll_direct(void)
+{
+    snapshot_t next;
+    int rule;
+    int rc = lan_poll(screen.now, &next, screen.direct_code, &rule);
+    if (rc < 0) {
+        aster_logf(ASTER_LOG_WARN, "MineParty direct error=%d rule=%d", rc, rule);
+        leave(rule ? errors[rule] : network_issue(rc));
+        return;
+    }
+    if (rc) {
+        int recovered = screen.reconnect;
+        screen.reconnect = 0;
+        observe(&next);
+        if (recovered) notice("已恢复直连");
+    } else if (screen.page == ROOM_SCREEN && screen.current.you != screen.current.host &&
+               !screen.reconnect && screen.now - screen.received_at > 4500) {
+        screen.reconnect = 1;
+        notice("正在等待房主恢复连接");
+    }
+    if (rule) notice(errors[rule]);
+}
+
 static void poll_network(void)
 {
     if (screen.page != ROOM_SCREEN && screen.page != CONNECT_SCREEN) return;
+    if (screen.direct) { poll_direct(); return; }
     if (screen.page == CONNECT_SCREEN) {
         if (screen.reconnect && (int32_t)(screen.now - next_attempt) < 0) return;
         if (screen.now - opened_at > (screen.reconnect ? 4500u : 10000u)) {
@@ -355,9 +423,9 @@ static void poll_network(void)
             return;
         }
         int32_t opened = aster_ws_connect(url, (uint32_t)n, screen.reconnect ? 3500 : 8000);
-        if (opened == ASTER_EAGAIN || opened == ASTER_EBUSY) return;
+        if (opened == ASTER_EAGAIN || opened == ASTER_EBUSY || opened == ASTER_ENOSPC) return;
         if (opened < 0) {
-            lost("连接失败，请检查无线网络");
+            lost(network_issue(opened));
             return;
         }
         socket_handle = opened;
@@ -367,7 +435,7 @@ static void poll_network(void)
     int rc = aster_ws_status(handle, &status, sizeof status);
     if (rc == ASTER_EAGAIN) return;
     if (rc < 0 || status.state >= ASTER_WS_STATE_CLOSING) {
-        lost(screen.page == CONNECT_SCREEN ? "请检查服务地址及网络" : "房间连接已断开");
+        lost(screen.page == CONNECT_SCREEN ? network_issue(rc < 0 ? rc : status.error) : "房间连接已断开");
         return;
     }
     if (status.state != ASTER_WS_STATE_READY) return;
@@ -395,6 +463,12 @@ static void command(unsigned id, unsigned action, unsigned arg, unsigned seen)
         if (error) {
             if (error != BUSY_ROOM) notice(errors[error]);
         } else observe(&local_game.s);
+        return;
+    }
+    if (screen.direct) {
+        int error = lan_command(action, arg, seen, screen.current.serial, screen.now);
+        if (error && error != BUSY_ROOM) notice(errors[error]);
+        else if (!error) poll_direct();
         return;
     }
     if (pending_size || !socket_handle) return;
@@ -444,7 +518,7 @@ static void edit_entry(int action)
     else if (action == ERASE && length) entry[length - 1] = 0;
     else if (action >= KEY_0 && action <= KEY_COLON &&
              (screen.page == ADDRESS_SCREEN || action <= KEY_9) &&
-             length < (screen.page == CODE_SCREEN ? 4 : sizeof entry - 1)) {
+             length < (screen.page == CODE_SCREEN ? (screen.direct ? 8u : 4u) : sizeof entry - 1)) {
         entry[length] = action <= KEY_9 ? (char)('0' + action - KEY_0) :
                         action == KEY_DOT ? '.' : ':';
         entry[length + 1] = 0;
@@ -458,6 +532,11 @@ static void activate(int action)
     switch (action) {
     case CLASSIC: move_to(SOLO_SCREEN); update_music(); break;
     case NETWORK: move_to(NET_SCREEN); break;
+    case USE_DIRECT:
+    case USE_SERVER:
+        screen.direct = action == USE_DIRECT;
+        screen.notice = 0;
+        break;
     case GUIDE: screen.guide = 0; move_to(GUIDE_SCREEN); break;
     case NEXT_GUIDE: screen.guide = (screen.guide + 1) % GUIDE_PAGES; break;
     case PREV_GUIDE: screen.guide = (screen.guide + GUIDE_PAGES - 1) % GUIDE_PAGES; break;
@@ -465,20 +544,24 @@ static void activate(int action)
     case PRACTICE: start_local(1); break;
     case SHARED: start_local(2); break;
     case EDIT_ADDRESS:
-        memcpy(entry, screen.profile.address, sizeof entry);
+        if (loopback(screen.profile.address)) entry[0] = 0;
+        else memcpy(entry, screen.profile.address, sizeof entry);
         move_to(ADDRESS_SCREEN);
         break;
     case OPEN_CODE: entry[0] = 0; move_to(CODE_SCREEN); break;
     case CREATE_ROOM: connect_room(CREATE); break;
     case CONFIRM: {
         char url[64];
-        if (screen.page == CODE_SCREEN && strlen(entry) == 4)
-            connect_room(JOIN);
-        else if (screen.page == ADDRESS_SCREEN && endpoint(entry, url, sizeof url)) {
+        if (screen.page == CODE_SCREEN) {
+            if (strlen(entry) == (screen.direct ? 8u : 4u)) connect_room(JOIN);
+            else notice(screen.direct ? "请输入八位房间号" : "请输入四位房间号");
+        } else if (loopback(entry)) {
+            notice("真机请填写电脑的局域网地址");
+        } else if (screen.page == ADDRESS_SCREEN && endpoint(entry, url, sizeof url)) {
             memcpy(screen.profile.address, entry, sizeof entry);
-            save_profile();
             move_to(NET_SCREEN);
-        } else notice(screen.page == CODE_SCREEN ? "请输入四位房间号" : "请输入 IPv4 地址，可带端口");
+            save_profile();
+        } else notice("请输入 IPv4 地址，可带端口");
         break;
     }
     case CLOSE_SCREEN:
@@ -540,6 +623,9 @@ void party_open(void)
 {
     screen.now = aster_time_now_ms();
     if (!loaded) {
+        aster_system_info_t info = {.size = sizeof info, .version = 1};
+        if (aster_system_get_info(&info, sizeof info) == ASTER_OK)
+            desktop = !strcmp(info.platform, "simulator") || !strcmp(info.platform, "desktop");
         load_profile();
         loaded = 1;
     }
@@ -561,7 +647,7 @@ void party_update(void)
             }
         }
     } else poll_network();
-    if (screen.notice && (int32_t)(screen.now - screen.notice_until) >= 0)
+    if (screen.notice && screen.page != NET_SCREEN && (int32_t)(screen.now - screen.notice_until) >= 0)
         screen.notice = 0;
     update_music();
 }

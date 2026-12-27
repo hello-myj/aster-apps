@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include "game.h"
 #include "state.h"
+#include "lan.h"
 #include "audio_meta.h"
 static unsigned W = 320, H = 240, GAME_H = 240;
 static float SCALE = 1.f, resourceScale = 1.f;
@@ -785,6 +786,7 @@ ASTER_APP_EXPORT void aster_app_event(const aster_event_t *e)
     if (e->type == ASTER_EVENT_FRAME) {
         uint32_t now = aster_time_now_ms(), dt = now - lastMs;
         lastMs = now;
+        lan_drain(now);
         if (dt > 250)
             dt = 250;
         if (!gm_paused)

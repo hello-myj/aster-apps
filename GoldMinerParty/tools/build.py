@@ -12,7 +12,10 @@ import party_font
 P = Path(__file__).resolve().parents[1]
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--target', choices=['riscv', 'xtensa'], required=True)
-p.add_argument('--no-aot', action='store_true')
+mode = p.add_mutually_exclusive_group()
+mode.add_argument('--no-aot', action='store_true')
+mode.add_argument('--bundle', action='store_true',
+                  help='also produce a full device AST with embedded assets for serial deployment')
 p.add_argument('--reuse-assets', action='store_true',
                help="read an already built GoldMiner resource tree")
 a = p.parse_args()
@@ -82,8 +85,9 @@ shutil.copyfile(P / 'assets/fonts/OFL.txt', resources / 'fonts/OFL.txt')
 if a.target == 'riscv':
     shutil.copyfile(P / 'assets/fonts/ASTER-UI-NOTICE.txt', resources / 'fonts/ASTER-UI-NOTICE.txt')
 print('Resource scale:', scale, 'Resources:', resources)
-if a.no_aot:
-    standalone = workspace / 'standalone' / a.target / 'aster.goldminer.party.ast'
+if a.no_aot or a.bundle:
+    root = workspace / 'standalone' if a.no_aot else P / 'dist/bundle'
+    standalone = root / a.target / 'aster.goldminer.party.ast'
     standalone.parent.mkdir(parents=True, exist_ok=True)
     compiled = workspace / 'build' / a.target / 'aster.goldminer.party'
     command = [
@@ -98,10 +102,15 @@ if a.no_aot:
         '-o',
         str(standalone),
     ]
+    if a.bundle:
+        aot_target = 'xtensa-esp32s3' if a.target == 'xtensa' else 'riscv'
+        command.extend(['--aot', str(compiled / 'app.aot'), '--aot-target', aot_target])
     for file in sorted(resources.rglob('*')):
         if file.is_file():
             command.extend(
                 ['--asset', file.relative_to(resources.parent).as_posix() + '=' + str(file)]
             )
     subprocess.run(command, check=True)
-    print('Standalone simulator package (not for Store publication):', standalone)
+    subprocess.run([sys.executable, str(sdk / 'tools/verify_ast.py'), '--target', a.target,
+                    str(standalone)], check=True)
+    print('Serial installation package:' if a.bundle else 'Standalone simulator package:', standalone)

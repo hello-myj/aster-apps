@@ -2,89 +2,22 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { once } = require('node:events');
-const { fork } = require('node:child_process');
 const { setTimeout: pause } = require('node:timers/promises');
+const { runClient, simulator, waitFor, keypad, join } = require('./sim-lib.cjs');
 
-// The Aster simulator enforces the same one-WebSocket budget as a device.
-// Every player below is a separate real simulator process, including P3/P4.
 if (process.argv[2] === 'client') {
-  const { client } = require('./sim-lib.cjs');
-  const c = client(process.argv[3], { network: true, prefix: process.argv[4],
-    log: log => process.send({ log }) });
-  const clock = setInterval(c.tick, 30);
-  process.on('message', msg => {
-    if (msg.tap) c.tap(...msg.tap);
-    if (msg.shot) c.shot(msg.shot);
-    if (msg.stop) {
-      clearInterval(clock);
-      c.clean();
-      process.disconnect();
-      return;
-    }
-    process.send({ reply: msg.id });
-  });
-  process.send({ ready: true });
+  runClient();
 } else {
   const { createService } = require('../server/index.cjs');
 
-  async function waitFor(condition, label, timeout = 6000) {
-    const deadline = Date.now() + timeout;
-    while (Date.now() < deadline) {
-      const ok = condition();
-      if (ok) return ok;
-      await pause(20);
-    }
-    assert.fail('Timed out waiting for ' + label);
-  }
-
-  async function simulator(target, prefix) {
-    const child = fork(__filename, ['client', target, prefix]);
-    const logs = [], replies = new Set();
-    let ready = false, id = 0;
-    child.on('message', msg => {
-      if (msg.ready) ready = true;
-      if (msg.log) logs.push(msg.log);
-      if (msg.reply) replies.add(msg.reply);
-    });
-    try { await waitFor(() => ready, prefix + ' startup'); }
-    catch (e) { child.kill(); throw e; }
-    async function send(data) {
-      const request = ++id;
-      child.send({ ...data, id: request });
-      await waitFor(() => replies.delete(request), prefix + ' input');
-    }
-    return {
-      logs, prefix, tap: (x, y) => send({ tap: [x, y] }), shot: shot => send({ shot }),
-      count: text => logs.filter(s => s.includes(text)).length,
-      last: () => logs.findLast(s => s.includes('MineParty host=')) || '',
-      stop: async () => {
-        if (!child.connected) return;
-        const exited = once(child, 'exit');
-        child.send({ stop: true });
-        assert.equal((await exited)[0], 0);
-      }
-    };
-  }
-
-  const keypad = { 0: [118, 183], '.': [180, 183], ':': [250, 152] };
-  for (let i = 1; i <= 9; i++)
-    keypad[i] = [55 + ((i - 1) % 3) * 62, 90 + Math.floor((i - 1) / 3) * 31];
-
   async function address(c, port) {
     await c.tap(70, 184);
-    await c.tap(120, 98);
+    await c.tap(230, 83); // Select the separate computer-hosted WebSocket mode.
+    await c.tap(120, 116);
     await c.tap(250, 90);
     for (const char of '127.0.0.1:' + port) await c.tap(...keypad[char]);
     await c.shot('address');
     await c.tap(250, 184);
-  }
-
-  async function join(c, code) {
-    await c.tap(230, 151);
-    for (const char of code) await c.tap(...keypad[char]);
-    await c.shot('entry');
-    await c.tap(250, 184);
-    await waitFor(() => c.count('phase=0 round=0'), c.prefix + ' lobby');
   }
 
   async function run() {

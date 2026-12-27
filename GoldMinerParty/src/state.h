@@ -13,7 +13,8 @@ enum {
     TOGGLE_FX, NEXT_MODE, NEXT_TIME, NEXT_ROUNDS, NEXT_SKILL, NEXT_PAIRS,
     SLOT_1, SLOT_2, SLOT_3, SLOT_4,
     KIT_1, KIT_2, KIT_3, KIT_4, OTHER_1, OTHER_2, OTHER_3, OTHER_4,
-    KEY_0, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_DOT, KEY_COLON
+    KEY_0, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_DOT, KEY_COLON,
+    USE_DIRECT, USE_SERVER
 };
 
 typedef struct {
@@ -25,6 +26,8 @@ typedef struct {
 
 typedef struct {
     int page, guide, local, menu, reconnect, save_failed;
+    int direct;
+    char direct_code[9];
     const char *entry, *notice;
     snapshot_t current, previous;
     profile_t profile;

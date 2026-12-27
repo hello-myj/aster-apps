@@ -29,9 +29,14 @@ for (const target of ['riscv', 'xtensa']) {
   back();
   tap(77, 180);
   shot('network');
-  tap(95, 150);
+  tap(230, 83);
+  shot('computer-service');
+  tap(80, 83);
+  tap(64, 153);
   shot('offline');
   assert.equal(phase(0, 0), 0);
+  assert.equal(host.network.slots.size, 0, 'Offline direct mode must not acquire a socket');
+  assert.equal(host.ws.slots.size, 0, 'Offline direct mode must not fall back to a server');
   back();
   tap(41, 220);
   shot('classic');

@@ -1,17 +1,17 @@
-# 黄金矿工 · 多人版 0.2.4
+# 黄金矿工 · 多人版 0.2.5
 
 一台机可以对战电脑，也可以两人分坐左右。多台设备能在同一局域网里开 2–4 人派对。游戏沿用本仓库 [GoldMiner](../GoldMiner) 的矿工、钩子、矿区、商人、音效和经典单人流程，派对规则在本工程独立实现。应用 ID 是 `aster.goldminer.party`，使用 Aster ABI 5.0。
 
 ## 在设备上安装
 
-在[固件 5.0.1](https://github.com/hello-myj/aster-firmware/releases/tag/firmware-v5.0.1) 的 Aster 商城 0.3.11 里翻页找到「黄金矿工 · 多人版」。选「下载」并等待程序和全部资源安装完成。商城里显示「打开」后即可玩电脑对战、同屏双人或经典单人。设备间联机时还需运行下方的[房间服务](#局域网联机)。
+两台设备都需要 0.2.5 或更新的直连版。用原应用 ID 更新即可沿用战绩和设置。0.2.4 的联机模式需要电脑运行房间服务。商城如仍显示 0.2.4，请使用下方的[完整串口安装包](#开发与安装)。
 
-| 设备 | 画面 | 商城程序 | 外置资源 |
-| --- | --- | ---: | ---: |
-| P4C5，ST7102 | 480×480 | 609,688 字节 | 17 项，共 6,199,996 字节 |
-| 立创实战派 ESP32-S3 | 320×240 横屏 | 438,436 字节 | 16 项，共 3,574,318 字节 |
+| 设备 | 画面 | CPU 目标 | 资源 |
+| --- | --- | --- | --- |
+| P4C5，ST7102 | 480×480 | `riscv` | 17 项，共 6,199,996 字节 |
+| 立创实战派 ESP32-S3 | 320×240 横屏 | `xtensa` | 16 项，共 3,574,318 字节 |
 
-程序依赖各自架构的 AOT 和对应分辨率的素材。商城会同时安装二者。已有本地 0.2.4 完整版且可正常打开的设备无需重装。应用使用私有文件权限保存进度，联机需要网络权限和 WebSocket。
+应用需要 `fs` 保存进度，联机需要 `net`。请在系统设置中连接 Wi-Fi。P4C5 的 5.0.0 和 5.0.1 发行镜像存在 UDP 接收问题，直连需要包含 [ESP-IDF UDP 适配修复](https://github.com/hello-myj/aster-firmware/blob/main/systems/espidf/components/aster_transport/port.c)的固件。立创 S3 使用 Zephyr 的 UDP 实现，无需这项固件改动。
 
 ## 在 Windows 上玩
 
@@ -26,7 +26,7 @@
 | 3 | 打开立创 S3 模拟器，横屏运行 |
 | 4 | 为同一局域网内的真机或电脑开启房间服务 |
 
-**双开**时两端点「局域网联机」，地址都用 `127.0.0.1`。一端创建房间，另一端输入四位房间号。客人点「我准备好啦」，房主点「开始比赛」。两台模拟器关闭后，本机服务退出。双开模式只监听本机，虚拟卡分别保存在 `%LOCALAPPDATA%\Aster\GoldMinerParty\P1` 和 `P2`。
+**双开**时可直接使用设备直连。测试原来的 WebSocket 模式时，两端选「局域网联机 → 电脑服务」，地址都用 `127.0.0.1`。一端创建房间，另一端输入四位房间号。客人点「我准备好啦」，房主点「开始比赛」。两台模拟器关闭后，本机服务退出。双开模式只监听本机，虚拟卡分别保存在 `%LOCALAPPDATA%\Aster\GoldMinerParty\P1` 和 `P2`。
 
 ## 控制
 
@@ -65,6 +65,21 @@
 
 ## 局域网联机
 
+### 设备直连
+
+1. 两台设备连入同一个可信的私有局域网，确保 IPv4 地址前三段相同，路由器允许设备互访。
+2. 房主点「局域网联机 → 设备直连 → 创建房间」，保持在准备大厅。屏幕上方显示八位房间号。
+3. 其他玩家点「局域网联机 → 设备直连 → 加入房间」，依次输入全部八位数字，包括开头的零。中间的空格只用于分组。
+4. 客人点「我准备好啦」，房主点「开始比赛」。修改赛制后，其他玩家需要重新准备。
+
+房主设备负责对局，不需要电脑或外部服务。八位号由房主局域网地址的最后一段和系统分配的 UDP 端口组成，用于定位设备。仅在可信网络使用。更换网络、重新建房后，请使用新号码。访客网络、热点的客户端隔离会阻止直连。
+
+短时丢包时，客户端会重试并核对操作序号。大厅空位可以重新认领。比赛中客人暂时掉线时，由游戏内的电脑矿工接手。保留原连接的客户端会在 20 秒内尝试恢复。房主退出会解散直连房间，其他设备需要重新建房。
+
+### 电脑服务
+
+保留四位房间号的 WebSocket 联机模式。两端都选择「电脑服务」，真机输入运行服务的电脑地址。`127.0.0.1` 仅用于服务与模拟器同在一台电脑的情况。
+
 下载[房间服务 0.2.4](https://aster-releases.obs.cn-south-1.myhuaweicloud.com/releases/obs-abi5-20261227-party/aster-goldminer-party-room-0.2.4.zip)，安装带 npm 的 Node.js 22 或更新版本。在解压目录或本工程目录执行以下命令。已有完整试玩包时也可使用 Windows 菜单 4。
 
 ```sh
@@ -74,7 +89,7 @@ node server/index.cjs
 
 所有设备连同一个网络，游戏内填写电脑显示的局域网 IPv4 地址。默认 TCP 端口为 17881，其他端口可写成 `192.168.1.10:18000`。服务支持环境变量 `MINEPARTY_HOST` 和 `MINEPARTY_PORT`。只在可信局域网内使用，四位房间号用于找房。
 
-本版使用协议 v5，客户端和房间服务需一起升级。修改规则后，其他玩家需要重新准备。比赛中断线时电脑接手，原客户端会自动尝试恢复，服务保留座位凭据 25 秒。房主掉线会由其他在线玩家接任。结算后房主可选择返回准备厅或立即再赛。
+电脑服务沿用协议 v5，兼容服务端 0.2.4。修改规则后，其他玩家需要重新准备。比赛中断线时电脑接手，原客户端会自动尝试恢复，服务保留座位凭据 25 秒。房主掉线会由其他在线玩家接任。结算后房主可选择返回准备厅或立即再赛。
 
 ## 开发与安装
 
@@ -84,9 +99,9 @@ node server/index.cjs
 
 ```powershell
 $env:ASTER_WAMRC = $env:ASTER_WAMRC_RISCV
-python tools/build.py --target riscv
+python tools/build.py --target riscv --bundle
 $env:ASTER_WAMRC = $env:ASTER_WAMRC_XTENSA
-python tools/build.py --target xtensa
+python tools/build.py --target xtensa --bundle
 ```
 
 | 目标 | 安装目录 | 画面 |
@@ -94,9 +109,22 @@ python tools/build.py --target xtensa
 | 鱼鹰光电 P4C5 | `dist/riscv` | 480×480，中央矿区保持 4∶3，上下为局况和操作区 |
 | 立创 ESP32-S3 | `dist/xtensa` | 320×240 横屏，原生像素显示 |
 
-安装时使用同一目标目录内的 `aster.goldminer.party.ast` 和完整 `resources`。程序包含设备 AOT 和桌面模拟器可执行的 WASM。模拟器运行 WASM 路径。附加 `--no-aot` 构建的单文件模拟器包在 `build/sim/standalone/<target>`，不可用于商城发布。
+`--bundle` 额外生成含全部素材的单文件 AOT 安装包。按设备选择以下一条命令，将 `PORT` 换成核实过的串口。
+
+```sh
+aster deploy dist/bundle/riscv/aster.goldminer.party.ast --hardware osptek-p4 --port PORT --reuse-assets
+aster deploy dist/bundle/xtensa/aster.goldminer.party.ast --hardware lckfb-s3 --port PORT
+```
+
+分离包使用同一目标目录内的 `aster.goldminer.party.ast` 和完整 `resources`，不能单独把程序包用于串口安装。程序包含设备 AOT 和桌面模拟器可执行的 WASM。模拟器运行 WASM 路径。附加 `--no-aot` 构建的单文件模拟器包在 `build/sim/standalone/<target>`，不可用于商城发布。
 
 离线对局与服务端共用 [src/party.c](src/party.c)。Node.js 为每房间载入一个独立的 [server/party.wasm](server/party.wasm)，每房间 64 KiB，无系统导入。修改核心、导出或关卡后运行 `python tools/build_server.py`。随源码附带模块，玩家开房无需安装编译器。
+
+从 APPS 根目录运行 `python tools/build-store-variants.py GoldMinerParty --sdk ../aster-sdk` 会复用同级 GoldMiner 的已生成资源。商城输出位于 `dist/market/<target>`，包含程序和外置资源。构建时请固定 WASI 工具链及可选的 Binaryen 优化器。已有发布版本不得替换成不同摘要的内容。
+
+## 素材与许可
+
+经典游戏来源见 [GoldMiner 的许可与上游说明](../GoldMiner/README.md#来源与许可)。移植代码使用 [GPL-3.0-or-later](../LICENSE)。中文字体的 [Fusion Pixel 许可](assets/fonts/OFL.txt) 和 [Aster 18px 字体声明](assets/fonts/ASTER-UI-NOTICE.txt) 随对应资源分发。代码许可不覆盖音乐和原始美术。
 
 ## 测试
 
@@ -107,9 +135,10 @@ python tools/build.py --target riscv --no-aot
 python tools/build.py --target xtensa --no-aot
 node tests/sim-local.cjs
 node tests/sim-flow.cjs
+node tests/sim-direct.cjs
 ```
 
-用 `ASTER_SIM_ROOT` 指向 ABI 5 模拟器源码根目录，或用 `ASTER_SIM_HOME` 指向兼容便携版。需有该模拟器的 Node 依赖。设置 `PARTY_TEST_NATIVE=1` 让测试读取 `dist` 的双载荷包和独立资源。联机测试会启动四个独立 Aster 主机进程，以本机随机端口验证真实 WebSocket。截图写到 `artifacts/sim`。
+用 `ASTER_SIM_ROOT` 指向 ABI 5 模拟器源码根目录，或用 `ASTER_SIM_HOME` 指向兼容便携版。需有该模拟器的 Node 依赖。设置 `PARTY_TEST_NATIVE=1` 让测试读取 `dist` 的双载荷包和独立资源。联机测试会启动四个独立 Aster 主机进程，分别使用本机随机端口验证 UDP 直连和 WebSocket 电脑服务。截图写到 `artifacts/sim`。
 
 生成关卡头文件后可在带 C 编译器的环境运行物理、计分和全图检查。
 
@@ -118,12 +147,12 @@ cc -std=c11 -O2 -Wall -Wextra -Werror -Iport -Isrc tests/physics.c -lm -o build/
 ./build/physics
 ```
 
-## 0.2.4 验证
+## 0.2.5 验证
+
+P4C5 和立创 S3 均用包含资源的 0.2.5 AOT 安装包升级。立创 S3 保留原固件，实测可独立创建八位号房间。P4C5 使用含 UDP 接收修复的 5.0.1-udp 系统分区，实测建房并显示两名玩家。联机期间没有运行电脑房间服务。
+
+直连回归在独立模拟器进程中使用真实 UDP 回环套接字，覆盖两种板型互换房主、完整双人赛程、四人入房开赛、重复加入、短时断线恢复、房主解散、端口回收和再次建房。原 WebSocket 模式及本地玩法分别测试。
+
+## 0.2.4 历史记录
 
 两块开发板均已使用 AOT 启动。立创 S3 实测同屏双人触控、两侧得分、回合切换和退出。主机测试包含 30 张地图上的 360 场对局，以及两个板型的 WASM 客户端通过本地 WebSocket 实测断线重连、四人入房及房主移交。四人联机测试使用独立模拟器进程。
-
-从 APPS 根目录运行 `python tools/build-store-variants.py GoldMinerParty --sdk ../aster-sdk` 会复用同级 GoldMiner 的已生成资源。商城输出位于 `dist/market/<target>`，包含程序和外置资源。构建时请固定 WASI 工具链及可选的 Binaryen 优化器。已有发布版本不得替换成不同摘要的内容。
-
-## 素材与许可
-
-经典游戏来源见 [GoldMiner 的许可与上游说明](../GoldMiner/README.md#来源与许可)。移植代码使用 [GPL-3.0-or-later](../LICENSE)。中文字体的 [Fusion Pixel 许可](assets/fonts/OFL.txt) 和 [Aster 18px 字体声明](assets/fonts/ASTER-UI-NOTICE.txt) 随对应资源分发。代码许可不覆盖音乐和原始美术。
