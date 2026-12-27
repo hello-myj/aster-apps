@@ -1,5 +1,7 @@
 # 1.3.3 紫苑收刀
 
+这是早期版本的制作或验证记录。当前工程与构建要求见[项目首页](../README.md)。`dist/` 中列出的文件是当时的本地产物。
+
 沿用紫苑的原有设计，通过内置 imagegen 补充[六张背身收刀动作](shion-still.png)，图集编号 179～184。目标位置从发动时锁定到收刀完毕，收刀声与第一段命中相隔 14 个 16 毫秒逻辑步。[穿身后](../docs/latch-133.png) · [残光爆发](../docs/burst-133.png)
 
 Create SIX matching hand drawn keyframes on one 3 columns x 2 rows sheet (landscape 3:2) with clear transparent background, strict 3 by 2 invisible grid, for an original 1990s Japanese arcade videogame. Same one character ONLY, adult purple haired swordswoman SHION. First reference for character identity; use ONLY the THIRD row of second reference for posture and sword sheath, no other characters at all. Violet bob, bright pink mirror visor covering eyes, cropped high collar purple-black short jacket, violet gloves, black baggy pants with three pink stripes, purple and white high tops. Silver long curved fantasy sword with gold handguard and purple grip. Rich detailed cel shading, thick crisp black contour ink, high contrast.
@@ -95,4 +97,4 @@ Landscape 3:2 sheet of exactly SIX ORIGINAL detailed video game scenery painting
 - `node tools/run-cycle.cjs` 从战斗姿势提取各段衣物、肢体和鞋子，按脚底接触位置烘焙五套 32 帧跑步。详见 [跑步动画](STRIDE.md)。运行时共享场景的暂存空间。
 - `node tools/districts.cjs` 把路线插画处理成六张独立的 480 × 320 索引图。每张使用独立的 256 色 RGB565 调色板。路线选择画面、第三次转场和战斗背景复用插画。
 - `node tools/art.cjs` 把原有插画中的四个六位索引无损压进三个字节，切场时倒序展开。原有颜色和构图保持一致。
-- `node tests/technique.cjs --video` 从模拟器采集选角、技、爆彩和结招，共 35 张画面，合成 [五人爆彩短片](../dist/Heroes.mp4)。
+- `node tests/technique.cjs --video` 从模拟器采集选角、技、爆彩和结招，共 35 张画面，合成 五人爆彩短片（`dist/Heroes.mp4`）。

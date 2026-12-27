@@ -1,6 +1,8 @@
 # 招募对决 1.4.1
 
-[四人实战剪辑](../dist/Rivals141.mp4) · [独立试玩](../sim-rivals.cmd) · [P4C5 安装包](../dist/ChromaImpact-1.4.1.ast)
+这是早期版本的制作或验证记录。当前工程与构建要求见[项目首页](../README.md)。`dist/` 中列出的文件是当时的本地产物。
+
+四人实战剪辑（`dist/Rivals141.mp4`） · [独立试玩](../sim-rivals.cmd) · P4C5 安装包（`dist/ChromaImpact-1.4.1.ast`）
 
 ## 怎样接招
 

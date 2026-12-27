@@ -1,12 +1,14 @@
 # 極彩夜行·重击  /  CHROMA IMPACT
 
+文中的 `dist/` 路径指向本地构建产物和演示录制文件。仓库只提供源码与制作材料，生成步骤见下文。
+
 > 穿过霓虹，去月亮背面接你。
 
 **1.4.2「招募对决」**。零点过后，街区被白律抽成了灰色。六个人准备去码头救援，燎却给大家装了七盒饭。谁一直跟他们一起值夜班？把渡口的半张船票、鞋街的订单和塔里的考勤记录拼起来，找到那位失踪的同事。
 
-[直接挑战四位伙伴](sim-rivals.cmd) · [看四名对手的爆彩和极](dist/Rivals141.mp4) · [对战验证](docs/rivals-141.md)
+[直接挑战四位伙伴](sim-rivals.cmd) · 看四名对手的爆彩和极（`dist/Rivals141.mp4`） · [对战验证](docs/rivals-141.md)
 
-[启动 Aster Desktop](sim.cmd) · [招募和换人实录](dist/Challenge140.mp4) · [五人极技实录](dist/Impact140.mp4) · [原生混音回读](dist/Native140.wav) · [发力声来源](res/efforts.txt) · [剧情剪辑](dist/Chronicle.mp4) · [离线试玩](dist/Play.html) · [美术记录](art/CHAPTERS.md)
+[启动 Aster Desktop](sim.cmd) · 招募和换人实录（`dist/Challenge140.mp4`） · 五人极技实录（`dist/Impact140.mp4`） · 原生混音回读（`dist/Native140.wav`） · [发力声来源](res/efforts.txt) · 剧情剪辑（`dist/Chronicle.mp4`） · 离线试玩（`dist/Play.html`） · [美术记录](art/CHAPTERS.md)
 
 ## 第一局怎么玩
 
@@ -83,14 +85,14 @@
 | 白纸黑字 | 天顶塔开场，持续到首领战 |
 | 天亮以前的蓝 | 色域回廊第一场清场后，延续至结尾 |
 
-[20 秒串听](dist/OST-preview.mp3) · [完整人声原声包与 LRC](dist/ChromaImpact-OST.zip) · [候选曲及原创歌词](docs/vocals.md) · [音效和器乐制作](docs/sound.md)
+20 秒串听（`dist/OST-preview.mp3`） · 完整人声原声包与 LRC（`dist/ChromaImpact-OST.zip`） · [候选曲及原创歌词](docs/vocals.md) · [音效和器乐制作](docs/sound.md)
 
 ## 直接试玩
 
-- 双击 [dist/Play.html](dist/Play.html) 用 Edge 或 Chrome 离线运行。键盘和触控都支持。若出现文件预览，请在浏览器中打开该文件。
+- 双击 dist/Play.html（`dist/Play.html`） 用 Edge 或 Chrome 离线运行。键盘和触控都支持。若出现文件预览，请在浏览器中打开该文件。
 - 双击 [sim.cmd](sim.cmd) 从新版 Aster Desktop 启动 480×480 系统模拟，首选本地 4e3835f 版本。需要 PySide6 和 Node 22+。详见[模拟器环境](docs/desktop-47.md)。
-- [旧版灰港实战](dist/GrayHarbor.mp4) 来自模拟器输出的画面，声音按实际游戏事件离线混合。录制为自动回放，约 29 秒。
-- [P4C5 安装包](dist/riscv/osptek-p4/aster.chromaimpact.ast) 同时包含便携 WASM 和 RV32 AOT。素材随包安装。应用 ID 为 `aster.chromaimpact`。
+- 旧版灰港实战（`dist/GrayHarbor.mp4`） 来自模拟器输出的画面，声音按实际游戏事件离线混合。录制为自动回放，约 29 秒。
+- P4C5 安装包（`dist/riscv/osptek-p4/aster.chromaimpact.ast`） 同时包含便携 WASM 和 RV32 AOT。素材随包安装。应用 ID 为 `aster.chromaimpact`。
 
 | 动作 | 键盘 | 触屏 |
 |---|---|---|
@@ -129,7 +131,7 @@ node tools/browser.cjs
 
 ## 鱼鹰 P4C5 真机部署
 
-1.4.1 已通过 USB 读卡器安装至 P4C5。设备已启动原生 AOT，识别旧版六区通关记录。[实机报告](docs/p4-report-141.json) · [安装包归档](dist/ChromaImpact-1.4.1.ast)
+1.4.1 已通过 USB 读卡器安装至 P4C5。设备已启动原生 AOT，识别旧版六区通关记录。[实机报告](docs/p4-report-141.json) · 安装包归档（`dist/ChromaImpact-1.4.1.ast`）
 
 1.0.1 支持 ST7102 方屏和 ST7123 的五个固定触点编号。左手可以按住方向滑到另一侧，右手可以同时攻击、跳跃或闪避。每个触点独立跟踪，先松开方向不会中断另一只手的蓄力。底部 480×105 的操作区复用插画读取时的临时内存缓存，帧循环只需恢复底图并更新变化的按键。
 
@@ -157,16 +159,16 @@ python -u tools/p4.py --port COM11
 
 极技不再朗读招式名。选择「角色 → 试用」后点「极」，可以听到每人两个独立的非语言发力片段。燎在第 53 个逻辑步蓄力、第 121 步喊出第二声，第 132 步重拳命中。紫苑在第 62 步只穿身一次，第 110 步听到入鞘声。期间无人扣血。第 124 步开始结算七道刀光，最终一击在第 174 步。全程使用 16 毫秒固定步。
 
-[发力声试听](dist/Efforts.wav) · [授权与署名](res/efforts.txt) · [十四个全新动作音效](docs/action-133.md) · [音效和发力声测试](docs/zenith-140.json) · [原生混音器测试](docs/native-140.json) · [主线回放](docs/story-report-140.json)
+发力声试听（`dist/Efforts.wav`） · [授权与署名](res/efforts.txt) · [十四个全新动作音效](docs/action-133.md) · [音效和发力声测试](docs/zenith-140.json) · [原生混音器测试](docs/native-140.json) · [主线回放](docs/story-report-140.json)
 
-- 燎的两声来自同一段男声发力录音，零改用短促的两声女声。两人均保留录音的自然音高和速度。五人的发力声均为公开授权的录音片段，剪辑、调速和电平处理见 [efforts.py](tools/efforts.py)。安装包内的 res/efforts.txt 记录来源和许可。分发剪辑、录像或独立试听文件时，请附上 [Audio-Credits.txt](dist/Audio-Credits.txt)。
+- 燎的两声来自同一段男声发力录音，零改用短促的两声女声。两人均保留录音的自然音高和速度。五人的发力声均为公开授权的录音片段，剪辑、调速和电平处理见 [efforts.py](tools/efforts.py)。安装包内的 res/efforts.txt 记录来源和许可。分发剪辑、录像或独立试听文件时，请附上 Audio-Credits.txt（`dist/Audio-Credits.txt`）。
 - 标题或暂停的「设置」第二行可单独开关「喊声」和「音效」。模拟器和离线版的背景音乐相对音效降低约 6 dB。系统音量不变。1.4.0 的桌面试玩存档位于 build/desktop-player-140，首次从 1.3.3 复制，之后独立保存。
 - [模拟器适配](docs/desktop-47.md)修复了切换音乐后四个预加载音效失效的问题。运行 `python tests/native-mix.py` 检查实际合成的 48 kHz 立体声样本。测试时背景音乐静音，音效在送往扬声器前截取，不需要麦克风。
 - 资源均已随项目提供。重做资源时用 `python tools/efforts.py --fetch` 恢复来源并切片，用 `python tools/signature_133.py` 生成极技音效，再用 `python tools/audio_pack.py` 打包。旧语音和旧极技音效保留在历史素材中，本版未引用。
 
 ## 1.3.2 极技、音效与配音（历史记录）
 
-[五人演出与声音](dist/Overdrive.mp4)按游戏里实际播放的顺序和音高混音，包含 660 帧、五次 300 能量极技。点「设置」第二行右侧的「配音」开关可以单独关闭中文喊招和对应字幕。左边「音效」控制技能和打击声，主线配乐的人声选择仍在第四行。五句台词用本地中文语音离线合成，详见[角色配音](docs/cast-voice.md)。
+五人演出与声音（`dist/Overdrive.mp4`）按游戏里实际播放的顺序和音高混音，包含 660 帧、五次 300 能量极技。点「设置」第二行右侧的「配音」开关可以单独关闭中文喊招和对应字幕。左边「音效」控制技能和打击声，主线配乐的人声选择仍在第四行。五句台词用本地中文语音离线合成，详见[角色配音](docs/cast-voice.md)。
 
 | 角色 | 演出时长约 | 单个目标命中数 | 演出内容 |
 |---|---:|---:|---|

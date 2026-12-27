@@ -1,5 +1,7 @@
 # 1.1.2 跑步动作
 
+这是早期版本的制作或验证记录。当前工程与构建要求见[项目首页](../README.md)。`dist/` 中列出的文件是当时的本地产物。
+
 当前版本直接使用 [零](rei.png)、[燎](ryo.png)、[朔夜](saku.png) 的战斗动作图。关节点和部件轮廓记录在 [rig.cjs](../tools/rig.cjs)。动作脚本按关节旋转原图中的身体、手臂、手套、裤腿、鞋与配件，并按远近顺序叠放。
 
 [旧版 1.1.1 参考图](stride-source.png) 由内置 image_gen 生成，保留下列提示词作为版本记录。
@@ -14,5 +16,5 @@
 - 逻辑每 16 ms 按实际水平位移累积步幅。零、燎和朔夜分别保留原本的速度。脚步声跟随接触点。渲染复用 RGB565 行程编码与左右镜像，落脚时补偿相邻采样之间的像素差。腾空、攻击、受击和闪避依然用原动作。
 - 场景图层生成后，原有 480×480 RGB565 临时缓冲改作跑步帧缓存。仅载入当前人物，运行中不读文件，不在板上做关节解算。数据缺失时回退到旧姿势。
 - `node tests/gait.cjs` 校验每人的 32 帧独立性、落脚高度、离地、正反向位移和墙边收步。用两版游戏包和同一组输入在 aster-sim 比较 270 帧地面和投影像素，检查跑动时文件读取计数不变。
-- `node tools/run-preview.cjs` 录制三人双向跑动，用 [1.1.0](../dist/ChromaImpact-1.1.0.ast) 和 [1.1.2](../dist/riscv/osptek-p4/aster.chromaimpact.ast) 实际输出做[原速与半速对比](../dist/RunCompare.mp4)。
-- `node tools/run-preview.cjs --previous` 生成 [1.1.1 与 1.1.2 的对比](../dist/RunStyle.mp4)。
+- `node tools/run-preview.cjs` 录制三人双向跑动，用 1.1.0（`dist/ChromaImpact-1.1.0.ast`） 和 1.1.2（`dist/riscv/osptek-p4/aster.chromaimpact.ast`） 实际输出做原速与半速对比（`dist/RunCompare.mp4`）。
+- `node tools/run-preview.cjs --previous` 生成 1.1.1 与 1.1.2 的对比（`dist/RunStyle.mp4`）。

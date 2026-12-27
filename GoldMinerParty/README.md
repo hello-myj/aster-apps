@@ -65,7 +65,7 @@
 
 ## 局域网联机
 
-使用 Windows 菜单 4，或安装 Node.js 22+ 并从本目录运行以下命令。
+下载[房间服务 0.2.4](https://aster-releases.obs.cn-south-1.myhuaweicloud.com/releases/obs-abi5-20261227-party/aster-goldminer-party-room-0.2.4.zip)，安装带 npm 的 Node.js 22 或更新版本。在解压目录或本工程目录执行以下命令。已有完整试玩包时也可使用 Windows 菜单 4。
 
 ```sh
 npm --prefix server ci
