@@ -581,51 +581,77 @@ static int matches_device(uint32_t abi, uint32_t flags)
            (device.feature_flags & flags) == flags;
 }
 
+enum { BASE_CATALOG, SELECTED_CATALOG, OTHER_ABI_VIEWS };
+
+static int other_major(uint32_t abi)
+{
+    return abi >= 0x10000 && abi <= 0xffffff && (abi >> 16) != (device.abi_version >> 16);
+}
+
 /* The source orders compatible views by preference. Only the first base page
  * may select one. Keep the prefix when paging in either direction. */
 static int select_catalog(void)
 {
-    uint32_t abi, flags;
+    uint32_t abi, flags, seen[32] = {0};
     int views = json_key(&doc, 0, "catalog_views");
+    int foreign = views >= 0 && doc.tokens[views].type == '[' && doc.tokens[views].count;
     if (views >= 0 && doc.tokens[views].type == '[') {
         int at = views + 1;
         for (int i = 0; i < doc.tokens[views].count; i++, at = doc.tokens[at].next) {
             uint32_t id;
-            if (!number(at, "id", &id) && id >= 1 && id <= 999 &&
-                !number(at, "abi", &abi) && !number(at, "features", &flags) &&
-                matches_device(abi, flags)) {
-                aster_snprintf(catalog_prefix, sizeof(catalog_prefix), "v%u-", id);
-                return 1;
+            if (number(at, "id", &id) || id < 1 || id > 999 ||
+                number(at, "abi", &abi) || number(at, "features", &flags)) {
+                foreign = 0;
+                continue;
             }
+            if (matches_device(abi, flags)) {
+                aster_snprintf(catalog_prefix, sizeof(catalog_prefix), "v%u-", id);
+                return SELECTED_CATALOG;
+            }
+            uint32_t bit = 1u << (id % 32);
+            if (!other_major(abi) || (seen[id / 32] & bit))
+                foreign = 0;
+            seen[id / 32] |= bit;
         }
     }
-    if (!number(0, "extended_abi", &abi) && !number(0, "extended_features", &flags) &&
-        matches_device(abi, flags)) {
-        copystr(catalog_prefix, "extended-");
-        return 1;
+    if (json_key(&doc, 0, "extended_abi") >= 0 || json_key(&doc, 0, "extended_features") >= 0) {
+        if (number(0, "extended_abi", &abi) || number(0, "extended_features", &flags))
+            return BASE_CATALOG;
+        if (matches_device(abi, flags)) {
+            copystr(catalog_prefix, "extended-");
+            return SELECTED_CATALOG;
+        }
+        if (!other_major(abi))
+            return BASE_CATALOG;
+        if (views < 0)
+            foreign = 1;
     }
-    return 0;
+    return foreign ? OTHER_ABI_VIEWS : BASE_CATALOG;
 }
 
 static int read_catalog(void)
 {
+    int selection = BASE_CATALOG, incompatible = 0;
     if (static_base[0]) {
         char board[64], backend[24];
         if (text(0, "board", board, sizeof(board)) < 0 || !equals(board, device.board) ||
             text(0, "target", backend, sizeof(backend)) < 0 || !equals(backend, target))
             return -1;
-        if (!catalog_prefix[0] && catalog_page == 0 && select_catalog()) {
+        if (!catalog_prefix[0] && catalog_page == 0)
+            selection = select_catalog();
+        if (selection == SELECTED_CATALOG) {
             wanted = CATALOG;
             return 0;
         }
     }
     release_icons();
+    entry_count = catalog_ready = 0;
     int array = json_key(&doc, 0, "items");
     if (array < 0 || doc.tokens[array].type != '[' || doc.tokens[array].count > PAGE)
         return -1;
-    entry_count = doc.tokens[array].count;
+    int count = doc.tokens[array].count;
     int at = array + 1;
-    for (int i = 0; i < entry_count; i++) {
+    for (int i = 0; i < count; i++) {
         entry *e = &entries[i];
         memset(e, 0, sizeof(*e));
         if (text(at, "id", e->id, sizeof(e->id)) < 0 ||
@@ -636,8 +662,13 @@ static int read_catalog(void)
             number(at, "bytes", &e->bytes) || number(at, "file_count", &e->count) || !e->count ||
             e->count > 4097)
             return -1;
-        if (static_base[0] && verify_metadata(at, e))
-            return -1;
+        if (static_base[0]) {
+            int rc = verify_metadata(at, e);
+            if (rc == ASTER_EABI && selection == OTHER_ABI_VIEWS)
+                incompatible++;
+            else if (rc)
+                return -1;
+        }
         uint32_t verified = 0;
         e->verified = number(at, "verified", &verified) == 0 && verified == 1;
         if (text(at, "description", e->description, sizeof(e->description)) < 0)
@@ -680,24 +711,35 @@ static int read_catalog(void)
     }
     if (number(0, "total", &catalog_total) || catalog_total > 80008u)
         return -1;
-    if (catalog_page > 0 && !entry_count && catalog_total <= (uint32_t)catalog_page * PAGE) {
+    if (catalog_page > 0 && !count && catalog_total <= (uint32_t)catalog_page * PAGE) {
         catalog_page = list_offset = catalog_tail = 0;
         catalog_ready = 0;
         wanted = CATALOG;
         return 0;
     }
-    if (catalog_total < (uint32_t)catalog_page * PAGE + (unsigned)entry_count)
+    catalog_next = next_page();
+    if (catalog_next < -1 || catalog_total < (uint32_t)catalog_page * PAGE + (unsigned)count)
         return -1;
+    /* Only a complete, validated base page can prove that the source is
+     * for another ABI. A mixed page or a failed selected view is an error. */
+    if (incompatible) {
+        if (incompatible != count || catalog_next != -1 || catalog_total != (unsigned)count)
+            return -1;
+        catalog_total = count = 0;
+        aster_logf(ASTER_LOG_INFO, "STORE empty reason=abi board=%s target=%s abi=%u excluded=%d",
+                   device.board, target, device.abi_version, incompatible);
+    }
+    entry_count = count;
     if (catalog_tail)
         list_offset = entry_count ? ((entry_count - 1) / visible()) * visible() : 0;
     catalog_tail = 0;
     catalog_ready = 1;
-    installed_snapshot();
-    catalog_next = next_page();
-    if (catalog_next < -1)
-        return -1;
+    if (entry_count)
+        installed_snapshot();
     dirty = 1;
-    copystr(status_line, entry_count ? "仅显示与此设备兼容的版本" : "没有适配此设备的已发布应用");
+    copystr(status_line, incompatible ? "当前源暂无兼容应用，可在设置中换源"
+                         : entry_count ? "仅显示与此设备兼容的版本"
+                                       : "没有适配此设备的已发布应用");
     return 0;
 }
 
@@ -732,7 +774,7 @@ static int verify_metadata(int object, const entry *e)
         if (json_uint(&doc, a + 1 + i, &v[i]) || v[i] > 255)
             return -1;
     uint32_t abi = (v[0] << 16) | (v[1] << 8) | v[2];
-    if (v[0] != (device.abi_version >> 16) || abi > device.abi_version)
+    if (!v[0] || (!other_major(abi) && abi > device.abi_version))
         return -1;
     int screens = json_key(&doc, object, "screens");
     if (screens < 0 || doc.tokens[screens].type != '[')
@@ -751,7 +793,9 @@ static int verify_metadata(int object, const entry *e)
         if (!fit)
             return -1;
     }
-    return supported_requirements(json_key(&doc, object, "requires"));
+    if (supported_requirements(json_key(&doc, object, "requires")))
+        return -1;
+    return other_major(abi) ? ASTER_EABI : 0;
 }
 
 static int supported_requirements(int needs)
