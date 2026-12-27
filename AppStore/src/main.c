@@ -1449,6 +1449,46 @@ static int compact(void)
     return ge.h < 300;
 }
 
+static int empty_catalog(void)
+{
+    return view == LIST && catalog_ready && !catalog_total && !entry_count && catalog_next < 0;
+}
+
+typedef struct {
+    int x, y, w, h;
+} empty_action;
+
+static empty_action empty_button(int right)
+{
+    int small = portrait() || compact(), margin = small ? 8 : 12;
+    int w = ((int)ge.w - 2 * margin - 12) / 2;
+    return (empty_action){right ? (int)ge.w - margin - w : margin,
+                          (int)ge.h - (small ? 44 : 56), w, small ? 36 : 40};
+}
+
+static void centered_label(int cx, int y, unsigned px, uint16_t color, const char *s)
+{
+    int width = aster_gfx_text_w(px, s, strlen(s));
+    if (width < 0)
+        width = (int)(strlen(s) / 3 * px);
+    label(cx - width / 2, y, px, color, s);
+}
+
+static void draw_empty_catalog(void)
+{
+    empty_action left = empty_button(0);
+    int cx = ge.w / 2, cy = (left.y + (portrait() || compact() ? 48 : 64)) / 2;
+    int half = compact() ? 44 : 56;
+    aster_ge_rect_r(&ge, left.x, cy - half, ge.w - 2 * left.x, 2 * half, white, 10, 0);
+    centered_label(cx, cy - 25, portrait() ? 18 : 20, ink, "当前源暂无兼容应用");
+    centered_label(cx, cy + 9, 14, muted, "可在设置中更换下载源");
+    for (int i = 0; i < 2; i++) {
+        empty_action b = empty_button(i);
+        aster_ge_rect_r(&ge, b.x, b.y, b.w, b.h, i && network_busy() ? muted : blue, 8, 0);
+        centered_label(b.x + b.w / 2, b.y + (b.h - 16) / 2, 16, white, i ? "刷新" : "设置");
+    }
+}
+
 static int visible(void)
 {
     int n = portrait()  ? ((int)ge.h - 152) / 56
@@ -1933,7 +1973,9 @@ static void draw_portrait(void)
     label(12, 10, 20, ink, "Aster 商城");
     aster_snprintf(s, sizeof(s), "%s · %s", device.board, target);
     fit_label(12, 36, 10, muted, s, ge.w - 24);
-    if (view == LIST) {
+    if (empty_catalog())
+        draw_empty_catalog();
+    else if (view == LIST) {
         fit_label(12, 56, 11, muted, status_line, ge.w - 24);
         for (int row = 0; row < visible() && list_offset + row < entry_count; row++) {
             entry *e = &entries[list_offset + row];
@@ -2036,7 +2078,9 @@ static void draw_compact(void)
     label(12, 8, 20, ink, "Aster 商城");
     aster_snprintf(s, sizeof(s), "%s · %s", device.board, target);
     label(12, 34, 10, muted, s);
-    if (view == LIST) {
+    if (empty_catalog())
+        draw_empty_catalog();
+    else if (view == LIST) {
         label(12, 56, 11, muted, status_line);
         for (int row = 0; row < visible() && list_offset + row < entry_count; row++) {
             entry *e = &entries[list_offset + row];
@@ -2165,7 +2209,9 @@ static void draw(void)
     aster_snprintf(s, sizeof(s), "%s · %s", device.board, target);
     label(18, 49, 12, muted, s);
     int bottom = (int)ge.h - 56;
-    if (view == LIST) {
+    if (empty_catalog())
+        draw_empty_catalog();
+    else if (view == LIST) {
         label(18, 79, 12, muted, status_line);
         int n = visible();
         for (int row = 0; row < n && list_offset + row < entry_count; row++) {
@@ -2286,6 +2332,20 @@ static void tap(int x, int y)
     if (view == SETTINGS) {
         tap_settings(x, y);
         dirty = 1;
+        return;
+    }
+    if (empty_catalog()) {
+        for (int i = 0; i < 2; i++) {
+            empty_action b = empty_button(i);
+            if (x < b.x || x >= b.x + b.w || y < b.y || y >= b.y + b.h)
+                continue;
+            if (!i)
+                open_settings();
+            else if (!network_busy())
+                refresh();
+            dirty = 1;
+            break;
+        }
         return;
     }
     if (portrait()) {

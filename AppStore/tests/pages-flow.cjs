@@ -103,10 +103,14 @@ fs.mkdirSync(out, { recursive: true });
       total = 0;
       tap(h, 115, bottom + 18);
       await frames(h);
-      page(h, 0, 0);
+      assert(!h.logs.some(x => x.message.includes('STORE page current=0')));
       fs.writeFileSync(path.join(out, width + '-empty.png'), h.screen.toBuffer('image/png'));
+      const requests = seen.length;
+      tap(h, width / 2, bottom + 18); // Gap between the two buttons.
+      await frames(h);
+      assert.equal(seen.length, requests);
       total = 1;
-      tap(h, 115, bottom + 18);
+      tap(h, width * 3 / 4, bottom + 18);
       await frames(h);
       page(h, 1, 1);
       tap(h, width - 30, bottom + 18);
