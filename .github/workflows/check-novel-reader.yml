@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: hello-myj/aster-sdk
-          ref: 73c23f20cf38bfc7c9f569c8859925eea36216f7
+          ref: 9a1af19e0dcb3a2057280682924a0063d0f6f96a
           path: aster-sdk
           persist-credentials: false
       - uses: actions/setup-python@v5

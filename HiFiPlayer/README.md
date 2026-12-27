@@ -34,7 +34,7 @@ aster probe --hardware fakepod-s31 --port PORT
 aster deploy HiFiPlayer/dist/riscv/aster.hifi.ast --hardware fakepod-s31 --port PORT --run
 ```
 
-FAKE POD S31 的设备端 Type-C 接头有两个方向。若已进入读卡器模式，请在电脑安全弹出后返回桌面，再切回串口方向。需要读卡器时请查看[可选固件配置](https://github.com/hello-myj/aster-firmware/blob/main/boards/fakepod_s31/README.md#usb-读卡器)。在 P4C5 上部署时，将两条命令中的硬件参数替换为 `osptek-p4`。
+FAKE POD S31 的设备端 Type-C 接头有两个方向。若已进入读卡器模式，请在电脑安全弹出后返回桌面，再切回串口方向。S31 的 5.0.1 发行镜像已开启读卡器。自行编译时请参考[读卡器配置](https://github.com/hello-myj/aster-firmware/blob/main/boards/fakepod_s31/README.md#usb-读卡器)。在 P4C5 上部署时，将两条命令中的硬件参数替换为 `osptek-p4`。
 
 在 S31 的 `5.0.0-usb` 构建上，原有 0.4.28 已升级到 0.4.31，460×460 播放界面和加速度计初始化成功。软重启后连续三次以 AOT 模式启动和退出均正常。使用耳机在曲库内点「试听示例」，确认有声音，暂停、拖动进度和恢复播放均正常。实机联网目录见[商城验证记录](../docs/app-store-plan.zh-CN.md#abi-5-验证范围)。
 

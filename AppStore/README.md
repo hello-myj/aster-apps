@@ -4,7 +4,7 @@
 
 原生 C 应用，使用 Aster SDK 的绘图、触摸、HTTP(S)、文件系统和应用管理接口。需要 ABI 5.0 固件，权限为 `net`、`fs`、`kv`、`appmgr`。支持目录、详情、权限与体积提示、下载进度、取消、失败重试、打开已安装应用和服务地址设置。
 
-当前商城使用 SDK 5.0.x，适用于[固件 5.0.0](https://github.com/hello-myj/aster-firmware/releases/tag/firmware-v5.0.0)。自更新时，商城会检查安装清单与包内的最低 ABI，并确认包的目标 ABI 和设备主版本一致。跨 ABI 主版本迁移需要先安装匹配的新商城包。
+当前商城使用 SDK 5.0.x，适用于[固件 5.0.1](https://github.com/hello-myj/aster-firmware/releases/tag/firmware-v5.0.1)。自更新时，商城会检查安装清单与包内的最低 ABI，并确认包的目标 ABI 和设备主版本一致。跨 ABI 主版本迁移需要先安装匹配的新商城包。
 
 ## 0.3.11 独立的 ABI 5 发布源
 

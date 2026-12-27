@@ -8,7 +8,7 @@
 
 ### 弯道邮差
 
-1.1.1 面向鱼鹰 P4C5 的 ST7102 480×480 屏幕。使用 SDK 5.0.2 在 APPS 根目录执行下列命令。
+1.1.1 面向鱼鹰 P4C5 的 ST7102 480×480 屏幕。使用 SDK 5.0.3 在 APPS 根目录执行下列命令。
 
 ```sh
 python tools/build-store-variants.py PostalDrift --sdk ../aster-sdk

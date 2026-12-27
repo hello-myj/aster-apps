@@ -2,7 +2,7 @@
 
 当前工程面向 ABI 5.0。先看[应用版本与构建目标](docs/app-index.zh-CN.md)，再查[正式上架清单](https://github.com/hello-myj/aster-releases/blob/main/publication-abi5.json)。仓库还包含本地应用、移植研究与测试工程。
 
-[SDK 和开发 Skill](https://github.com/hello-myj/aster-sdk) · [正式固件和空卡资源](https://github.com/hello-myj/aster-firmware/releases/tag/firmware-v5.0.0) · [桌面模拟器源码](https://github.com/hello-myj/aster-sim) · [ABI 5 商城](https://aster-releases.obs.cn-south-1.myhuaweicloud.com/aster-source-v5.json)
+[SDK 5.0.3](https://github.com/hello-myj/aster-sdk/releases/tag/sdk-v5.0.3) · [开发 Skill](https://github.com/hello-myj/aster-sdk/blob/sdk-v5.0.3/.agents/skills/aster-app-development/SKILL.md) · [正式固件和空卡资源](https://github.com/hello-myj/aster-firmware/releases/tag/firmware-v5.0.1) · [桌面模拟器源码](https://github.com/hello-myj/aster-sim) · [ABI 5 商城](https://aster-releases.obs.cn-south-1.myhuaweicloud.com/aster-source-v5.json)
 
 ## 应用与支持设备
 

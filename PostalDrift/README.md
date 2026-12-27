@@ -6,7 +6,7 @@
 
 ## 1.1.1 安装
 
-游戏面向鱼鹰 P4C5（P4 v3.x、ST7102、480×480），使用 Aster ABI 5.0 和 RISC-V AOT。在[固件 5.0.0](https://github.com/hello-myj/aster-firmware/releases/tag/firmware-v5.0.0) 的商城 0.3.11 刷新目录，找到「弯道邮差」后点「下载」。商城会将程序和 34 个资源一起安装，首次下载约 25.3 MiB。请为下载暂存和安装槽都预留空间。
+游戏面向鱼鹰 P4C5（P4 v3.x、ST7102、480×480），使用 Aster ABI 5.0 和 RISC-V AOT。在[固件 5.0.1](https://github.com/hello-myj/aster-firmware/releases/tag/firmware-v5.0.1) 的商城 0.3.11 刷新目录，找到「弯道邮差」后点「下载」。商城会将程序和 34 个资源一起安装，首次下载约 25.3 MiB。请为下载暂存和安装槽都预留空间。
 
 游戏可离线运行。安装后只申请应用私有文件权限 `fs`。从 ABI 4.x 升级需要换用 1.1.1 的 ABI 5 安装包。旧存档和录像请先保留，切勿用演示存档覆盖自己的进度。
 
@@ -86,7 +86,7 @@
 
 ## 运行、存档和验证
 
-桌面试玩请使用 [ABI 5 模拟器源码](https://github.com/hello-myj/aster-sim) 和 [SDK 5.0.2](https://github.com/hello-myj/aster-sdk/releases/tag/sdk-v5.0.2)。默认读取同级的 `aster-sim`，可用 `ASTER_SIM_ROOT` 选择本地源码。启动脚本接入原生桌面的键盘事件，保留模拟器的触摸、虚拟 SD 和音频。直接手动导入 AST 时，键盘转发取决于该模拟器版本。两种启动入口均使用同一个 AST。
+桌面试玩请使用 [ABI 5 模拟器源码](https://github.com/hello-myj/aster-sim) 和 [SDK 5.0.3](https://github.com/hello-myj/aster-sdk/releases/tag/sdk-v5.0.3)。默认读取同级的 `aster-sim`，可用 `ASTER_SIM_ROOT` 选择本地源码。启动脚本接入原生桌面的键盘事件，保留模拟器的触摸、虚拟 SD 和音频。直接手动导入 AST 时，键盘转发取决于该模拟器版本。两种启动入口均使用同一个 AST。
 
 - 常规入口 `sim.cmd` 的进度在 `build/desktop-player-11`。首次启动 1.1 且新目录还没有存档时，从 `build/desktop-player` 复制旧版进度。订单、邮币、车库、星数和设置保留。旧时间显示为「旧短线」，新路线独立计时和录像。旧目录与旧录像保持原样，之后两版的进度互不影响。中途退出一场会从这一单的起点重开。
 - `sim-tour.cmd` 首次使用时把[通关档与 54 条录像](examples/roadbook.zip)装入独立的 `build/desktop-tour-11`。存档来自模拟器全流程回放，已取得 162 星与六枚邮戳。含剧情剧透。选择「邮局 → 邮路」可直接看终点录像，点「车库」可直接换车。以后保留自己在这个档里的改动。
