@@ -1,0 +1,7 @@
+# Hashes in the Store cover the exact bytes of every resource, including notices.
+res/** -text
+# This upstream license is a byte-for-byte payload, including the original spacing.
+res/OFL.txt -whitespace
+examples/*.zip binary
+*.lrc text eol=lf
+*.cjs text eol=lf

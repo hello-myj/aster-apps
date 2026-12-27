@@ -22,6 +22,7 @@
 | [OutRun](../OutRun/README.md) | `aster.outrun` | 0.5.3 | 5.0.0 | 5.0 | riscv / xtensa |
 | [PAL](../PAL/README.md) | `aster.pal` | 0.13.3 | 5.0.0 | 5.0 | riscv / xtensa |
 | [PixelWheels](../PixelWheels/README.md) | `aster.pixelwheels` | 0.2.3 | 5.0.0 | 5.0 | riscv / xtensa |
+| [PostalDrift](../PostalDrift/README.md) | `aster.postaldrift` | 1.1.1 | 5.0.0 | 5.0 | riscv |
 | [StoreDemo](../StoreDemo/README.md) | `aster.store.demo` | 1.0.1 | 5.0.0 | 5.0 | riscv / xtensa |
 | [TidalRecords](../TidalRecords/README.md) | `aster.tidalrecords` | 1.0.1 | 5.0.0 | 5.0 | riscv |
 | [TouchTest](../TouchTest/README.md) | `aster.touchtest` | 1.0.4 | 5.0.0 | 5.0 | riscv / xtensa |

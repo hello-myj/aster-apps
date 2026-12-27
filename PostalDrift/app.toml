@@ -1,0 +1,37 @@
+[app]
+id = "aster.postaldrift"
+name = "弯道邮差"
+description = "把夏天寄出去，绕过九十九个弯，也要亲手给你。"
+version = "1.1.1"
+abi = "5.0.0"
+abi_min = "5.0"
+aot = true
+optimize = "O3"
+orientation = "portrait"
+category = "game"
+stack = 65536
+initial_memory = 5505024
+max_memory = 6291456
+heap = 786432
+requires = ["display", "touch", "filesystem", "audio-out", "audio-effects", "audio-effects-memory"]
+permissions = ["fs"]
+supported_boards = ["osptek-p4-st7102", "aster.simulator"]
+icon = "res/icon.bin"
+assets = [
+  "res/OFL.txt", "res/font.bin", "res/sky.bin", "res/story.bin", "res/faces.bin",
+  "res/accents.bin", "res/fleet.bin", "res/world.bin", "res/snd/fx.bin",
+  "res/snd/00.mp3", "res/snd/01.mp3", "res/snd/02.mp3",
+  "res/snd/03.mp3", "res/snd/04.mp3", "res/snd/05.mp3",
+  "res/snd/06.mp3", "res/snd/07.mp3", "res/snd/08.mp3",
+  "res/snd/09.mp3", "res/snd/10.mp3", "res/snd/11.mp3",
+  "res/snd/12.mp3", "res/snd/13.mp3", "res/snd/14.mp3",
+  "res/snd/15.mp3", "res/snd/16.mp3", "res/snd/17.mp3",
+  "res/snd/18.mp3", "res/snd/19.mp3", "res/snd/20.mp3",
+  "res/snd/21.mp3", "res/snd/22.mp3", "res/snd/23.mp3", "res/snd/24.mp3"
+]
+
+[sdk]
+target = "riscv"
+
+[build]
+cflags = ["-mbulk-memory", "-Werror"]

@@ -1,0 +1,13 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 108
+SortIncludes: Never
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortFunctionsOnASingleLine: InlineOnly
+AllowShortLoopsOnASingleLine: true
+BreakStringLiterals: false
+BinPackArguments: true
+AlignAfterOpenBracket: Align
+IndentCaseLabels: true
+PointerAlignment: Right
+ForEachMacros: [ FOR ]

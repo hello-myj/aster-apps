@@ -6,6 +6,19 @@
 
 ## 一次性准备
 
+### 弯道邮差
+
+1.1.1 面向鱼鹰 P4C5 的 ST7102 480×480 屏幕。使用 SDK 5.0.2 在 APPS 根目录执行下列命令。
+
+```sh
+python tools/build-store-variants.py PostalDrift --sdk ../aster-sdk
+python common/tests/check_p4_packages.py --packages PostalDrift/dist/market/riscv PostalDrift
+```
+
+商城变体的程序在 `PostalDrift/dist/market/riscv/aster.postaldrift.ast`，34 份资源在同级 `resources/res/` 中。必须保留 `res/` 前缀。使用本地 StoreServer 时执行 `python -m StoreServer publish-project PostalDrift --target riscv`，服务会从 [store.toml](../PostalDrift/store.toml) 读取板型限制。桌面和串口部署另用[包含全部资源的安装包](../PostalDrift/docs/verification.md)。
+
+### 其他工程
+
 先按各工程文档安装资源转换依赖，并运行原有素材准备工具。WSL/Linux 构建需要 Python 3.11+、SDK 的 WASI/AOT 工具链；设置 `ASTER_WASI_SDK`、`ASTER_WAMRC`，必要时设置 `ASTER_SDK`。默认 SDK 为本仓库同级 `aster-sdk`。
 
 - OutRun：`tools/prepare_assets.py`、`tools/prepare_audio.py`。

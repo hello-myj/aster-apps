@@ -1,0 +1,725 @@
+{
+  "version": "1.1.1",
+  "abi": {
+    "min": "5.0",
+    "target": "5.0.0"
+  },
+  "package": {
+    "bytes": 26530924,
+    "sha256": "78f5625db4f748fe4dc76005e92e78eebb8094d61c78dd9a0a00b33822224a1e",
+    "assets": 34,
+    "wasm": 250618,
+    "aot": 550200,
+    "heapBase": 4254224,
+    "memory": 5505024
+  },
+  "campaign": {
+    "frames": 122468,
+    "inputs": 39876,
+    "deliveries": 54,
+    "attempts": 54,
+    "routeStars": 162,
+    "recordingsChecked": 54,
+    "results": [
+      {
+        "title": "鱼画的地址",
+        "sectors": 3,
+        "metres": 3144,
+        "attempts": 1,
+        "bestCentiseconds": 4540,
+        "input": "keyboard"
+      },
+      {
+        "title": "散落的蓝边信",
+        "sectors": 3,
+        "metres": 3456,
+        "attempts": 1,
+        "bestCentiseconds": 5088,
+        "input": "touch"
+      },
+      {
+        "title": "海风练习曲",
+        "sectors": 3,
+        "metres": 3936,
+        "attempts": 1,
+        "bestCentiseconds": 5670,
+        "input": "keyboard"
+      },
+      {
+        "title": "玻璃浮球",
+        "sectors": 3,
+        "metres": 4416,
+        "attempts": 1,
+        "bestCentiseconds": 6578,
+        "input": "touch"
+      },
+      {
+        "title": "船笛响三声",
+        "sectors": 3,
+        "metres": 4584,
+        "attempts": 1,
+        "bestCentiseconds": 6512,
+        "input": "keyboard"
+      },
+      {
+        "title": "浪尖上的红灯",
+        "sectors": 4,
+        "metres": 6552,
+        "attempts": 1,
+        "bestCentiseconds": 9420,
+        "input": "touch"
+      },
+      {
+        "title": "第一筐早橘",
+        "sectors": 3,
+        "metres": 4368,
+        "attempts": 1,
+        "bestCentiseconds": 6375,
+        "input": "keyboard"
+      },
+      {
+        "title": "风车的影子",
+        "sectors": 3,
+        "metres": 4536,
+        "attempts": 1,
+        "bestCentiseconds": 6585,
+        "input": "touch"
+      },
+      {
+        "title": "三轮车队",
+        "sectors": 3,
+        "metres": 4680,
+        "attempts": 1,
+        "bestCentiseconds": 6742,
+        "input": "keyboard"
+      },
+      {
+        "title": "竹筐里的晴天",
+        "sectors": 3,
+        "metres": 4560,
+        "attempts": 1,
+        "bestCentiseconds": 6557,
+        "input": "touch"
+      },
+      {
+        "title": "果园折返跑",
+        "sectors": 3,
+        "metres": 5016,
+        "attempts": 1,
+        "bestCentiseconds": 7122,
+        "input": "keyboard"
+      },
+      {
+        "title": "橘红发卡弯",
+        "sectors": 4,
+        "metres": 6624,
+        "attempts": 1,
+        "bestCentiseconds": 9520,
+        "input": "touch"
+      },
+      {
+        "title": "雾里的水声",
+        "sectors": 3,
+        "metres": 4512,
+        "attempts": 1,
+        "bestCentiseconds": 6487,
+        "input": "keyboard"
+      },
+      {
+        "title": "旧木桥",
+        "sectors": 3,
+        "metres": 4848,
+        "attempts": 1,
+        "bestCentiseconds": 7007,
+        "input": "touch"
+      },
+      {
+        "title": "谷底回旋",
+        "sectors": 3,
+        "metres": 4776,
+        "attempts": 1,
+        "bestCentiseconds": 6697,
+        "input": "keyboard"
+      },
+      {
+        "title": "写给护林员",
+        "sectors": 3,
+        "metres": 5016,
+        "attempts": 1,
+        "bestCentiseconds": 7182,
+        "input": "touch"
+      },
+      {
+        "title": "不能停的秒针",
+        "sectors": 3,
+        "metres": 5040,
+        "attempts": 1,
+        "bestCentiseconds": 7195,
+        "input": "keyboard"
+      },
+      {
+        "title": "绿灯穿林",
+        "sectors": 4,
+        "metres": 6984,
+        "attempts": 1,
+        "bestCentiseconds": 9882,
+        "input": "touch"
+      },
+      {
+        "title": "十点的点歌单",
+        "sectors": 3,
+        "metres": 4800,
+        "attempts": 1,
+        "bestCentiseconds": 6833,
+        "input": "keyboard"
+      },
+      {
+        "title": "隧道里的回拨",
+        "sectors": 3,
+        "metres": 4920,
+        "attempts": 1,
+        "bestCentiseconds": 7670,
+        "input": "touch"
+      },
+      {
+        "title": "零时换台",
+        "sectors": 3,
+        "metres": 4920,
+        "attempts": 1,
+        "bestCentiseconds": 6988,
+        "input": "keyboard"
+      },
+      {
+        "title": "过期的磁带",
+        "sectors": 3,
+        "metres": 5112,
+        "attempts": 1,
+        "bestCentiseconds": 7475,
+        "input": "touch"
+      },
+      {
+        "title": "雨刷打拍子",
+        "sectors": 3,
+        "metres": 5424,
+        "attempts": 1,
+        "bestCentiseconds": 7663,
+        "input": "keyboard"
+      },
+      {
+        "title": "电波追逐战",
+        "sectors": 4,
+        "metres": 7272,
+        "attempts": 1,
+        "bestCentiseconds": 10398,
+        "input": "touch"
+      },
+      {
+        "title": "山下还是夏天",
+        "sectors": 3,
+        "metres": 5184,
+        "attempts": 1,
+        "bestCentiseconds": 7662,
+        "input": "keyboard"
+      },
+      {
+        "title": "缆车的约定",
+        "sectors": 3,
+        "metres": 5064,
+        "attempts": 1,
+        "bestCentiseconds": 7305,
+        "input": "touch"
+      },
+      {
+        "title": "除雪车的尾灯",
+        "sectors": 3,
+        "metres": 5232,
+        "attempts": 1,
+        "bestCentiseconds": 8375,
+        "input": "keyboard"
+      },
+      {
+        "title": "保温瓶",
+        "sectors": 3,
+        "metres": 5160,
+        "attempts": 1,
+        "bestCentiseconds": 7425,
+        "input": "touch"
+      },
+      {
+        "title": "雪道以外",
+        "sectors": 3,
+        "metres": 5448,
+        "attempts": 1,
+        "bestCentiseconds": 7697,
+        "input": "keyboard"
+      },
+      {
+        "title": "雪落在后窗",
+        "sectors": 4,
+        "metres": 7272,
+        "attempts": 1,
+        "bestCentiseconds": 10242,
+        "input": "touch"
+      },
+      {
+        "title": "云上的信箱",
+        "sectors": 3,
+        "metres": 5496,
+        "attempts": 1,
+        "bestCentiseconds": 7975,
+        "input": "keyboard"
+      },
+      {
+        "title": "星图折痕",
+        "sectors": 3,
+        "metres": 5760,
+        "attempts": 1,
+        "bestCentiseconds": 8113,
+        "input": "touch"
+      },
+      {
+        "title": "极光试投",
+        "sectors": 3,
+        "metres": 5832,
+        "attempts": 1,
+        "bestCentiseconds": 8325,
+        "input": "keyboard"
+      },
+      {
+        "title": "最后一班邮车",
+        "sectors": 3,
+        "metres": 5880,
+        "attempts": 1,
+        "bestCentiseconds": 8510,
+        "input": "touch"
+      },
+      {
+        "title": "山顶等你",
+        "sectors": 3,
+        "metres": 5928,
+        "attempts": 1,
+        "bestCentiseconds": 8398,
+        "input": "keyboard"
+      },
+      {
+        "title": "两声喇叭",
+        "sectors": 4,
+        "metres": 8424,
+        "attempts": 1,
+        "bestCentiseconds": 11887,
+        "input": "touch"
+      },
+      {
+        "title": "浮标之间",
+        "sectors": 3,
+        "metres": 3888,
+        "attempts": 1,
+        "bestCentiseconds": 5563,
+        "input": "keyboard"
+      },
+      {
+        "title": "白帆车阵",
+        "sectors": 3,
+        "metres": 3936,
+        "attempts": 1,
+        "bestCentiseconds": 5715,
+        "input": "touch"
+      },
+      {
+        "title": "灯塔零碰撞",
+        "sectors": 3,
+        "metres": 3624,
+        "attempts": 1,
+        "bestCentiseconds": 5212,
+        "input": "keyboard"
+      },
+      {
+        "title": "筐底的橘子",
+        "sectors": 3,
+        "metres": 3888,
+        "attempts": 1,
+        "bestCentiseconds": 5598,
+        "input": "touch"
+      },
+      {
+        "title": "逆风高跳",
+        "sectors": 3,
+        "metres": 3840,
+        "attempts": 1,
+        "bestCentiseconds": 5458,
+        "input": "keyboard"
+      },
+      {
+        "title": "金色连弯",
+        "sectors": 3,
+        "metres": 4056,
+        "attempts": 1,
+        "bestCentiseconds": 5788,
+        "input": "touch"
+      },
+      {
+        "title": "追着松针",
+        "sectors": 3,
+        "metres": 3864,
+        "attempts": 1,
+        "bestCentiseconds": 6323,
+        "input": "keyboard"
+      },
+      {
+        "title": "溪谷邮门",
+        "sectors": 3,
+        "metres": 4128,
+        "attempts": 1,
+        "bestCentiseconds": 5820,
+        "input": "touch"
+      },
+      {
+        "title": "木轮竞速",
+        "sectors": 3,
+        "metres": 4128,
+        "attempts": 1,
+        "bestCentiseconds": 5780,
+        "input": "keyboard"
+      },
+      {
+        "title": "四分半钟前",
+        "sectors": 3,
+        "metres": 4248,
+        "attempts": 1,
+        "bestCentiseconds": 6463,
+        "input": "touch"
+      },
+      {
+        "title": "穿针引线",
+        "sectors": 3,
+        "metres": 4176,
+        "attempts": 1,
+        "bestCentiseconds": 5880,
+        "input": "keyboard"
+      },
+      {
+        "title": "末班电台",
+        "sectors": 3,
+        "metres": 4464,
+        "attempts": 1,
+        "bestCentiseconds": 6192,
+        "input": "touch"
+      },
+      {
+        "title": "白桦小径",
+        "sectors": 3,
+        "metres": 3912,
+        "attempts": 1,
+        "bestCentiseconds": 5593,
+        "input": "keyboard"
+      },
+      {
+        "title": "风雪借道",
+        "sectors": 3,
+        "metres": 4056,
+        "attempts": 1,
+        "bestCentiseconds": 6808,
+        "input": "touch"
+      },
+      {
+        "title": "无翼滑翔",
+        "sectors": 3,
+        "metres": 4248,
+        "attempts": 1,
+        "bestCentiseconds": 6120,
+        "input": "keyboard"
+      },
+      {
+        "title": "北斗七星",
+        "sectors": 3,
+        "metres": 4512,
+        "attempts": 1,
+        "bestCentiseconds": 6347,
+        "input": "touch"
+      },
+      {
+        "title": "八分钟的光",
+        "sectors": 3,
+        "metres": 4608,
+        "attempts": 1,
+        "bestCentiseconds": 6468,
+        "input": "keyboard"
+      },
+      {
+        "title": "写给第一名",
+        "sectors": 4,
+        "metres": 6648,
+        "attempts": 1,
+        "bestCentiseconds": 9348,
+        "input": "touch"
+      }
+    ]
+  },
+  "towns": {
+    "frames": 3651,
+    "inputs": 294,
+    "quests": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "endings": 2,
+    "timeTrialFrames": 3765,
+    "timeTrialInputs": 294
+  },
+  "relay": {
+    "legs": 14,
+    "distance": 21755
+  },
+  "balance": {
+    "idle0": {
+      "total": 54,
+      "won": 0,
+      "main": 0
+    },
+    "idle1": {
+      "total": 54,
+      "won": 0,
+      "main": 0
+    },
+    "idle2": {
+      "total": 54,
+      "won": 0,
+      "main": 0
+    },
+    "held": {
+      "total": 54,
+      "won": 0,
+      "main": 0
+    },
+    "discrete": {
+      "total": 54,
+      "won": 16,
+      "main": 15
+    },
+    "touch": {
+      "total": 54,
+      "won": 2,
+      "main": 2
+    }
+  },
+  "headToHead": {
+    "tests": 49,
+    "groundOverlaps": 0,
+    "finish35": 1
+  },
+  "controls": [
+    "Fresh save, story focus and five P4 contacts",
+    "Garage tryout preserves the exact challenge, paint and progress",
+    "Audio switch, gallery return, book, settings and handbook",
+    "Dual slots recover truncated and corrupt data, then accept writes",
+    "First simulator revision migrates, preserving stars and tuning",
+    "Upgrade debit caps and persistent car selection",
+    "Town weather, postcard and a held virtual joystick"
+  ],
+  "native": [
+    {
+      "mode": "desktop-smoke",
+      "version": "1.1.1",
+      "abi": "5.0.0",
+      "images": [
+        "title",
+        "letter",
+        "line",
+        "first",
+        "corner",
+        "boost",
+        "pause"
+      ],
+      "elapsed": 12.031,
+      "pcmFrames": 333168,
+      "peak": 8528,
+      "mediaPositions": {
+        "title": 217,
+        "letter": 901,
+        "line": 1837,
+        "first": 5437,
+        "corner": 7489,
+        "boost": 8245,
+        "pause": 10333
+      },
+      "performance": [
+        {
+          "ms": 3001,
+          "submitted": 179,
+          "failed": 0,
+          "drawMs": 0.4,
+          "presentMs": 1.6,
+          "effects": "8/0"
+        },
+        {
+          "ms": 3009,
+          "submitted": 180,
+          "failed": 0,
+          "drawMs": 0.4,
+          "presentMs": 1.6,
+          "effects": "13/0"
+        }
+      ]
+    },
+    {
+      "mode": "desktop-gallery",
+      "version": "1.1.1",
+      "abi": "5.0.0",
+      "images": [
+        "unlocked",
+        "last-route",
+        "record",
+        "leader",
+        "running",
+        "shadow",
+        "exit-film"
+      ],
+      "elapsed": 11.015,
+      "pcmFrames": 156384,
+      "peak": 11969,
+      "mediaPositions": {
+        "unlocked": 541,
+        "last-route": 325,
+        "record": 937,
+        "leader": 613,
+        "running": 2917,
+        "shadow": 4213,
+        "exit-film": 2125
+      },
+      "performance": []
+    }
+  ],
+  "occlusion": [
+    {
+      "label": "tree-after",
+      "covered": 953,
+      "visible": 640,
+      "particles": 0
+    },
+    {
+      "label": "roof-after",
+      "covered": 571,
+      "visible": 1022,
+      "particles": 0
+    },
+    {
+      "label": "tree-sunset",
+      "covered": 970,
+      "visible": 623,
+      "particles": 0
+    },
+    {
+      "label": "roof-sunset",
+      "covered": 571,
+      "visible": 1022,
+      "particles": 0
+    },
+    {
+      "label": "tree-rain",
+      "covered": 946,
+      "visible": 628,
+      "particles": 19
+    },
+    {
+      "label": "roof-rain",
+      "covered": 571,
+      "visible": 1010,
+      "particles": 12
+    },
+    {
+      "label": "tree-snow",
+      "covered": 944,
+      "visible": 635,
+      "particles": 14
+    },
+    {
+      "label": "roof-snow",
+      "covered": 571,
+      "visible": 1017,
+      "particles": 5
+    },
+    {
+      "label": "tree-after-wide",
+      "covered": 953,
+      "visible": 640,
+      "particles": 0
+    },
+    {
+      "label": "collection-after",
+      "covered": 953,
+      "visible": 640,
+      "particles": 0
+    }
+  ],
+  "upgrade": {
+    "migrated": 54,
+    "theme": true,
+    "heat": {
+      "hotSpeed": 229,
+      "cooled": true
+    },
+    "checkpointFailure": true,
+    "chase": {
+      "metres": 3936,
+      "drifts": 20,
+      "passed": 12,
+      "centis": 5662,
+      "max": 294,
+      "stars": 3,
+      "splits": [
+        {
+          "at": 1805,
+          "remaining": 4361,
+          "bonus": 1
+        },
+        {
+          "at": 3610,
+          "remaining": 6163,
+          "bonus": 1
+        }
+      ]
+    },
+    "driver": {
+      "metres": 3936,
+      "drifts": 20,
+      "passed": 12,
+      "centis": 5662,
+      "max": 294,
+      "stars": 3,
+      "splits": [
+        {
+          "at": 1805,
+          "remaining": 4361,
+          "bonus": 1
+        },
+        {
+          "at": 3610,
+          "remaining": 6163,
+          "bonus": 1
+        }
+      ]
+    }
+  },
+  "archive": {
+    "bytes": 208470,
+    "sha256": "304cbe674a75050f4387521360a309bb20db58000722e8d4e7b0d9876fbaec0f"
+  },
+  "theme": {
+    "bytes": 2516400,
+    "sha256": "7a62d048837ba2b40ac3b6a62f2c50bf62fc5f8e337e449c00b1bea1c51d6d17"
+  },
+  "vocals": {
+    "length": 209664,
+    "decodedFrames": 528791,
+    "peak": 18999,
+    "actualPositions": {
+      "chorus": 50185,
+      "seat": 56449,
+      "follow": 57601
+    }
+  }
+}

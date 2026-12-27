@@ -85,6 +85,16 @@ The two supplied recordings are documented in `GoldMinerParty/assets/music/READM
 Artwork, sound effects and recordings retain their separate terms. Distribution
 with this application does not relicense those materials under the code license.
 
+## PostalDrift
+
+The game uses a Noto Sans SC glyph subset. The SIL Open Font License 1.1 and
+font copyright notice accompany it in [PostalDrift/res/OFL.txt](PostalDrift/res/OFL.txt).
+The project supplies the finished artwork, procedural instrumentals and sound
+effects. The vocal track is the supplied in-game edition of
+[把夏天寄出去](PostalDrift/docs/theme.md), created with Suno. See the
+[audio credits](PostalDrift/docs/score.md) for the source tools and file layout.
+The repository code license does not relicense these assets.
+
 ## OpenTyrian
 
 OpenTyrian engine code is GPL-2.0-or-later; offline OPL synthesis retains its

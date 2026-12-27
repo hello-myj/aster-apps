@@ -1,0 +1,10 @@
+# Reproducible intermediate sprite sheets and simulator state
+/res/motors.bin
+/res/scenery.bin
+/build/
+/dist/
+/audio/
+/docs/themeA.lrc
+/art/PROMPTS.md
+*.sav
+**/__pycache__/
