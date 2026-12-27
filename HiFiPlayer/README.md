@@ -1,6 +1,6 @@
 # Aster 音乐
 
-当前使用 SDK 5.0.x 重新生成 RISC-V AOT。保留播放器界面、字形和现有曲库。
+Aster 音乐 0.4.31 使用 SDK 5.0.x 构建 RISC-V AOT。通过同一个 `aster.hifi` 应用 ID 更新播放器，可沿用原有曲库和应用数据。
 
 支持 FAKE POD NANO PRO（460×460）和鱼鹰光电 P4C5 ST7102（480×480），两块板共用 RISC-V AOT 安装包。需要 ABI 5.0 和 `media-player` 服务。鱼鹰板需要启用 ES8311 本地音乐输出的固件，支持 32、44.1 和 48 kHz 音源，经板载单声道 DAC 以 16 位播放。FAKE POD 还支持系统蓝牙音频。
 
@@ -23,7 +23,22 @@
 - 返回桌面保留后台音乐；切换模式会停止前一种源。当前不提供发送模式的耳机按键遥控或 AAC。
 - 曲库为目录当前层，不递归子目录。安装包声明支持 `fakepod-s31` 和 `osptek-p4-st7102`，同时要求 `media-player`。支持板型检查的固件会在启动时核对这两项。
 
-构建：在配置好 SDK 的终端运行 `aster build HiFiPlayer --target riscv --aot`，串口安装使用 `aster deploy PACKAGE --target riscv --port COM14 --run`，实际端口以设备识别结果为准。
+## 构建与实机检查
+
+在 APPS 仓库根目录运行。先用 `aster ports` 查看连接，把 `PORT` 替换为本机实际端口。确认板型和 ABI 匹配后再部署。
+
+```sh
+aster build HiFiPlayer --target riscv --aot
+aster ports
+aster probe --hardware fakepod-s31 --port PORT
+aster deploy HiFiPlayer/dist/riscv/aster.hifi.ast --hardware fakepod-s31 --port PORT --run
+```
+
+FAKE POD S31 的设备端 Type-C 接头有两个方向。若已进入读卡器模式，请在电脑安全弹出后返回桌面，再切回串口方向。需要读卡器时请查看[可选固件配置](https://github.com/hello-myj/aster-firmware/blob/main/boards/fakepod_s31/README.md#usb-读卡器)。在 P4C5 上部署时，将两条命令中的硬件参数替换为 `osptek-p4`。
+
+在 S31 的 `5.0.0-usb` 构建上，原有 0.4.28 已升级到 0.4.31，460×460 播放界面和加速度计初始化成功。软重启后连续三次以 AOT 模式启动和退出均正常。使用耳机在曲库内点「试听示例」，确认有声音，暂停、拖动进度和恢复播放均正常。实机联网目录见[商城验证记录](../docs/app-store-plan.zh-CN.md#abi-5-验证范围)。
+
+## 试听示例与封面
 
 `audio/demo.flac` 是 48 kHz/24 位双声道原创试听旋律，`art/moonlight.bmp` 是原创默认封面，配套同步示例文字位于 `audio/demo.lrc`，三者均采用 MIT 授权。
 
