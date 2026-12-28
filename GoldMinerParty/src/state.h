@@ -26,7 +26,7 @@ typedef struct {
 
 typedef struct {
     int page, guide, local, menu, reconnect, save_failed;
-    int direct;
+    int direct, mix;
     char direct_code[9];
     const char *entry, *notice;
     snapshot_t current, previous;
@@ -38,7 +38,6 @@ typedef struct {
 extern const char *const errors[RULE_CHANGED + 1];
 void view_draw(const screen_t *screen);
 int view_hit(const screen_t *screen, int x, int y);
-int view_frame_mix(const screen_t *screen);
 int view_bomb(const screen_t *s, int id, int x, int y);
 int win_state(const snapshot_t *s, int id);
 

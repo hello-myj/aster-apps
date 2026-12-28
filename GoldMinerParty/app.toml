@@ -2,7 +2,7 @@
 id = "aster.goldminer.party"
 name = "黄金矿工 · 多人版"
 description = "把金脉分给伙伴，把最后一钩留给奇迹。"
-version = "0.2.5"
+version = "0.2.6"
 abi = "5.0.0"
 abi_min = "5.0"
 aot = true

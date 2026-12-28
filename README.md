@@ -16,7 +16,7 @@
 
 - [Aster 阅读](NovelReader/README.md) 可在鱼鹰 P4C5 与 FAKE POD NANO PRO 的方屏上使用。
 - [極彩夜行·重击](ChromaImpact/README.md) 在鱼鹰 P4C5 上提供街区战斗与伙伴招募。
-- [黄金矿工多人版](GoldMinerParty/README.md) 支持鱼鹰 P4C5 和立创 S3。电脑对战和同屏双人可以离线游玩。0.2.5 支持两至四台设备在同一局域网直接建房，使用八位房间号。原四位号电脑服务模式仍可用。
+- [黄金矿工多人版](GoldMinerParty/README.md) 支持鱼鹰 P4C5 和立创 S3。电脑对战和同屏双人可以离线游玩。自 0.2.5 起，两至四台设备可用八位房间号在同一局域网直接联机。建议房主和客人都升级到 0.2.6，改善矿钩移动和操作响应。原四位号电脑服务模式仍可用。
 - [弯道邮差](PostalDrift/README.md) 在鱼鹰 P4C5 上驾驶邮车送信，支持漂移、驾驶舱视角和最佳路线回放。程序与 34 份资源由商城一起安装。
 
 - [潮汐唱片社](TidalRecords/README.md) 支持 FAKE POD NANO PRO、鱼鹰 P4C5 和 Aster 模拟器。和小猫阿沫一起连线采音，收集六座岛的唱片，编一段八拍小调。

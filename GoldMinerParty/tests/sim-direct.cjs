@@ -11,7 +11,7 @@ function loopback() {
   require('node:os').networkInterfaces = () => ({ lo: [{ family: 'IPv4', address, internal: true }] });
   const dgram = require('node:dgram');
   const create = dgram.createSocket;
-  const JOIN = 1, STATE = 5, HEADER = 20;
+  const JOIN = 1, INPUT = 3, STATE = 5, HEADER = 20;
   let open = 0, latest = {}, blocked = false;
   dgram.createSocket = (...args) => {
     const socket = create(...args);
@@ -22,7 +22,12 @@ function loopback() {
     socket.bind = port => bind(port, address);
     socket.send = (data, port, ip, callback) => {
       assert.equal(ip, address);
-      if (blocked) {
+      const drop = data[3] === INPUT && stats.dropNextInput;
+      if (drop) {
+        stats.dropNextInput = false;
+        stats.inputDropped = true;
+      }
+      if (blocked || drop) {
         setImmediate(() => callback(null));
         return;
       }
@@ -50,6 +55,9 @@ function loopback() {
       stats.rounds = state[17];
       stats.seconds = state[18];
       if (state[4] === 2) {
+        // Count fresh simulation steps, not retransmitted packets.
+        const tick = state.readUInt16LE(14);
+        if (stats.playTicks && tick > (stats.playTicks.at(-1) ?? -1)) stats.playTicks.push(tick);
         for (let seat = 0; seat < 4; seat++)
           if (state[32 + 44 * seat + 20]) stats.hooks |= 1 << seat;
       }
@@ -59,7 +67,9 @@ function loopback() {
   return (host, options) => {
     if (typeof options.blocked === 'boolean') blocked = options.blocked;
     assert.equal(host.ws.slots.size, 0, 'Direct mode may not open a WebSocket');
-    return { ...latest, open, slots: host.network.slots.size };
+    if (options.samplePlay) latest.playTicks = [];
+    if (options.dropNextInput) latest.dropNextInput = true;
+    return { ...latest, frame: host.frame, open, slots: host.network.slots.size };
   };
 }
 
@@ -113,9 +123,11 @@ async function lobby(host, guests, four) {
     // A packet seen by the OS may still be in the simulator's receive queue.
     await host.tap(41, 139);
     await waitFor(() => group.every(c => c.last().includes('mode=1')), 'shared goal applied');
+    await guests[0].inspect({ dropNextInput: true });
   }
   await Promise.all(guests.map(c => c.tap(160, 208)));
   await waitFor(() => guests.every(c => c.last().includes('ready=1')), 'guests ready');
+  if (!four) assert.ok((await guests[0].inspect()).inputDropped, 'lost Ready input was retried');
   await Promise.all(group.map(c => c.shot(four ? 'four-lobby' : 'lobby')));
   const marks = group.map(c => c.logs.length);
   const reached = phase => group.every((c, i) =>
@@ -134,6 +146,42 @@ async function lobby(host, guests, four) {
     await waitFor(() => reached(4), 'both devices completed one round', 45000);
     await Promise.all(group.map(c => c.shot('final')));
   }
+}
+
+// Regression for an S3 host rendering below the 25 Hz game rate. There is
+// no loss injection, input or screenshot-induced tick during this sample.
+async function slowDuel(host, guest) {
+  const pair = [host, guest];
+  const marks = pair.map(c => c.logs.length);
+  await Promise.all([host.framePeriod(73), guest.framePeriod(71)]);
+  await join(guest, await createRoom(host));
+  await guest.tap(160, 208);
+  await waitFor(() => guest.last().includes('ready=1'), 'slow P2 ready');
+  await host.tap(160, 208);
+  await waitFor(() => pair.every((c, i) => c.logs.slice(marks[i]).some(s =>
+    s.includes('phase=2 round=1 seat=' + i))), 'S3 hosting and P4C5 playing P2', 9500);
+
+  const [start] = await Promise.all([host.inspect(), guest.inspect({ samplePlay: true })]);
+  const frames = await waitFor(async () => {
+    const count = (await host.inspect()).frame - start.frame;
+    return count >= 40 && count;
+  }, '40 S3 PLAY frames', 15000);
+  const { playTicks: ticks } = await guest.inspect();
+  assert.ok(ticks.length > 1, 'P2 received successive PLAY snapshots');
+  const gaps = ticks.slice(1).map((t, i) => t - ticks[i]).sort((a, b) => a - b);
+  const span = ticks.at(-1) - ticks[0];
+  const mean = span / gaps.length, median = gaps[Math.floor(gaps.length / 2)];
+  console.log('S3 host to P4C5 P2:', frames, 'frames,', ticks.length, 'fresh snapshots,',
+    (mean * 40).toFixed(1), 'ms average,', median * 40, 'ms median simulation time');
+  // Compare with observed host frames, not the requested timer or wall time.
+  // Allow the two sample edges and scheduling jitter, but not alternate frames.
+  assert.ok(ticks.length >= 0.8 * frames, 'P2 must see fresh state on most S3 frames');
+  assert.ok(median <= Math.ceil(1.25 * span / (frames - 2)), 'P2 median tick gap tracks the host');
+
+  await host.tap(160, 20);
+  await host.tap(73, 161);
+  await Promise.all(pair.map(closed));
+  await Promise.all(pair.map(c => c.framePeriod(30)));
 }
 
 async function run() {
@@ -158,6 +206,7 @@ async function run() {
     await closed(a);
     console.log('P4C5 hosted, S3 joined. Both devices played a full round and released their ports.');
 
+    await slowDuel(b, a);
     const c = await add('xtensa', 'xtensa-direct-3');
     const d = await add('riscv', 'riscv-direct-4');
     await lobby(b, [a, c, d], true);

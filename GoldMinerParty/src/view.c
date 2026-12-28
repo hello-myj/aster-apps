@@ -26,14 +26,6 @@ static const box_t leave = {46, 148, 110, 33}, resume = {164, 148, 110, 33};
 static const box_t lobby = {21, 193, 130, 35}, again = {169, 193, 130, 35};
 static void brackets(int x, int y, int w, int h, int pulse);
 
-int view_frame_mix(const screen_t *s)
-{
-    unsigned step = s->local ? TICK_MS : TICK_MS * 2;
-    if (s->current.tick == s->previous.tick || s->local) return 100;
-    unsigned age = s->now - s->received_at;
-    return age < step ? (int)(age * 100 / step) : 100;
-}
-
 static int seconds(const snapshot_t *r)
 {
     return (r->timer + TICKS_PER_SECOND - 1) / TICKS_PER_SECOND;
@@ -404,7 +396,7 @@ static void draw_ores(const screen_t *s)
         if (k == O_MOLE || k == O_GEM_MOLE) {
             int dir = 1;
             if (old->kind == k && abs((int)o->x - old->x) < 8) {
-                int mix = view_frame_mix(s);
+                int mix = s->mix;
                 x = (o->x * mix + old->x * (100 - mix)) / 100;
                 dir = o->x < old->x ? -1 : 1;
             }
@@ -448,7 +440,7 @@ static void brackets(int x, int y, int w, int h, int pulse)
 static unsigned draw_hooks(const screen_t *s)
 {
     const snapshot_t *r = &s->current;
-    int mix = view_frame_mix(s);
+    int mix = s->mix;
     unsigned locks = 0;
     for (int z = 1; z <= SEATS; ++z) {
         int i = (r->you + z) % SEATS;

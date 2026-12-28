@@ -652,11 +652,41 @@ void party_update(void)
     update_music();
 }
 
+/* Smooth a direct guest against the simulation clock, not the arrival
+ * time of each UDP datagram. A fresh packet must not rewind the hook.
+ * Aiming, drawing and input all use this same bounded presentation time. */
+static int frame_mix(const snapshot_t *r, const snapshot_t *prev)
+{
+    static uint32_t last_draw;
+    static int shown;
+    uint32_t dt = screen.now - last_draw;
+    last_draw = screen.now;
+    int upper = r->tick * TICK_MS, lower = prev->tick * TICK_MS;
+    if (screen.local || upper <= lower || (screen.direct && r->you == r->host) || dt > 200) {
+        shown = upper;
+        return 100;
+    }
+    uint32_t age = screen.now - screen.received_at;
+    if (!screen.direct)
+        return age < 2 * TICK_MS ? (int)(age * 100 / (2 * TICK_MS)) : 100;
+
+    /* Keep up to one physics step in reserve. Correct drift gradually and
+     * never show a future angle that the room host would refuse to fire. */
+    int goal = upper - (age < TICK_MS ? TICK_MS - (int)age : 0);
+    int next = shown + (int)dt;
+    next += (goal - next) / 4;
+    if (next < shown && shown <= upper) next = shown;
+    if (next < lower) next = lower;
+    if (next > upper) next = upper;
+    shown = next;
+    return (shown - lower) * 100 / (upper - lower);
+}
+
 void party_draw(void)
 {
     /* Latch the actual displayed tick. Input can arrive between draws. */
     const snapshot_t *r = &screen.current, *prev = &screen.previous;
-    int mix = view_frame_mix(&screen);
+    int mix = screen.mix = frame_mix(r, prev);
     for (int i = 0; i < SEATS; ++i) {
         screen.aim_frame[i] = prev->seats[i].hook != AIM ? r->tick :
             (prev->tick * (100 - mix) + r->tick * mix + 50) / 100;

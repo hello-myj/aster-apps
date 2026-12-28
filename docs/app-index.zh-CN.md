@@ -10,7 +10,7 @@
 | [Files](../Files/README.md) | `aster.files` | 0.1.0 | 5.0.0 | 5.0 | riscv |
 | [Freedoom](../Freedoom/README.md) | `aster.freedoom` | 0.1.11 | 5.0.0 | 5.0 | riscv |
 | [GoldMiner](../GoldMiner/README.md) | `aster.goldminer` | 0.2.2 | 5.0.0 | 5.0 | riscv / xtensa |
-| [GoldMinerParty](../GoldMinerParty/README.md) | `aster.goldminer.party` | 0.2.5 | 5.0.0 | 5.0 | riscv / xtensa |
+| [GoldMinerParty](../GoldMinerParty/README.md) | `aster.goldminer.party` | 0.2.6 | 5.0.0 | 5.0 | riscv / xtensa |
 | [GraphicsBench](../GraphicsBench/README.md) | `aster.graphicsbench` | 0.1.8 | 5.0.0 | 5.0 | riscv |
 | [HiFiPlayer](../HiFiPlayer/README.md) | `aster.hifi` | 0.4.31 | 5.0.0 | 5.0 | riscv |
 | [Keyboard](../Keyboard/README.md) | `aster.keyboard` | 1.0.0 | 5.0.0 | 5.0 | riscv |

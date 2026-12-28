@@ -6,7 +6,7 @@
  * port. No discovery traffic or fixed listener is required. Only use this
  * mode on a trusted local network with the same first three octets. */
 enum { HELLO = 1, PULSE, INPUT, DEPART, STATE, REJECT, END_ROOM };
-enum { JOIN_MS = 8000, SILENT_MS = 4500, RECOVER_MS = 20000, INTERVAL_MS = 80 };
+enum { JOIN_MS = 8000, SILENT_MS = 4500, RECOVER_MS = 20000, RETRY_MS = 80 };
 typedef struct {
     uint8_t magic[2], version, kind;
     uint32_t session, member, frame;
@@ -38,6 +38,9 @@ typedef struct {
     message_t pending;
     uint32_t queued_at;
     unsigned local, cursor;
+    /* Guest-side applied state gaps and input confirmations, not socket RTT. */
+    uint32_t first, last, updates, max_gap, accepted, confirm_ms;
+    uint16_t last_tick;
     int desktop, ready, dirty, closing;
     char prefix[16];
 } lan_state_t;
@@ -252,6 +255,10 @@ static int guest_receive(const peer_t *from, const header_t *h, int bytes,
     if (!snapshot_valid(&next, bytes) || !next.you || next.host != 0) return 0;
     if (lan.pending.h.kind && h->command == host->command) {
         lan.pending.h.kind = 0;
+        if (next.phase == PLAY && !h->result) {
+            ++lan.accepted;
+            lan.confirm_ms += now - lan.queued_at;
+        }
         if (h->result && h->result <= RULE_CHANGED && h->result != BUSY_ROOM) *rule = h->result;
     }
     lan.session = h->session;
@@ -314,9 +321,11 @@ static int host_step(uint32_t now, snapshot_t *out)
         lan.step += TICK_MS;
         match_tick(m);
         lan.dirty = 1;
-        if (before != m->s.phase) changed();
+        /* Send the latest simulation step once per rendered frame. A fixed
+         * 80 ms gate skipped every other frame on a 70 ms host. */
+        if (before != m->s.phase || is_match(before)) changed();
     }
-    unsigned interval = is_match(m->s.phase) ? INTERVAL_MS : m->s.phase == BREAK ? 180 : 500;
+    unsigned interval = m->s.phase == BREAK ? 180 : 500;
     for (unsigned count = 0; count < SEATS - 1; ++count) {
         unsigned i = lan.cursor % (SEATS - 1) + 1;
         peer_t *p = &lan.peer[i];
@@ -354,7 +363,7 @@ static int guest_step(uint32_t now)
         unsigned limit = (action == READY_UP || action == TOOL) ? 3000 : 280;
         if (now - lan.queued_at >= limit) lan.pending.h.kind = input = 0;
     }
-    unsigned interval = !lan.session ? 300 : input ? INTERVAL_MS : 500;
+    unsigned interval = !lan.session ? 300 : input ? RETRY_MS : 500;
     if (!host->due && now - host->sent < interval) return 0;
     /* Lobby timeouts free a seat. After losing the host, renew the join
      * against the same session; a heartbeat alone cannot reclaim it. */
@@ -369,6 +378,31 @@ static int guest_step(uint32_t now)
     return 0;
 }
 
+static void sample_updates(uint32_t now, const snapshot_t *next)
+{
+    if (next->phase != PLAY) {
+        lan.first = lan.updates = lan.max_gap = lan.accepted = lan.confirm_ms = 0;
+        return;
+    }
+    if (!lan.first) {
+        lan.first = lan.last = now;
+        lan.last_tick = next->tick;
+        return;
+    }
+    if (next->tick == lan.last_tick) return;
+    uint32_t gap = now - lan.last, elapsed = now - lan.first;
+    lan.last_tick = next->tick;
+    lan.last = now;
+    if (gap > lan.max_gap) lan.max_gap = gap;
+    ++lan.updates;
+    if (elapsed < 4000) return;
+    aster_logf(ASTER_LOG_INFO,
+        "MineParty SYNC updates=%u ms=%u max_gap=%u inputs=%u confirm_ms=%u\n",
+        lan.updates, elapsed, lan.max_gap, lan.accepted, lan.confirm_ms);
+    lan.first = now;
+    lan.updates = lan.max_gap = lan.accepted = lan.confirm_ms = 0;
+}
+
 int lan_poll(uint32_t now, snapshot_t *next, char digits[9], int *rule)
 {
     *rule = 0;
@@ -380,6 +414,7 @@ int lan_poll(uint32_t now, snapshot_t *next, char digits[9], int *rule)
     int got = receive_packets(now, next, rule);
     if (got < 0) return got;
     if (lan.host) return host_step(now, next);
+    if (got) sample_updates(now, next);
     int rc = guest_step(now);
     return rc < 0 ? rc : got;
 }

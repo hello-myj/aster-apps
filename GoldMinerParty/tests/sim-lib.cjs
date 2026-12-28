@@ -86,12 +86,17 @@ function client(target, { network = false, storage, prefix = target, log } = {})
 function runClient(inspect) {
   const c = client(process.argv[3], { network: true, prefix: process.argv[4],
     log: log => process.send({ log }) });
-  const clock = setInterval(c.tick, 30);
+  let clock = setInterval(c.tick, 30);
   process.on('disconnect', () => {
     clearInterval(clock);
     c.host.stop();
   });
   process.on('message', msg => {
+    // Only change how often the device receives FRAME, never the game clock.
+    if (msg.frameMs) {
+      clearInterval(clock);
+      clock = setInterval(c.tick, msg.frameMs);
+    }
     if (msg.tap) c.tap(...msg.tap);
     if (msg.shot) c.shot(msg.shot);
     if (msg.stop) {
@@ -138,6 +143,7 @@ async function simulator(target, prefix) {
   return {
     logs, prefix, tap: (x, y) => send({ tap: [x, y] }), shot: shot => send({ shot }),
     inspect: (options = true) => send({ inspect: options }),
+    framePeriod: frameMs => send({ frameMs }),
     count: text => logs.filter(s => s.includes(text)).length,
     last: () => logs.findLast(s => s.includes('MineParty host=')) || '',
     stop: async () => {

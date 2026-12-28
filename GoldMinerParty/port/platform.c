@@ -203,12 +203,27 @@ static uint16_t mix(uint16_t d, uint16_t s, unsigned a)
 {
     if (a >= 255)
         return s;
-    if (!a)
+    if (!a || d == s)
         return d;
-    unsigned r = (((s >> 11) & 31) * a + ((d >> 11) & 31) * (255 - a) + 127) / 255,
-             g = (((s >> 5) & 63) * a + ((d >> 5) & 63) * (255 - a) + 127) / 255,
-             b = ((s & 31) * a + (d & 31) * (255 - a) + 127) / 255;
-    return (r << 11) | (g << 5) | b;
+
+    /* Separate red and blue into 16-bit lanes. For these bounded sums,
+     * (x + 128 + ((x + 128) >> 8)) >> 8 is exactly round(x / 255). */
+    unsigned inv = 255 - a;
+    unsigned rb = ((s | (s << 5)) & 0x001f001fu) * a +
+                  ((d | (d << 5)) & 0x001f001fu) * inv + 0x00800080u;
+    unsigned g = (s & 0x07e0u) * a + (d & 0x07e0u) * inv + (128u << 5);
+    rb += (rb >> 8) & 0x00ff00ffu;
+    g += g >> 8;
+    return ((rb >> 13) & 0xf800u) | ((g >> 8) & 0x07e0u) | ((rb >> 8) & 31u);
+}
+
+/* Use after clipping the span. Opaque texels do not need a framebuffer read. */
+static inline void put_texel(uint16_t *dst, const uint8_t *src)
+{
+    unsigned a = src[2];
+    if (!a) return;
+    uint16_t c = src[0] | (src[1] << 8);
+    *dst = a == 255 ? c : mix(*dst, c, a);
 }
 
 static void pixel(int x, int y, uint16_t c, unsigned a)
@@ -227,11 +242,16 @@ int gm_glyph_native(const uint8_t *alpha, int x, int y, int width, uint16_t colo
     if (SCALE != 1.5f) return 0;
     x = mapx(x, 0);
     y = mapy(y, 0);
-    for (int yy = 0; yy < 18; ++yy) {
-        for (int xx = 0; xx < width; ++xx) {
+    int left = x < 0 ? -x : 0, right = x + width > (int)W ? (int)W - x : width;
+    if (right <= left) return 1;
+    int top = y < clip_top ? clip_top - y : 0;
+    int bottom = y + 18 > clip_bottom ? clip_bottom - y : 18;
+    for (int yy = top; yy < bottom; ++yy) {
+        uint16_t *dst = fb + (y + yy) * pitch + (x + left);
+        for (int xx = left; xx < right; ++xx, ++dst) {
             uint8_t pair = alpha[yy * 9 + xx / 2];
             unsigned a = xx & 1 ? pair & 15 : pair >> 4;
-            if (a) pixel(x + xx, y + yy, color, a * 17);
+            if (a) *dst = a == 15 ? color : mix(*dst, color, a * 17);
         }
     }
     return 1;
@@ -241,6 +261,17 @@ int gm_glyph_native(const uint8_t *alpha, int x, int y, int width, uint16_t colo
  * Integer edges keep adjacent glyph strokes joined at both 1x and 1.5x. */
 void gm_glyph(const uint16_t *rows, int x, int y, int width, int zoom, uint16_t color)
 {
+    if (SCALE == 1 && zoom == 1 && x + game_left >= 0 && x + game_left + width <= (int)W &&
+        y + game_top >= clip_top && y + game_top + 12 <= clip_bottom) {
+        for (int i = 0; i < 12; ++i) {
+            unsigned bits = rows[i];
+            if (!bits) continue;
+            uint16_t *dst = fb + (y + game_top + i) * pitch + (x + game_left);
+            for (int j = 0; j < width; ++j)
+                if (bits & (2048u >> j)) dst[j] = color;
+        }
+        return;
+    }
     int xx[13];
     for (int j = 0; j <= width; ++j)
         xx[j] = mapx(x + j * zoom, 0);
@@ -270,11 +301,14 @@ void gm_rect(int x, int y, int w, int h, uint16_t c, unsigned a)
         x1 = W;
     if (y1 > clip_bottom)
         y1 = clip_bottom;
-    if (x1 <= x0 || y1 <= y0)
+    if (x1 <= x0 || y1 <= y0 || !a)
         return;
     if (a >= 255) {
         uint32_t pair = c | ((uint32_t)c << 16);
-        for (int yy = y0; yy < y1; yy++) {
+        /* Seed wide blocks once, then use the VM's bulk copy. When a band
+         * spans the pitch, each copy can double the number of filled rows. */
+        int seed_end = x1 - x0 >= 64 ? y0 + 1 : y1;
+        for (int yy = y0; yy < seed_end; yy++) {
             uint16_t *row = fb + yy * pitch;
             int xx = x0;
             if ((uintptr_t)(row + xx) & 3)
@@ -284,11 +318,23 @@ void gm_rect(int x, int y, int w, int h, uint16_t c, unsigned a)
             if (xx < x1)
                 row[xx] = c;
         }
+        if (seed_end < y1) {
+            uint16_t *src = fb + y0 * pitch + x0;
+            unsigned width = x1 - x0;
+            for (int yy = seed_end; yy < y1;) {
+                int rows = width == pitch ? yy - y0 : 1;
+                if (rows > y1 - yy) rows = y1 - yy;
+                memcpy(fb + yy * pitch + x0, src, rows * width * sizeof(*src));
+                yy += rows;
+            }
+        }
         return;
     }
-    for (int yy = y0; yy < y1; yy++)
+    for (int yy = y0; yy < y1; yy++) {
+        uint16_t *row = fb + yy * pitch;
         for (int xx = x0; xx < x1; xx++)
-            pixel(xx, yy, c, a);
+            row[xx] = mix(row[xx], c, a);
+    }
 }
 
 void gm_line(int x, int y, int x2, int y2, uint16_t c, unsigned a)
@@ -360,14 +406,17 @@ static uint16_t claw_sample(const uint8_t *data, unsigned w, unsigned h, float x
                             uint16_t bg, int raid)
 {
     int u = floorf(x - .5f), v = floorf(y - .5f);
+    if (u < -1 || v < -1 || u >= (int)w || v >= (int)h) return bg;
     int a = (int)((x - u - .5f) * 384) - 64;
     int b = (int)((y - v - .5f) * 384) - 64;
-    a = a < 0 ? 0 : a > 255 ? 255 : a;
-    b = b < 0 ? 0 : b > 255 ? 255 : b;
-    uint16_t top = mix(over_texel(data, w, h, u, v, bg, raid),
-                       over_texel(data, w, h, u + 1, v, bg, raid), a);
-    uint16_t bottom = mix(over_texel(data, w, h, u, v + 1, bg, raid),
-                          over_texel(data, w, h, u + 1, v + 1, bg, raid), a);
+    /* At full weight select the next texel directly, keeping the same filter. */
+    if (a >= 255) { ++u; a = 0; }
+    if (b >= 255) { ++v; b = 0; }
+    uint16_t top = over_texel(data, w, h, u, v, bg, raid);
+    if (a > 0) top = mix(top, over_texel(data, w, h, u + 1, v, bg, raid), a);
+    if (b <= 0) return top;
+    uint16_t bottom = over_texel(data, w, h, u, v + 1, bg, raid);
+    if (a > 0) bottom = mix(bottom, over_texel(data, w, h, u + 1, v + 1, bg, raid), a);
     return mix(top, bottom, b);
 }
 
@@ -393,22 +442,29 @@ static void draw_sprite(const char *name, int frame, float x, float y, float ang
     unsigned w = rec[id].w, h = rec[id].h, step = rec[id].kind == 0 ? 2 : 3;
     if (!raid && angle == 0 && sx == 1 && sy == 1) {
         int dx = floorf(x - ox), dy = floorf(y - oy), left = dx < 0 ? -dx : 0, right = w;
+        int top = dy < clip_top ? clip_top - dy : 0, bottom = h;
         if (dx + right > (int)W)
             right = (int)W - dx;
-        if (right <= left)
+        if (dy + bottom > clip_bottom)
+            bottom = clip_bottom - dy;
+        if (right <= left || bottom <= top)
             return;
-        for (unsigned yy = 0; yy < h; yy++)
-            if (dy + (int)yy >= clip_top && dy + (int)yy < clip_bottom) {
-                if (step == 2)
-                    memcpy(fb + (dy + yy) * pitch + dx + left, data + (yy * w + left) * 2,
-                           (right - left) * 2);
-                else
-                    for (int xx = left; xx < right; xx++) {
-                        const uint8_t *p = data + (yy * w + xx) * 3;
-                        if (p[2])
-                            pixel(dx + xx, dy + yy, p[0] | (p[1] << 8), p[2]);
-                    }
-            }
+        unsigned span = right - left;
+        const uint8_t *src = data + (top * w + left) * step;
+        uint16_t *dst = fb + (dy + top) * pitch + (dx + left);
+        /* Full-width backgrounds are already native RGB565 in the pack. */
+        if (step == 2 && span == w && span == pitch) {
+            memcpy(dst, src, (bottom - top) * span * sizeof(*dst));
+            return;
+        }
+        for (int row = 0; row < bottom - top; ++row) {
+            uint16_t *out = dst + row * pitch;
+            const uint8_t *in = src + row * w * step;
+            if (step == 2)
+                memcpy(out, in, span * sizeof(*out));
+            else
+                for (unsigned i = 0; i < span; ++i) put_texel(out + i, in + 3 * i);
+        }
         return;
     }
     if (!raid && angle == 0 && sx > 0 && sy > 0) {
@@ -435,12 +491,12 @@ static void draw_sprite(const char *name, int frame, float x, float y, float ang
                 else
                     for (int xx = x0; xx < x1; xx++)
                         dst[xx] = src[columns[xx]];
-            } else
-                for (int xx = x0; xx < x1; xx++) {
-                    const uint8_t *p = data + (v * w + columns[xx]) * 3;
-                    if (p[2])
-                        pixel(xx, yy, p[0] | (p[1] << 8), p[2]);
-                }
+            } else {
+                const uint8_t *src = data + v * w * 3;
+                uint16_t *dst = fb + yy * pitch;
+                for (int xx = x0; xx < x1; xx++)
+                    put_texel(dst + xx, src + columns[xx] * 3);
+            }
             previous = v;
         }
         return;
@@ -474,7 +530,9 @@ static void draw_sprite(const char *name, int frame, float x, float y, float ang
             if ((unsigned)u >= w || (unsigned)v >= h)
                 continue;
             const uint8_t *p = data + (v * w + u) * step;
-            pixel(xx, yy, p[0] | (p[1] << 8), step == 2 ? 255 : p[2]);
+            uint16_t *dst = fb + yy * pitch + xx;
+            if (step == 2) *dst = p[0] | (p[1] << 8);
+            else put_texel(dst, p);
         }
 }
 
